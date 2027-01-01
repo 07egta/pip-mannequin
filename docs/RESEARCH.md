@@ -19,3 +19,11 @@ Web上の情報で、解説どうしで食い違う部分もある。実機で�
 ## Dummy 13
 - v1.0 by soozafone / Lucky 13 Toys, CC BY 4.0: https://makerworld.com/en/models/638587-dummy-13-version-1-0
 - 関節の寸法だけを使った。元ファイルはこのリポジトリに入れていない。
+
+## 人体の可動域と立ち方(gen7)
+検索結果の抜粋で見た値。元ページの本文は開けていないので、引用するときは確かめること。
+- 股の曲げ・伸ばし・開き: https://pmc.ncbi.nlm.nih.gov/articles/PMC8167346/
+- 肩・ひじ・ひざ・足首の範囲: https://pmc.ncbi.nlm.nih.gov/articles/PMC9306192/
+- 首・ひじなどの正常範囲の表: https://clik.dva.gov.au/book/export/html/78034
+- 立ち姿勢の重心線が足首の前を通ること: https://ouhsc.edu/bserdac/dthompso/web/namics/posture.htm
+- 腰だけの可動域は良い出典が見つからず、体幹全体の値からの割り当て。

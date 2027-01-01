@@ -99,7 +99,7 @@ def hinge_grip(j,lower):    # small ridges on the tongue: loose in their grooves
     for z0,z1 in((c[2]+j['rc']+.5,c[2]+j['eye']-.15),(c[2]-j['eye']-1.,c[2]-j['rc']-.5)):
         if z1-z0<.5: continue
         for s in(1,-1):
-            b,t=(w-.25,w+SG+BITE) if lower else (w+SG-.3,w+SG+BITE+1.42*SG); q=[(c[0]+s*b,-c[1]-(t-b)),(c[0]+s*t,-c[1]),(c[0]+s*b,-c[1]+(t-b))]; cs=m3.CrossSection([q]); cs=cs if cs.area()>0 else m3.CrossSection([q[::-1]]); e=0 if lower else .35
+            b,t=(w-.25,w+SG+BITE) if lower else (w+SG-.3,w+SG+BITE+1.42*SG); q=[(c[0]+s*b,-c[1]-(t-b)),(c[0]+s*t,-c[1]),(c[0]+s*b,-c[1]+(t-b))]; cs=m3.CrossSection([q]); cs=cs if cs.area()>0 else m3.CrossSection([q[::-1]]); e=0 if lower else max(.35,SG+.01)
             o.append(M.extrude(cs,z1-z0+2*e).translate((0,0,z0-e)))
     return M.batch_boolean(o,m3.OpType.Add) if o else M()
 # ---- fields -> solids

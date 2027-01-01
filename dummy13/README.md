@@ -24,3 +24,6 @@ https://makerworld.com/en/models/638587-dummy-13-version-1-0  /  https://creativ
 2. 手持ちのDummy 13部品と合わせて確認
 3. d13_figure.3mf と d13_hands_adapters.3mf
 設定: PLA / 0.16mm / 壁6 / 100% / サポートなし
+
+## 今の本体
+`d13_figure.3mf` は gen7 の本体(`source/gen7/files.py` で作成)。手首の球の寸法は同じ。`build.py` は前の世代の本体用。手とアダプターはそのまま使える。

@@ -15,7 +15,7 @@ def write3mf(fn,name,parts,bed=180):
     B=dict(wall_loops='6',sparse_infill_density='100%',sparse_infill_pattern='zig-zag',layer_height='0.16',enable_support='0',brim_type='no_brim',elefant_foot_compensation='0.15'); P=dict(perimeters='6',fill_density='100%',fill_pattern='rectilinear',layer_height='0.16',support_material='0',brim_width='0',elefant_foot_compensation='0.15')
     Z={'[Content_Types].xml':H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/><Default Extension="config" ContentType="text/xml"/><Default Extension="xml" ContentType="text/xml"/></Types>',
      '_rels/.rels':H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>',
-     '3D/3dmodel.model':H+'<model unit="millimeter" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources><basematerials id="1"><base name="PLA" displaycolor="#e8e2d6"/></basematerials>'+f'<object id="2" name="{name}" type="model" pid="1" pindex="0"><mesh><vertices>'+''.join('<vertex x="%.4f" y="%.4f" z="%.4f"/>'%tuple(p) for p in V)+'</vertices><triangles>'+''.join('<triangle v1="%d" v2="%d" v3="%d"/>'%tuple(f) for f in F)+'</triangles></mesh></object></resources><build><item objectid="2"/></build></model>',
+     '3D/3dmodel.model':H+'<model unit="millimeter" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources><basematerials id="1"><base name="PLA" displaycolor="#e8e2d6"/></basematerials>'+f'<object id="2" name="{name}" type="model" pid="1" pindex="0"><mesh><vertices>'+''.join('<vertex x="%.6f" y="%.6f" z="%.6f"/>'%tuple(p) for p in V)+'</vertices><triangles>'+''.join('<triangle v1="%d" v2="%d" v3="%d"/>'%tuple(f) for f in F)+'</triangles></mesh></object></resources><build><item objectid="2"/></build></model>',
      'Metadata/model_settings.config':H+f'<config><object id="2"><metadata key="name" value="{name}"/>'+''.join(f'<metadata key="{a}" value="{b}"/>' for a,b in B.items())+f'<part id="2" subtype="normal_part"><metadata key="name" value="{name}"/></part></object></config>',
      'Metadata/Slic3r_PE_model.config':H+f'<config><object id="2"><metadata type="object" key="name" value="{name}"/>'+''.join(f'<metadata type="object" key="{a}" value="{b}"/>' for a,b in P.items())+''.join(f'<volume firstid="{a}" lastid="{b}"><metadata type="volume" key="name" value="{pn}"/></volume>' for pn,a,b in vol)+'</object></config>'}
     with zipfile.ZipFile(fn,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z: [z.writestr(k,v) for k,v in Z.items()]
@@ -29,9 +29,9 @@ def dummy(P):
 # ---- stand: a plate with a shallow bed for each foot
 def stand(P,clear=.35,deep=1.6,t=3.2):
     a=SOLE; cs=m3.CrossSection()
-    for k in('foot_r','foot_l'):
-        q=P[k].rotate((a,0,0)); z=q.bounding_box()[2]
-        for d in(.05,.5,1.,1.6): cs+=q.slice(z+d)
+    for k in('foot_r','foot_l','shin_r','shin_l'):
+        q=P[k].rotate((a,0,0)); z=P['foot_r'].rotate((a,0,0)).bounding_box()[2]
+        for d in(.05,.4,.8,1.2,1.6): cs+=q.slice(z+d)
     b=cs.bounds(); c=((b[0]+b[2])/2,(b[1]+b[3])/2); plate=M.extrude(m3.CrossSection.square((b[2]-b[0]+16-10,b[3]-b[1]+22-10),True).offset(5,m3.JoinType.Round,2,96).translate(c),t,scale_top=(1,1))
     return plate-M.extrude(cs.offset(clear,m3.JoinType.Round,2,48),deep+.1).translate((0,0,t-deep)),a
 # ---- five clearances on one plate: dots on the chest tell them apart
@@ -39,25 +39,12 @@ def dots(t,n): # dimples in the chest
     for i in range(n):
         x=(i-(n-1)/2)*3.2; top=-max(-p for c in (t^M.cube((.1,60,.1)).translate((x-.05,-60,119.95))).to_mesh().vert_properties[:,1:2] for p in c); t=t-M.sphere(1.1,32).translate((x,top-.35,120.))
     return t
-def arrange(P,gap=3.,bed=252.,S=1.):
-    """figures alternately head up / head down; the closest pitch at which the outlines stay `gap` apart"""
-    u=M.batch_boolean([lay(v) for v in P.values()],m3.OpType.Add).project(); b=u.bounds(); u=u.translate((-(b[0]+b[2])/2,-(b[1]+b[3])/2)); d=u.rotate(180); best=None; ug=u.offset(gap,m3.JoinType.Round,2,24); hit=lambda A,x,y,B:(A^B.translate((x,y))).area()>.01
-    H=b[3]-b[1]; wid=b[2]-b[0]
-    for y in np.arange(0,bed-H+.01,4.):
-        x=10.
-        while hit(ug,x,y,d): x+=1.
-        x2=max(10.,0); dg=d.offset(gap,m3.JoinType.Round,2,24)
-        while hit(dg,x2,-y,u) or hit(ug,x+x2,0,u): x2+=1.
-        w=2*(x+x2)+wid
-        if best is None or w<best[0]: best=(w,x,x2,y)
-    print('plate: width %.0f, steps %.0f / %.0f, offset %.0f, height %.0f'%(*best,H+best[3])); return best,(b[0]+b[2])/2,(b[1]+b[3])/2,wid,H
 def plate(names):
-    Fs=[figure(n) for n in names]; (w,x1,x2,y),cx,cy,wid,H=arrange(Fs[0]); out=[]; X=0
-    for i,F in enumerate(Fs):
-        F=dict(F); F['torso']=dots(F['torso'],i+1); up=i%2==0
-        for v in F.values(): v=lay(v).translate((-cx,-cy,0)); v=v if up else v.rotate((0,0,180)).translate((0,y,0)); out.append(v.translate((X,0,0)))
-        X+=x1 if up else x2
-    return out,len(Fs[0])
+    """places from plate5b.json (pack5.py, then pack5b.py): x, y, turn of each figure"""
+    L=json.load(open(common.HERE+'/plate5b.json')); out=[]
+    for i,(n,(x,y,a)) in enumerate(zip(names,L['place'])):
+        F=figure(n); u=[lay(v) for v in F.values()]; b=np.array([v.bounding_box() for v in u]); c=(b[:,:3].min(0)+b[:,3:].max(0))/2; F['torso']=dots(F['torso'],i+1); out+=[lay(v).translate((-c[0],-c[1],0)).rotate((0,0,a)).translate((x,y,0)) for v in F.values()]
+    return out,len(F)
 if __name__=='__main__':
     what=sys.argv[1:] or ['figure','plate']; T=WORK+'robot/'; os.makedirs(T,exist_ok=True)
     if 'figure' in what:
@@ -69,3 +56,16 @@ if __name__=='__main__':
     if 'plate' in what:
         out,n=plate(['g20','g25','fig','g35','g40']); assert volume_ok(out); t=writestl(WORK+'robot_clearance_5.stl',out,256); print('plate',t.extents.round(1).tolist(),'bodies',len(out)); g=min(out[i].min_gap(out[j],9) for i in range(len(out)) for j in range(i+1,len(out)) if i//n!=j//n); print('closest two figures %.2f mm'%g)
         with zipfile.ZipFile(ROOT+'print/robot_clearance_5.zip','w',zipfile.ZIP_DEFLATED,compresslevel=9) as z: z.write(WORK+'robot_clearance_5.stl','robot_clearance_5.stl')
+    if 'zip' in what:
+        # elbow test: the real elbows of the five clearances, cut out of the figures
+        out=[]; zc=J['elbow']['c'][2]; names=['g20','g25','fig','g35','g40']
+        for i,n in enumerate(names):
+            F=figure(n); big=lambda q:max(q.decompose(),key=lambda a:a.volume()); up=big(F['upper_arm_r'].transform(ARMI).trim_by_plane((0,0,-1),-(zc+13.))); fo=big(F['forearm_r'].transform(ARMI).trim_by_plane((0,0,1),zc-17.)); b=up.slice(zc+9.5).bounds(); xm=(b[0]+b[2])/2
+            for k in range(i+1):
+                x=xm+(k%3-1)*2.1; z=zc+10.8-2.1*(k//3); c=(up^M.cube((.2,40,.2)).translate((x-.1,-40,z-.1))).bounding_box(); up=up-M.sphere(.8,24).translate((x,c[1]-.15,z))
+            out+=[lay(v).translate((i*13.,0,0)) for v in(up,fo)]
+        assert volume_ok(out); t=writestl(T+'1_test_elbow.stl',out); shutil.copy(T+'1_test_elbow.stl',ROOT+'print/elbow_clearance_5.stl'); print('elbow test',t.extents.round(1).tolist(),'bodies',len(out),'gaps',[round(out[2*i].min_gap(out[2*i+1],2),3) for i in range(5)])
+        Z=ROOT+'print/robot_all.zip'; old=zipfile.ZipFile(Z); keep={n:old.read(n) for n in old.namelist() if n.endswith(('2_test_dummy13_fit.stl','5_dummy13_hands_adapters.stl'))}; old.close(); assert len(keep)==2
+        with zipfile.ZipFile(Z,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+            z.write(common.HERE+'/settings_note.txt','robot/読んで_設定.txt'); [z.writestr(n,v) for n,v in keep.items()]; [z.write(T+f,'robot/'+f) for f in('1_test_elbow.stl','3_robot_normal.stl','4_robot_dummy13.stl','6_stand_feet.stl')]
+        print(zipfile.ZipFile(Z).namelist())
