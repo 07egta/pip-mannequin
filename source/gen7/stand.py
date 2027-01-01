@@ -4,10 +4,13 @@ from see import *; from spec import *; from scipy.spatial import ConvexHull
 import itertools
 def mass(P): return {k:(t.volume,t.center_mass) for k,t in P.items()}
 N0=np.array([0,math.sin(math.radians(SOLE)),math.cos(math.radians(SOLE))])
-def sole(t): v=t.vertices; d=v@N0; return v[d<d.min()+.06]
+from see import TOEI
+N0F={'foot_r':TOEI[:3,:3].T@N0,'foot_l':(MIR@TOEI@MIR)[:3,:3].T@N0}      # sole normal of each foot as printed
+def sole(t):
+    v=t.vertices; n=N0F['foot_r' if v[:,0].mean()>0 else 'foot_l']; d=v@n; return v[d<d.min()+.06]
 def state(P,MA,p,loose=True):
     """put the soles on the ground, return centre of mass and the margin to every edge of the support"""
-    T=pose(p); g=T['foot_r']; n=g[:3,:3]@N0; ax=np.cross(n,[0,0,1]); s=np.linalg.norm(ax); R=np.eye(3)
+    T=pose(p); g=T['foot_r']; n=g[:3,:3]@N0F['foot_r']; ax=np.cross(n,[0,0,1]); s=np.linalg.norm(ax); R=np.eye(3)
     if s>1e-9: ax/=s; K=np.array([[0,-ax[2],ax[1]],[ax[2],0,-ax[0]],[-ax[1],ax[0],0]]); R=np.eye(3)+s*K+(1-n[2])*K@K
     f=[]; 
     for k in('foot_r','foot_l'): v=sole(P[k]); f.append((v@T[k][:3,:3].T+T[k][:3,3])@R.T)

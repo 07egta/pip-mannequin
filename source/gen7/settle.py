@@ -11,7 +11,7 @@ GOAL={ # joints free to move (right = left when sym), feet that carry, how far a
  'side lunge':('hip kn an waist sh',('foot_r','foot_l'),0,15),'one leg':('hip an waist sh',('foot_r',),0,15),'throw':('hip kn an waist',('foot_r','foot_l'),0,15)}
 SOLES={k:ba.sole(P[k]) for k in('foot_r','foot_l')}
 def stands(p,feet):      # the sole of the first foot is the floor: margin in degrees, other sole off the floor, lowest other part
-    T=pose(p); m=feet[0]; n=T[m][:3,:3]@ba.N0; n/=np.linalg.norm(n); S=[SOLES[k]@T[k][:3,:3].T+T[k][:3,3] for k in feet]; z=(S[0]@n).mean(); off=max(np.abs(s@n-z).max() for s in S); C=sum(w*(T[k][:3,:3]@c+T[k][:3,3]) for k,(w,c) in MA.items())/MT
+    T=pose(p); m=feet[0]; n=T[m][:3,:3]@ba.N0F[m]; n/=np.linalg.norm(n); S=[SOLES[k]@T[k][:3,:3].T+T[k][:3,3] for k in feet]; z=(S[0]@n).mean(); off=max(np.abs(s@n-z).max() for s in S); C=sum(w*(T[k][:3,:3]@c+T[k][:3,3]) for k,(w,c) in MA.items())/MT
     u=np.cross(n,[0,1,0]); u/=np.linalg.norm(u); w=np.cross(n,u); H=ConvexHull(np.c_[np.concatenate(S)@u,np.concatenate(S)@w]); d=-(H.equations[:,:2]@[C@u,C@w]+H.equations[:,2]).max(); low=min((t.vertices@(T[k][:3,:3].T@n) ).min()+T[k][:3,3]@n for k,t in HV.items() if k not in feet)-z
     return math.degrees(math.atan2(d,C@n-z)),off,low,math.degrees(math.atan2(-n[1],n[2])),n
 MA=mass(P); MT=sum(m for m,_ in MA.values())

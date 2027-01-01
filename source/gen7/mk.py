@@ -5,7 +5,7 @@ from skimage.measure import marching_cubes
 from spec import *
 M=m3.Manifold; S=float(os.environ.get('ST','.25')); HERE=os.path.dirname(os.path.abspath(__file__))
 from common import clib,FIG,W as WORK
-LIB=clib('sw'); D=np.load(WORK+'body.npz'); BO,BH=D['o'],.3; SF=spline_filter(np.clip(D['s'],-9,9).astype(np.float32),order=3,output=np.float32)
+LIB=clib('sw')
 c_,s_=lambda a:math.cos(math.radians(a)),lambda a:math.sin(math.radians(a))
 def smax(a,b,k): h=np.maximum(k-np.abs(a-b),0)/k; return np.maximum(a,b)+h*h*k*.25
 def smin(a,b,k): return -smax(-a,-b,k)
@@ -14,13 +14,8 @@ class G:
         g.S=S_ or S; g.o=np.array([math.floor(x0/g.S)*g.S,h0,z0],float); g.n=[int(math.ceil((b-a)/g.S))+1 for a,b in((g.o[0],x1),(h0,h1),(z0,z1))]
         g.x,g.h,g.z=np.meshgrid(*[(g.o[i]+g.S*np.arange(g.n[i])).astype(np.float32) for i in range(3)],indexing='ij',sparse=True)
     def pts(g,k): return np.c_[tuple(np.broadcast_to(a,g.n)[k] for a in(g.x,g.h,g.z))]
-def body(x,h,z):
-    x,h,z=np.broadcast_arrays(x,h,z); c=np.stack([(x-BO[0])/BH,(h-BO[1])/BH,(z-BO[2])/BH]).reshape(3,-1).astype(np.float32); o=np.empty(c.shape[1],np.float32)
-    from concurrent.futures import ThreadPoolExecutor as T
-    N=400000
-    def f(i): o[i:i+N]=map_coordinates(SF,c[:,i:i+N],order=3,prefilter=False,mode='nearest')
-    with T(4) as p: list(p.map(f,range(0,len(o),N)))
-    return o.reshape(x.shape)
+from shape import body
+import shape
 # ---- rotations as 3x4 in (x,h,z): fx = about the sideways axis (+: lower end forward), rh = about the bed normal (+: lower end to +x), tz = about the body axis
 def R3(R,c): c=np.array(c,float); return np.c_[R,c-R@c]
 def Fx(a): return np.array([[1,0,0],[0,c_(a),-s_(a)],[0,s_(a),c_(a)]])
@@ -49,12 +44,14 @@ def along(a,b,r0,r1,n=96):  # cone frustum from a to b, points (x,h,z)
     else: R=np.diag([1,1,1.]) if d[2]>0 else np.diag([1,-1,-1.])
     return q.transform(np.c_[R,a])
 def vee(c,r,t,base): h=c[1]; return [(h-t-.01,base),(h-t+(0),base),(h,base+t),(h+t,base)]
-def bumps(j,hole):   # blunt cones round the ball's waist, each loose in a dimple of its own as printed; whichever way the joint turns they leave it and rub
-    c,r,o=j['c'],j['r'],[]; e=SG+BITE; a=.35
+def bumps(j,hole):
+    """studs round the ball's waist, each loose in a pocket of its own as printed. Steep sides: a small turn and the stud has left its pocket for good, its blunt tip pressed on the cup"""
+    c,r,o=j['c'],j['r'],[]; e=SG+BITE; b=j.get('stud',.8); q=BITE+.06
     for t in j['grip']:
         if not hole: t+=j.get('printed',0)
         u=(c_(t),s_(t)); P=lambda d:(c[0]+u[0]*d,c[1],c[2]+u[1]*d)
-        o.append(along(P(r-.35),P(r+e+SG),a+e+.35+1.42*SG,a+.42*SG,32) if hole else along(P(r-.35),P(r+e),a+e+.35,a,32))
+        if hole: o.append(along(P(r-.5),P(r+e+SG),b+SG,b+SG,40))
+        else: o+=[along(P(r-.5),P(r+e-q),b,b,40),along(P(r+e-q),P(r+e),b,b-q,40)]
     return M.batch_boolean(o,m3.OpType.Add)
 def ball(j,grip=True):
     c,r,f=j['c'],j['r'],j['foot']; h=c[1]; q=revh([(0,0),(0,f)]+arc(h,r,135,0),c)

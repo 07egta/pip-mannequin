@@ -2,7 +2,7 @@
 import sys,math,numpy as np; from stand import *; from scipy.optimize import brentq
 P=load(); MA=mass(P); rel=lambda T,k:T[k]
 def solve(p,feet=('foot_r',),main='foot_r'):
-    T=pose(p); n=T[main][:3,:3]@N0*1.; n/=np.linalg.norm(n); ax=np.cross(n,[0,0,1]); s=np.linalg.norm(ax); R=np.eye(3)
+    T=pose(p); n=T[main][:3,:3]@N0F[main]; n/=np.linalg.norm(n); ax=np.cross(n,[0,0,1]); s=np.linalg.norm(ax); R=np.eye(3)
     if s>1e-9: ax/=s; K=np.array([[0,-ax[2],ax[1]],[ax[2],0,-ax[0]],[-ax[1],ax[0],0]]); R=np.eye(3)+s*K+(1-n[2])*K@K
     S=[(sole(P[k])@T[k][:3,:3].T+T[k][:3,3])@R.T for k in feet]; z=S[0][:,2].mean(); gap=max(abs(f[:,2]-z).max() for f in S); M=sum(m for m,_ in MA.values()); C=sum(m*(R@(T[k][:3,:3]@c+T[k][:3,3])) for k,(m,c) in MA.items())/M
     h=ConvexHull(np.concatenate(S)[:,:2]); d=-(h.equations[:,:2]@C[:2]+h.equations[:,2]); low=min(((t.vertices@T[k][:3,:3].T+T[k][:3,3])@R.T)[:,2].min() for k,t in P.items() if k not in feet)-z

@@ -14,7 +14,7 @@ def one(a):
 def jobs():
     o=[]; A=lambda j,a,b: np.linspace(a,b,j)
     for n in('waist','neck'):
-        j=J[n]; pr=('torso','head') if n=='neck' else ('pelvis','torso')
+        j=J[n]; pr={'neck':('torso','head'),'waist':('pelvis','torso')}[n]
         for t in A(5,-j['turn'],j['turn']):
             for a in range(0,360,20):
                 f=math.cos(math.radians(a)); s=math.sin(math.radians(a))*j['side']; f*=j['nod'][1] if f>0 else -j['nod'][0]; k=1-.45*abs(t)/j['turn']; o.append((n,{n:(f*k,s*k,t)},pr))
