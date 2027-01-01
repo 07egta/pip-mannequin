@@ -16,7 +16,7 @@ def islands(k,w=.42):
     im=Image.new('1',tuple(int(v) for v in n)); d=ImageDraw.Draw(im); r=(w)/S
     for s in L[k]: p=(s.reshape(2,2)-lo)/S; d.line([tuple(p[0]),tuple(p[1])],fill=1,width=int(round(r)))
     return np.array(im)
-# bodies joined through the whole stack (each layer's blobs + overlap with the layer below): expected 13 separate bodies
+# bodies joined through the whole stack (each layer's blobs + overlap with the layer below): expected 19 separate bodies
 par=[]
 def find(i):
     while par[i]!=i: par[i]=par[par[i]]; i=par[i]
@@ -33,3 +33,6 @@ for k in zs:
 V={}
 for i,v in area.items(): V[find(i)]=V.get(find(i),0)+v*S*S*.16
 print('separate bodies in the sliced stack:',len([v for v in V.values() if v>20]),'volumes',sorted([round(v) for v in V.values() if v>1],reverse=True))
+
+need=int(sys.argv[3]) if len(sys.argv)>3 else None; n_=len([v for v in V.values() if v>20])
+if need and n_!=need: sys.exit(f'FAILED: {need} parts went in, {n_} bodies came out: some are fused or broken')

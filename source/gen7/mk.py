@@ -14,8 +14,14 @@ class G:
         g.S=S_ or S; g.o=np.array([math.floor(x0/g.S)*g.S,h0,z0],float); g.n=[int(math.ceil((b-a)/g.S))+1 for a,b in((g.o[0],x1),(h0,h1),(z0,z1))]
         g.x,g.h,g.z=np.meshgrid(*[(g.o[i]+g.S*np.arange(g.n[i])).astype(np.float32) for i in range(3)],indexing='ij',sparse=True)
     def pts(g,k): return np.c_[tuple(np.broadcast_to(a,g.n)[k] for a in(g.x,g.h,g.z))]
-from shape import body
-import shape
+D=np.load(WORK+'body.npz'); BO,BH=D['o'],.3; SF=spline_filter(np.clip(D['s'],-9,9).astype(np.float32),order=3,output=np.float32)
+def body(x,h,z):
+    x,h,z=np.broadcast_arrays(np.abs(x),h,z); c=np.stack([(x-BO[0])/BH,(h-BO[1])/BH,(z-BO[2])/BH]).reshape(3,-1).astype(np.float32); o=np.empty(c.shape[1],np.float32)
+    from concurrent.futures import ThreadPoolExecutor as T
+    N=400000
+    def f(i): o[i:i+N]=map_coordinates(SF,c[:,i:i+N],order=3,prefilter=False,mode='nearest')
+    with T(4) as p: list(p.map(f,range(0,len(o),N)))
+    return o.reshape(x.shape)
 # ---- rotations as 3x4 in (x,h,z): fx = about the sideways axis (+: lower end forward), rh = about the bed normal (+: lower end to +x), tz = about the body axis
 def R3(R,c): c=np.array(c,float); return np.c_[R,c-R@c]
 def Fx(a): return np.array([[1,0,0],[0,c_(a),-s_(a)],[0,s_(a),c_(a)]])
@@ -82,7 +88,9 @@ def sector(h,z,c,a0,a1):   # wedge between two angles, degrees from the front, u
 def hinge_upper(g,j):
     c=j['c']; r=np.hypot(g.h-c[1],g.z-c[2]); k=r-j['R']
     if 'Rb' in j: t=np.clip((g.h-c[1]+.6)/2.,0,1); k=r-(j['Rb']+(j['R']-j['Rb'])*t*t*(3-2*t))      # a smaller knuckle at the back: the heel belongs to the foot
-    return np.minimum(k,c[2]-g.z)
+    u=np.minimum(k,c[2]-g.z)
+    if 'ring' in j: u=smin(u,np.maximum((c[1]-g.h) if j['side']>0 else (g.h-c[1]),c[2]-j['ring']-g.z),1.2)      # on the closed side the seam runs level round the limb
+    return u
 def hinge_tongue(g,j,sg):
     c=j['c']; r=np.hypot(g.h-c[1],g.z-c[2]); far=j['R']+1.6; b=90+(90-j['bend']/2)-1.5 if j['bend']>90 else 90+44; f=j['front']+3
     w=sector(g.h,g.z,c,-f,-b) if sg>0 else sector(g.h,g.z,c,-(180-b),-(180-f)); p=smin(r-j['eye'],np.maximum(w,r-far),.5)

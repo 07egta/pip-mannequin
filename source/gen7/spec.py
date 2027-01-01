@@ -4,18 +4,18 @@ SG=float(os.environ.get('GAP','.30'))        # side gap as printed
 SGZ=SG+.02       # gap under roofs
 BITE=float(os.environ.get('BITE','.15'))      # how far the grip bumps reach past the gap: what holds a pose
 SOLE=2.5     # the sole is cut this much off square, so the figure leans its weight towards the middle of the foot
-AO=12.        # arms printed this far out
+AO=14.        # arms printed this far out
 J=dict(
- hip=dict(grip=(0,48,-48),c=(8.0,4.35,86.5),r=4.3,foot=1.3,R=8.5,cone=(8.4,5.4,64.,9.6),flex=(-20,100),out=(0,50),axle=((0,4.3),(1.8,4.2),(2.7,3.1),(8.0,3.1))),
- knee=dict(c=(9.6,4.1,47.4),R=7.0,eye=4.1,wt=5.0,W=10.8,rc=2.9,hc=1.5,bend=135,back=3,front=52,wf=.43),
- ankle=dict(stud=0.6,toeout=16.0,c=(10.3,3.15,8.6),r=3.0,foot=.9,stem=1.65,clear=.3,R=4.9,bend=45,back=10,side=(-10,20),turn=6,grip=(25,155,62,118)),      # a ball: toes down/up, sole turned out/in, toes in/out
- wrist=dict(stud=0.55,c=(16.0,2.65,81.5),r=2.5,foot=.7,stem=1.2,clear=.3,R=3.6,flex=40,dev=12,turn=180,grip=(90,35,145)),      # arm frame, like the elbow
- shoulder=dict(printed=AO,grip=(0,50,-50),c=(13.6,4.05,126.5),r=4.0,foot=1.25,R=7.0,swing=(-60,180),out=(5,90),axle=((0,3.7),(4.4,3.6),(6.2,2.7),(13.6,2.7)),fold=((13.3,113.),(13.0,121.))),
- armtwist=dict(stud=0.6,c=(14.7,2.95,116.),r=2.85,foot=0.85,stem=1.8,clear=.3,split=111.9,round=(3.8,4.3),turn=90,grip=(25,155)),      # the upper arm turns about its own length (arm frame)
- legtwist=dict(c=(8.6,4.05,68.),r=4.0,foot=1.2,stem=2.6,clear=.3,split=62.4,round=(5.2,5.95),turn=80,grip=(22,158)),      # and so does the thigh
- elbow=dict(c=(16.1,4.0,103.4),R=5.4,eye=4.0,wt=3.4,W=8.6,rc=1.9,hc=.8,bend=135,back=3,front=52,wf=.43),
- neck=dict(stud=0.6,grip=(90,32,148),c=(0,3.85,138.2),r=3.8,foot=1.25,stem=2.0,R=5.3,rim=4.7,rise=-9,nod=(-22,18),side=18,turn=80),      # the head sits straight on the chest, its joint inside it
- waist=dict(grip=(90,28,152),c=(0,4.6,114.6),r=4.6,foot=1.35,stem=2.6,R=12.4,nod=(-19,27),side=20,turn=45))
+ hip=dict(grip=(0,48,-48),c=(8.3,4.6,86.5),r=4.6,foot=1.4,R=8.6,cone=(8.7,5.9,64.,9.3),flex=(-20,100),out=(0,50),axle=((0,4.3),(1.8,4.2),(2.7,3.1),(8.3,3.1))),
+ knee=dict(c=(8.6,4.3,47.6),R=7.4,eye=4.35,wt=5.2,W=10.8,rc=3.2,hc=1.6,bend=135,back=3,front=52,wf=.43,ring=6.3,side=1),
+ ankle=dict(c=(9.1,3.5,8.4),r=3.3,foot=1.0,stem=1.75,clear=.3,R=5.5,bend=45,back=10,side=(-10,20),turn=6,toeout=12,stud=.6,grip=(25,155,62,118)),      # a ball: toes down/up, sole turned out/in; printed toes out
+ wrist=dict(c=(15.5,2.65,81.5),r=2.5,foot=.7,stem=1.2,clear=.3,R=3.7,flex=35,dev=10,turn=180,stud=.55,grip=(90,38,142)),      # arm frame, like the elbow
+ shoulder=dict(printed=AO,grip=(0,50,-50),c=(13.2,4.7,128.4),r=4.6,foot=1.3,R=7.6,swing=(-60,180),out=(5,90),axle=((0,3.7),(4.4,3.6),(6.0,2.5),(13.2,2.5)),fold=((12.9,115.5),(13.8,124.5))),
+ armtwist=dict(c=(15.1,3.2,116.5),r=3.1,foot=.9,stem=1.95,clear=.3,split=112.3,round=(4.3,4.6),turn=90,grip=(50,130)),      # the upper arm turns about its own length (arm frame)
+ legtwist=dict(c=(8.5,4.3,68.),r=4.3,foot=1.3,stem=2.8,clear=.3,split=62.4,round=(5.7,6.2),turn=80,grip=(50,130)),      # and so does the thigh
+ elbow=dict(c=(15.65,3.9,102.),R=5.5,eye=4.0,wt=3.5,W=8.6,rc=2.1,hc=1.,bend=135,back=3,front=52,wf=.43,ring=4.6,side=-1),
+ neck=dict(grip=(90,40,140),c=(0,4.1,148.2),r=4.0,foot=1.35,stem=2.15,R=5.9,rim=5.4,rise=-24,nod=(-18,16),side=16,turn=80),
+ waist=dict(grip=(90,45,135),c=(0,5.7,118.6),r=5.7,foot=1.4,stem=3.0,R=14.8,nod=(-21,20),side=18,turn=45))
 def hip_out_max(f): return 50-max(0,f-55)*.45        # the more the hip is bent, the less it opens: 50 deg standing, 30 deg at full bend
 # what people have (AAOS / DVA norms, rounded; trunk = the waist's share of the spine)
 HUMAN=dict(hip_flex=(-20,120),hip_out=(0,45),knee=(0,135),ankle=(-20,45),shoulder_swing=(-60,180),shoulder_out=(0,180),elbow=(0,145),neck_nod=(-45,45),neck_side=(-45,45),neck_turn=(-80,80),waist_bend=(-25,60),waist_side=(-25,25),waist_turn=(-45,45))

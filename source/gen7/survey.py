@@ -1,7 +1,7 @@
 """twenty everyday poses: which parts run into each other, and how the posed figure (joints held) really comes to rest on a table"""
 import sys,math,numpy as np; from see import *; from check import man; from stand import mass; from scipy.spatial import ConvexHull; from PIL import Image,ImageDraw,ImageFont
 from tools import render; from multiprocessing import Pool
-N=dict(sh_r=(0,8),sh_l=(0,8),el_r=12,el_l=12,wr_r=(0,0,90),wr_l=(0,0,90))
+N=dict(an_r=(0,0),an_l=(0,0),sh_r=(0,8),sh_l=(0,8),el_r=12,el_l=12,wr_r=(0,0,90),wr_l=(0,0,90))
 def q(**k): return dict(N,**k)
 def both(**k): return {a+s:v for a,v in k.items() for s in('_r','_l')}
 POSES={
@@ -13,7 +13,7 @@ POSES={
  'hand on heart':q(sh_r=(78,25),tw_r=89,el_r=129,wr_r=(3,-8,9)),
  'cross-legged':q(**both(hip=(88,42),lt=-80,kn=118,an=(20,0),sh=(35,15),tw=30,el=50)),
  'chair sit':q(**both(hip=(90,4),kn=88,an=(0,0),sh=(30,8),el=55)),
- 'deep squat':q(**both(hip=(100,18),kn=118,an=(-10,5),lt=-25,sh=(85,10),el=10),waist=(25,0,0)),
+ 'deep squat':q(**both(hip=(100,18),kn=118,an=(-10,5),lt=-25,sh=(85,10),el=10),waist=(20,0,0)),
  'half squat':q(**both(hip=(60,12),kn=64,an=(-4,8),sh=(75,8),el=10),waist=(15,0,0)),
  'one knee':q(hip_r=(90,5),kn_r=90,an_r=(0,0),hip_l=(0,5),kn_l=90,an_l=(45,0),sh_r=(35,8),el_r=60),
  'kneel sit':q(**both(hip=(48,6),kn=135,an=(45,0),sh=(25,8),el=40)),
@@ -22,9 +22,9 @@ POSES={
  'high kick':q(hip_r=(100,5),kn_r=0,an_r=(30,0),an_l=(-3,-9),sh_r=(-20,30),sh_l=(50,30),waist=(5,0,0)),
  'side lunge':q(hip_r=(0,40),an_r=(0,20),hip_l=(30,30),kn_l=45,an_l=(8,20),**both(sh=(0,60))),
  'one leg':q(an_r=(-2,-9),hip_l=(60,5),kn_l=90,**both(sh=(0,60))),
- 'bow':q(**both(hip=(50,0),kn=0,an=(-8,0),sh=(40,8)),waist=(27,0,0),neck=(15,0,0)),
+ 'bow':q(**both(hip=(50,0),kn=0,an=(-8,0),sh=(40,8)),waist=(20,0,0),neck=(15,0,0)),
  'throw':q(hip_r=(-15,15),kn_r=10,an_r=(0,15),hip_l=(25,15),kn_l=25,an_l=(0,15),sh_r=(120,70),el_r=90,sh_l=(70,30),waist=(0,5,35),neck=(0,0,-40)),
- 'crawl':q(**both(hip=(90,4),kn=90,an=(45,0),sh=(90,8),el=0,wr=(0,0,90)),neck=(-32,0,0))}
+ 'crawl':q(**both(hip=(90,4),kn=90,an=(45,0),sh=(90,8),el=0,wr=(0,0,90)),neck=(-18,0,0))}
 JOINT={frozenset(a) for a in(('head','torso'),('torso','pelvis'))}|{frozenset((a+s,b)) for s in('_r','_l') for a,b in(('upper_arm','torso'),('thigh','pelvis'))}|{frozenset((a+s,b+s)) for s in('_r','_l') for a,b in(('upper_arm','humerus'),('humerus','forearm'),('forearm','hand'),('thigh','femur'),('femur','shin'),('shin','foot'))}
 def rest(P,T,feet=None):
     """the table under the figure: of all stable resting faces of its hull the one nearest to upright -> tilt, margin (deg), rotation"""
@@ -40,12 +40,13 @@ def rest(P,T,feet=None):
         if best is None or tilt-.3*min(tip,3)<best[0]: best=(tilt-.3*min(tip,3),tilt,tip,n,sorted(set(who[on])))
     return best
 PRE={'crawl':90}; SEAT=('chair sit',)
+# a joint's grip studs bite up to .85 mm3 by design (with GRIP=0 check.py finds nothing else there), so a joint counts as a hit only above .9
 def one(a):
     name,p=a; P=load(); T=pose(p); X=trimesh.transformations.rotation_matrix(math.radians(PRE.get(name,0)),(1,0,0)); T={k:X@v for k,v in T.items()}; B={k:man(t).transform(T[k][:3]) for k,t in P.items()}; K=list(B); hit=[]
     for i,x in enumerate(K):
         for y in K[:i]:
             v=(B[x]^B[y]).volume()
-            if v>(.45 if frozenset((x,y)) in JOINT else .02): hit.append((x,y,round(v,1)))
+            if v>(.9 if frozenset((x,y)) in JOINT else .02): hit.append((x,y,round(v,1)))
     foot=TUNED.get(name)
     if foot: tip,off,low,lean,n=foot[1]; r=(0,abs(lean),tip,-n,['soles']) if tip>.5 else None; n0=n
     elif name in SEAT: r=(0,0,9.,np.array((0,0,-1.)),['a support']); n0=-r[3]

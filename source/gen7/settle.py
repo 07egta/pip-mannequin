@@ -1,12 +1,12 @@
 """help a pose find its balance: nudge its joints inside their ranges until the feet lie flat and the tip angle is best; and how close the hand comes to places on the body"""
 import sys,time; from survey import *; from spec import J
-LIM=dict(hip=((-20,100),(0,50)),kn=((-3,135),),an=((-10,45),(-10,20)),lt=((-80,80),),waist=((-15,27),(-22,22),(-45,45)),sh=((-60,180),(5,90)),el=((-3,135),))
+LIM=dict(hip=((-20,100),(0,50)),kn=((-3,135),),an=((-10,45),(-10,20)),lt=((-80,80),),waist=((-20,20),(-18,18),(-45,45)),sh=((-60,180),(5,90)),el=((-3,135),))
 from scipy.spatial import cKDTree
 import balance as ba
 P=load(); ba.P={k:t for k,t in P.items()}
 HV={k:type('t',(),dict(vertices=t.vertices[ConvexHull(t.vertices).vertices]))() for k,t in P.items()}
 GOAL={ # joints free to move (right = left when sym), feet that carry, how far a joint may leave the sketch, arms too
- 'half squat':('hip kn an waist sh',('foot_r','foot_l'),1,22),'deep squat':('hip kn an lt waist sh',('foot_r','foot_l'),1,25),'bow':('hip an waist sh',('foot_r','foot_l'),1,20),
+ 'half squat':('hip kn an waist sh',('foot_r','foot_l'),1,22),'deep squat':('hip kn an lt waist sh',('foot_r','foot_l'),1,25),**{k:('an',('foot_r','foot_l'),1,3) for k in('natural stand','arms up','salute','hands on hips','arms crossed','hand on heart')},'bow':('hip an waist sh',('foot_r','foot_l'),1,20),
  'walk':('hip kn an waist sh',('foot_r','foot_l'),0,12),'lunge':('hip kn an waist sh',('foot_r','foot_l'),0,25),'high kick':('hip an waist sh',('foot_l',),0,20),
  'side lunge':('hip kn an waist sh',('foot_r','foot_l'),0,15),'one leg':('hip an waist sh',('foot_r',),0,15),'throw':('hip kn an waist',('foot_r','foot_l'),0,15)}
 SOLES={k:ba.sole(P[k]) for k in('foot_r','foot_l')}
@@ -26,6 +26,8 @@ def tune(n):
             L=LIM[k.split('_')[0]]; v=np.atleast_1d(np.array(q_[k],float)).copy(); v0=np.atleast_1d(np.array(p0[k],float))
             for i in range(min(len(v),len(L))):
                 if not(k=='waist' and i>0 and sym) and r.random()<.7: v[i]=np.clip(np.clip(v[i]+r.normal()*r.choice([6,1.5,.3]),v0[i]-room,v0[i]+room),*L[i])
+            if k[:2]=='an' and len(v)>1:      # nod and side tilt share one ellipse, as in the built joint
+                e=math.hypot(v[0]/J['ankle']['bend' if v[0]>0 else 'back'],v[1]/abs(J['ankle']['side'][1 if v[1]>0 else 0])); v[:2]=v[:2]/max(e,1)
             q_[k]=tuple(v) if np.ndim(q_[k]) else float(v[0])
             if sym and k[-2:] in('_r','_l'): q_[k[:-1]+('l' if k[-1]=='r' else 'r')]=q_[k]
         c=score(q_)
