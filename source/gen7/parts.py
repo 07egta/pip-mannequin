@@ -43,7 +43,10 @@ def fold(z): (x0,z0),(x1,z1)=sh['fold']; return x0+(np.clip(z,105,121)-z0)*(x1-x
 RAW=False
 def skin(f,g,nm):
     if RAW: return f
-    t=tube(nm); return t.put(f,g,*t.fades)
+    t=tube(nm); f=t.put(f,g,*t.fades)
+    if nm in SINK: a,b,r,d=SINK[nm]; f=f-(d*fade((g.z-a)/r)*fade((b-g.z)/r)*fade((3.-g.h)/3.)).astype(np.float32)
+    return f
+SINK=dict(arm=(90,113,4.,.6),leg=(38,60,5.,.45))      # round elbow and knee the underside goes down to the bed, so that no part of the hinge starts in the air
 def tube(nm):
     global RAW
     p=WORK+'nurbs_'+nm+'.pkl'
@@ -51,9 +54,9 @@ def tube(nm):
     RAW=True; lo=.3
     if nm=='leg': g=G(-3,19,-4.5,17,9,95,lo); t=Tube(thigh_top(g,b_leg(g))[0],g,11,93,8.7,6.,nu=28,pitch=4.,lam=2e-4); t.fades=(6.,7.)
     if nm=='arm': g=G(7,26,-3,13,66,128,lo); t=Tube(arm_all(g),g,82,121,15.5,3.6,nu=28,pitch=4.,lam=2e-4,rmax=9.); t.fades=(6.,7.)
-    if nm=='trunk': g=G(-20,20,-3,20,84,118,lo); t=Tube(smax(body(g.x,g.h,g.z),np.abs(g.x)-curve(g.z,CHEST)-9*fade((105-g.z)/8),1.2),g,86,115,0.,6.5,nu=36,pitch=3.5,lam=2e-5,rmax=19.); t.fades=(5.,6.)
+    if nm=='trunk': g=G(-20,20,-3,20,84,118,lo); t=Tube(smax(body(g.x,g.h,g.z),np.abs(g.x)-curve(g.z,CHEST)-WIDE*fade((107-g.z)/18),1.2),g,86,115,0.,6.5,nu=36,pitch=3.5,lam=2e-5,rmax=19.); t.fades=(5.,6.)
     RAW=False; TUBES[nm]=t; return t
-TUBES={}
+TUBES={}; WIDE=5.
 ARMP=R3(Rh(AO),sh['c'])      # upright arm -> as printed
 def arm_body(g):
     P=[sum(ARMP[i,j]*a for j,a in enumerate((g.x,g.h,g.z)))+ARMP[i,3] for i in range(3)]; b=body(P[0],P[1]-ARMH*fade((126-g.z)/12),P[2]); X,Z=P[0],P[2]; c=sh['c']; b=smin(b,roundcone(g.x,g.h,g.z,(15.6,3.5,108.),3.9,(15.6,3.4,93.),3.7),1.)      # the piece over the elbow rests on the bed too
@@ -66,7 +69,9 @@ def arm_body(g):
     return smax(f,np.minimum(sph(g,c,sh['R']),np.maximum(fold(Z)+SG/2-X,Z-c[2])),.4).astype(np.float32)
 def arm_all(g):      # upper arm and forearm in one
     a=arm_body(g); w=fade((el['c'][2]-5.-g.z)/7); af=a+w*(smin(a,roundcone(g.x,g.h,g.z,wr['c'],wr['R'],(15.7,3.4,92.),4.15),2.)-a)
-    af=backed(calm(af,g,1.5,75,104,5.,4.5),g,15.6,curve(g.z,((70,6.),(78,4.),(84,2.7),(90,2.1),(95,2.8),(101,6.)),2.)); return skin(af,g,'arm')
+    af=backed(calm(af,g,1.5,75,104,5.,4.5),g,15.6,curve(g.z,((70,6.),(78,4.),(84,2.7),(90,2.1),(95,2.8),(101,6.)),2.)); af=skin(af,g,'arm')
+    if RAW: return af
+    q=at_['r']+SG; return smin(af,smax(sph(g,at_['c'],q+1.2),((.9*(np.abs(g.x-at_['c'][0])-.72*q)-g.h)*.72),.6),1.2)      # flesh round the ball of the twist joint
 def arch(g,j,half,top):      # behind a neck the wall would end in a ragged film: open it as one clean arch, a little wider than the stem needs
     c=j['c']; D=c[2]-g.z; a=math.radians(half); f=smax(np.abs(g.x-c[0])*math.cos(a)-D*math.sin(a)-j['stem']-j.get('clear',.38)-.45,.62*j['r']-D,1.6); return smax(f,g.h-top,.6)
 def head_surface(g):

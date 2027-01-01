@@ -39,7 +39,7 @@ def main():
     s=fill(s,h0); z=lo[2]+H*np.arange(s.shape[2]); h=h0+H*np.arange(s.shape[1]); P=np.array(BACK,float); f=PI(P[:,0],P[:,1]); u=np.clip(z,0,162); b,sl=f(u),f.derivative()(u)
     s=smax(s,((b-.6)[None,None,:]-h[None,:,None])/np.sqrt(1+sl*sl)[None,None,:],.8)
     x=np.abs(lo[0]+H*np.arange(s.shape[0])); armx=13.2+np.maximum(128.4-z,0)*np.tan(np.radians(AO)); isarm=(x[:,None]>armx[None,:]-5.6)&(z[None,:]<124); isarm|=np.hypot(x[:,None]-13.2,z[None,:]-128.4)<8.1; isarm|=(x[:,None]>13.)&(z[None,:]>118)
-    a=guard(x,h,z,TRUNK); b_=guard(x,h,z,LEG); a[:,:,z<78]=99; b_[:,:,z>97]=99; g=np.minimum(a,b_); g=np.where(isarm[:,None,:],-9,g); s=smax(s,g,1.)
+    a=guard(x,h,z,TRUNK); b_=guard(x,h,z,LEG); a+=(9*fade((88-z)/14)).astype(np.float32); b_+=(4*fade((z-89)/17)+9*fade((z-100)/12)).astype(np.float32); g=-smax(-a,-b_,2.); g=np.where(isarm[:,None,:],-9,g); s=smax(s,g,1.)
     s=fair(s,x,z,isarm); k=int(round(-lo[0]/H)); s=nd.gaussian_filter(s,.35/H).astype(np.float32); np.savez(W+'body.npz',s=s,o=np.array([lo[0],h0,lo[2]]))
     print('body',s.shape,'bed contact half',[(int(a),round(float((s[k:,int(round(.1-h0/H)),int((a-lo[2])/H)]<0).sum()*H),1)) for a in range(4,160,8)])
 if __name__=='__main__': main()

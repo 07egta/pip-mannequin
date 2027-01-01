@@ -108,6 +108,7 @@ def hinge_pins(j,lower):
         if lower: d=j['rc']+.414*SG+SGZ-SG; o.append(along((c[0]+s*(w+.3),c[1],c[2]),(c[0]+s*(w-j['hc']),c[1],c[2]),d+.3,d-j['hc']))
         else: p=w+SG; o+= [along((c[0]+s*p,c[1],c[2]),(c[0]+s*(p-j['hc']),c[1],c[2]),j['rc'],j['rc']-j['hc']),along((c[0]+s*(p+.6),c[1],c[2]),(c[0]+s*p,c[1],c[2]),j['rc'],j['rc'])]
     return M.batch_boolean(o,m3.OpType.Add)
+CLICK=(.13,.26)      # depth and half width of a notch. Shallower than BITE: a little friction stays, so that nothing rattles
 def hinge_grip(j,lower):
     if NOGRIP: return M()
     return hinge_grip_(j,lower)
@@ -118,6 +119,9 @@ def hinge_grip_(j,lower):    # small ridges on the tongue: loose in their groove
         for s in(1,-1):
             b,t=(w-.25,w+SG+BITE) if lower else (w+SG-.3,w+SG+BITE+1.42*SG); q=[(c[0]+s*b,-c[1]-(t-b)),(c[0]+s*t,-c[1]),(c[0]+s*b,-c[1]+(t-b))]; cs=m3.CrossSection([q]); cs=cs if cs.area()>0 else m3.CrossSection([q[::-1]]); e=0 if lower else max(.35,SG+.01)
             o.append(M.extrude(cs,z1-z0+2*e).translate((0,0,z0-e)))
+            if not lower and j.get('click'):      # shallow notches every few degrees: the ridge drops in with a click
+                d,hw=CLICK; f=c[0]+s*(w+SG); k=[(f-s*.3,-c[1]-hw*(1+.3/d)),(f+s*d,-c[1]),(f-s*.3,-c[1]+hw*(1+.3/d))]; cs=m3.CrossSection([k]); cs=cs if cs.area()>0 else m3.CrossSection([k[::-1]]); q=M.extrude(cs,z1-z0+.2).translate((0,0,z0-.1)); F=np.diag([1,-1,1.])
+                for t in np.arange(j['click'],j['bend']-4,j['click']): A=R3(Fx(-j['side']*t),c); o.append(q.transform(np.c_[F@A[:,:3]@F,F@A[:,3]]))
     return M.batch_boolean(o,m3.OpType.Add) if o else M()
 # ---- fields -> solids
 def tomesh(f,g,tol=.008,both=False,whole=False):
