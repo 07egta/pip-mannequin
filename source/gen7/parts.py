@@ -28,12 +28,14 @@ def roundcone(x,h,z,a,ra,b,rb):
     a,b=np.array(a,float),np.array(b,float); d=b-a; L=np.linalg.norm(d); d/=L; X,H,Z=x-a[0],h-a[1],z-a[2]; y=X*d[0]+H*d[1]+Z*d[2]; r=np.sqrt(np.maximum(X*X+H*H+Z*Z-y*y,0)); s=(ra-rb)/L; c=math.sqrt(1-s*s); k=-r*s+y*c
     return np.where(k<0,np.hypot(r,y)-ra,np.where(k>L*c,np.hypot(r,y-L)-rb,r*c+y*s-ra)).astype(np.float32)
 # ---- outer shapes of the limbs, before their neighbours are cut away
-HIPTOP=(9.2,10.2)
+HIPTOP=(9.2,10.2,1.9); HUB=(7.5,125.,45.)
 def thigh_top(g,b):
     # a second ball (RT), a little outwards and forwards of the joint, fills the hip up to the pelvis's edge, so that only a thin line is left there; inside, a panel of the pelvis (round about the flex axis, radius RP) fills the groin.
-    q=hip['c']; RT,RP=HIPTOP; x,h,z=g.x,g.h,g.z; dx,dz=x-q[0],z-q[2]; rho=np.hypot(h-q[1],dz); v=np.sqrt(x*x+1.)-1; drum=(rho-RP+.36*v)/1.06; sp=sph(g,q,0); inn=np.minimum(SG-drum,q[0]-.6-x)
-    top=sph(g,(q[0]+3.3,q[1]+1.8,q[2]+.3),RT); low=smax(roundcone(x,h,z,q,hip['R'],hip['cone'][:3],hip['cone'][3]),inn,.5); low=np.minimum(low,smax(z-70,inn,.5)); low=smin(low,smax(sph(g,(9.,6.4,78.5),9.4),inn,.5),2.5)
-    f=smin(smin(sp-hip['R'],top,1.5),low,2.5); f=smax(b,f,1.); return smax(f,(.2+.5*bed(h)-x).astype(np.float32),.9).astype(np.float32),drum
+    q=hip['c']; RT,RP,RO=HIPTOP; x,h,z=g.x,g.h,g.z; dx,dz=x-q[0],z-q[2]; rho=np.hypot(h-q[1],dz); v=np.sqrt(x*x+1.)-1
+    th=np.degrees(np.arctan2(dz,h-q[1])); th=np.where(th>95,th-360,th); w=np.clip((th+HUB[1])/(HUB[1]-HUB[2]),0,1); w=w*w*(3-2*w); drum=(rho-(HUB[0]+(RP-HUB[0])*w)+.36*v)/(1.06+.25*4*w*(1-w))      # underneath, the thighs close up to the small hub; in front they stay clear of what the pelvis needs when they bend
+    sp=sph(g,q,0); inn=np.minimum(SG-drum,q[0]-.6-x)
+    top=sph(g,(q[0]+RO,q[1]+1.5,q[2]+.3),RT); low=smax(roundcone(x,h,z,q,hip['R'],hip['cone'][:3],hip['cone'][3]),inn,1.2); low=np.minimum(low,smax(z-70,inn,1.2)); low=smin(low,smax(sph(g,(9.,6.4,78.5),9.4),inn,1.2),2.5)
+    f=smin(smin(sp-hip['R'],top,1.),low,2.); f=smax(b,f,1.); return smax(f,(.2+.5*bed(h)-x).astype(np.float32),.9).astype(np.float32),drum
 def fold(z): (x0,z0),(x1,z1)=sh['fold']; return x0+(np.clip(z,105,121)-z0)*(x1-x0)/(z1-z0)
 ARMP=R3(Rh(AO),sh['c'])      # upright arm -> as printed
 def arm_body(g):
@@ -70,15 +72,17 @@ def arm(_=0):
     o={}; g=G(7,26,-.45,13,60,136); a=arm_body(g); fa=hinge_child(g,a,el,-1); ua=smax(a,hinge_upper(g,el),.5); ua=smax(ua,-sideslot(g,sh,AO-sh['out'][0]-AO+2,-sh['out'][1]-1.5),.5); ua=carve(ua,g,fa,g,hinge_moves(el,-1),c=el['c'],reach=20)
     at=ARMP; X=sum(ARMP[0,j]*v for j,v in enumerate((g.x,g.h,g.z)))+ARMP[0,3]; ua=smax(ua,np.minimum(np.where(g.z>122,8.6,SLEEVE)-X,3.4-g.h).astype(np.float32),.3); up,lo=split(np.maximum(ua,-hinge_roof(g,el)),g,at_,fa,g,twists(at_,el,-1,16),el['c'],22)
     o.update(finish('upper_arm',(tomesh(up,g)-cup(sh)-cup(at_)).transform(carried(at)),1)); o.update(finish('humerus',(tomesh(lo,g)-hinge_grip(el,0)+hinge_pins(el,0)+ball(at_)+twist_stub(at_)).transform(carried(at)),1))
-    f=smin(fa,roundcone(g.x,g.h,g.z,wr['c'],wr['R'],(15.7,3.4,92.5),4.05),2.); f=smax(fa+np.clip((el['c'][2]-8.2-g.z)/4,0,1)*(f-fa),below(g,wr),.5)      # a cuff that holds the wrist's ball
+    f=smin(fa,roundcone(g.x,g.h,g.z,wr['c'],wr['R'],(15.7,3.4,92.),4.15),2.); w=np.clip((el['c'][2]-8.2-g.z)/5,0,1); f=smax(fa+w*w*(3-2*w)*(f-fa),taper(g,wr),.8)      # a cuff that holds the wrist's ball
     gw=G(8,30,-.45,8,56,84); hd=carve(hand_form(gw),gw,f,g,[inv(m) for m in wrist_moves(tuple(range(-180,180,30)),n=6)],c=wr['c'],reach=14)
     q=tomesh(np.maximum(f,-necksweep(g,wr,wrist_moves(n=12,rings=(0,.25,.5,.75,1.)))),g); q=q-hinge_pins(el,1)+(hinge_grip(el,1))-cup(wr); o.update(finish('forearm',q.transform(carried(at)),1))
     q=tomesh(hd,gw)+ball(wr)+stub(wr,2.2); o.update(finish('hand',q.transform(carried(at)),1)); return o
 # a flat open hand, palm up as the figure lies on its back: dx towards the thumb side and z of the knuckle, length, slant, radius
 FINGERS=dict(index=(3.35,71.,6.9,4.,1.02),middle=(1.1,71.3,8.0,1.,1.07),ring=(-1.15,71.,7.2,-2.,1.02),little=(-3.3,70.3,5.6,-5.5,.92))
 THUMB=((1.8,75.6,1.6),(4.8,72.6,1.35),(6.0,68.6,1.05))
+def taper(g,j):      # the forearm narrows without a step into the ball-shaped end at the wrist
+    c=j['c']; d=np.maximum(g.z-c[2],0); return np.where(g.z<c[2],sph(g,c,j['R']),(np.hypot(g.x-c[0]-.02*d,g.h-c[1]-.1*d)-j['R']-.1*d-.013*d*d)/1.06).astype(np.float32)
 def hand_form(g):
-    cx=wr['c'][0]; P=lambda dx,h,z:(cx+dx,h,z); f=roundcone(g.x,g.h,g.z,P(0,2.2,76.4),2.35,P(0,1.7,73.),1.75)
+    cx=wr['c'][0]; P=lambda dx,h,z:(cx+dx,h,z); f=roundcone(g.x,g.h,g.z,P(0,2.6,78.),3.5,P(0,1.75,72.6),1.8)      # the root of the hand wraps the forearm's round end
     for dx,z,L,a,r in FINGERS.values(): f=smin(f,roundcone(g.x,g.h,g.z,P(dx*.5,1.5,75.4),1.55,P(dx,1.02,z),r+.12),1.3)      # the palm
     (x0,z0,r0),(x1,z1,r1),(x2,z2,r2)=THUMB; f=smin(f,roundcone(g.x,g.h,g.z,P(x0,1.6,z0),r0,P(x1,1.3,z1),r1),1.2); f=smin(f,roundcone(g.x,g.h,g.z,P(x1,1.3,z1),r1,P(x2,.9,z2),r2),.6)
     for dx,z,L,a,r in FINGERS.values(): t=math.radians(a); e=r*.9; l=L-e; f=smin(f,roundcone(g.x,g.h,g.z,P(dx,.8*r,z),r,P(dx+l*math.sin(t),.74*e,z-l*math.cos(t)),e),.3)

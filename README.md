@@ -8,7 +8,7 @@ Print-in-place humanoid with realistic proportions, about 16 cm tall. PLA, Flash
 - `print/robot_all.zip` : normal and Dummy 13 compatible versions, tests, foot stand, settings note
 - `print/robot_clearance_5.zip` : five full bodies on one 256 mm plate. Dots on the chest 1-5 = 0.20 / 0.25 / 0.30 / 0.35 / 0.40 mm
 - `print/elbow_clearance_5.stl` : elbow joint clearance test, five elbows, dots 1-5 as above
-- `variants/articulated_clean_no_sockets.3mf` : the current figure (gen7.4) as 3MF
+- `variants/articulated_clean_no_sockets.3mf` : the current figure (gen7.5) as 3MF
 - `print/` and `dummy13/d13_figure.3mf` still hold the previous version (gen7.1)
 - `variants/` (others), `addons/` : earlier generations. The stands in `addons/` need the old back socket and do not fit gen7
 - `source/gen7/` : scripts that reproduce the current figure. `source/gen6`, `mh`, `parts` : earlier generation
