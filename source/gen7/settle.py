@@ -1,6 +1,7 @@
 """help a pose find its balance: nudge its joints inside their ranges until the feet lie flat and the tip angle is best; and how close the hand comes to places on the body"""
 import sys,time; from survey import *; from spec import J
-LIM=dict(hip=((-20,100),(0,50)),kn=((-3,135),),an=((-10,45),(-10,20)),lt=((-80,80),),waist=((-20,20),(-18,18),(-45,45)),sh=((-60,180),(5,90)),el=((-3,135),))
+from spec import hip_out_max
+LIM=dict(hip=((-20,90),(0,45)),kn=((-3,125),),an=((-10,45),(-10,20)),lt=((-80,80),),waist=((-20,18),(-18,18),(-45,45)),sh=((-60,180),(5,90)),el=((-3,125),))
 from scipy.spatial import cKDTree
 import balance as ba
 P=load(); ba.P={k:t for k,t in P.items()}
@@ -28,6 +29,8 @@ def tune(n):
                 if not(k=='waist' and i>0 and sym) and r.random()<.7: v[i]=np.clip(np.clip(v[i]+r.normal()*r.choice([6,1.5,.3]),v0[i]-room,v0[i]+room),*L[i])
             if k[:2]=='an' and len(v)>1:      # nod and side tilt share one ellipse, as in the built joint
                 e=math.hypot(v[0]/J['ankle']['bend' if v[0]>0 else 'back'],v[1]/abs(J['ankle']['side'][1 if v[1]>0 else 0])); v[:2]=v[:2]/max(e,1)
+            if k=='waist': v[:2]=v[:2]/max(math.hypot(v[0]/J['waist']['nod'][1 if v[0]>0 else 0],v[1]/J['waist']['side'])/(1-.45*abs(v[2])/J['waist']['turn']),1)
+            if k.startswith('hip'): v[1]=min(v[1],hip_out_max(v[0]))      # the deeper the bend, the less it opens
             q_[k]=tuple(v) if np.ndim(q_[k]) else float(v[0])
             if sym and k[-2:] in('_r','_l'): q_[k[:-1]+('l' if k[-1]=='r' else 'r')]=q_[k]
         c=score(q_)
@@ -38,7 +41,7 @@ def reach(twist):
     """closest the right palm gets to places on the body; twist = range of a turn in the upper arm that the figure does not have"""
     r=np.random.default_rng(1); T0=pose({}); A=m4(R3(Rh(AO),J['shoulder']['c'])); palm=A@np.array([J['wrist']['c'][0],-3.,70.,1.]); G={'chin':(0,-20,141),'brow':(6,-19,153),'other shoulder':(-15,-15,127),'hip side':(16,-8,92),'belly':(3,-17,108),'other hand (middle, in front)':(0,-28,112),'back of waist':(4,2,104)}; best={k:(99,) for k in G}
     for _ in range(25000):
-        sw,ou,el,tw=r.uniform(-60,180),r.uniform(5,90),r.uniform(-3,135),r.uniform(-twist,twist) if twist else 0; w=(r.uniform(-25,25),0)
+        sw,ou,el,tw=r.uniform(-60,180),r.uniform(5,90),r.uniform(-3,125),r.uniform(-twist,twist) if twist else 0; w=(r.uniform(-25,25),0)
         E=A@m4(R3(Tz(tw),J['elbow']['c']))@m4(R3(Fx(el),J['elbow']['c']))@m4(R3(Rh(w[0]),J['wrist']['c']))@np.linalg.inv(A); x=(m4(R3(Fx(sw)@Rh(ou-AO),J['shoulder']['c']))@E@palm)[:3]
         for k,v in G.items():
             d=np.linalg.norm(x-v)

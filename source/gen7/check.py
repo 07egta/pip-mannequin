@@ -29,9 +29,9 @@ def jobs():
             for r in(.5,1):
                 for a in range(0,360,20): o.append((n,{key:f(r*math.cos(math.radians(a)),r*math.sin(math.radians(a)),t)},pr))
     for t in A(13,-J['armtwist']['turn'],J['armtwist']['turn']):
-        o.append(('arm twist',{'tw_r':t},('upper_arm_r','humerus_r'))); o+=[('arm twist, elbow bent',{'tw_r':t,'el_r':e},('upper_arm_r','forearm_r')) for e in(60,90,110,125,135)]
+        o.append(('arm twist',{'tw_r':t},('upper_arm_r','humerus_r'))); o+=[('arm twist, elbow bent',{'tw_r':t,'el_r':e},('upper_arm_r','forearm_r')) for e in(60,90,110,125)]
     for t in A(13,-J['legtwist']['turn'],J['legtwist']['turn']):
-        o.append(('thigh twist',{'lt_r':t},('thigh_r','femur_r'))); o+=[('thigh twist, knee bent',{'lt_r':t,'kn_r':e},('thigh_r','shin_r')) for e in(60,90,110,125,135)]
+        o.append(('thigh twist',{'lt_r':t},('thigh_r','femur_r'))); o+=[('thigh twist, knee bent',{'lt_r':t,'kn_r':e},('thigh_r','shin_r')) for e in(60,90,110,125)]
     return o
 def gap(a): return a,Q[a[0]].min_gap(Q[a[1]],3.)
 def capt(a):
@@ -48,7 +48,7 @@ if __name__=='__main__':
     print('overhang mm2 flatter than 50/40/30/20:',{k:over(t) for k,t in P.items() if not k.endswith('_l')})
     with Pool(4,init,(f,)) as p:
         ks=list(P); g=[p.apply_async(gap,((a,b),)) for i,a in enumerate(ks) for b in ks[i+1:] if not(a.endswith('_l') and b.endswith('_l'))]
-        r=p.map(one,jobs(),8); c=p.map(capt,[(pr,{}) for pr in PAIRS]+[(('pelvis','thigh_r'),{'hip_r':(100,30)}),(('pelvis','thigh_r'),{'hip_r':(0,50)}),(('torso','upper_arm_r'),{'sh_r':(0,90)}),(('pelvis','torso'),{'waist':(20,0,0)}),(('pelvis','torso'),{'waist':(0,18,0)}),(('torso','head'),{'neck':(16,0,0)}),(('torso','head'),{'neck':(0,16,0)}),(('shin_r','foot_r'),{'an_r':45}),(('shin_r','foot_r'),{'an_r':(0,20)}),(('forearm_r','hand_r'),{'wr_r':(25,0,0)}),(('forearm_r','hand_r'),{'wr_r':(0,8,60)})],1); g=[x.get() for x in g]
+        r=p.map(one,jobs(),8); c=p.map(capt,[(pr,{}) for pr in PAIRS]+[(('pelvis','thigh_r'),{'hip_r':(90,30)}),(('pelvis','thigh_r'),{'hip_r':(0,45)}),(('torso','upper_arm_r'),{'sh_r':(0,90)}),(('pelvis','torso'),{'waist':(18,0,0)}),(('pelvis','torso'),{'waist':(0,18,0)}),(('torso','head'),{'neck':(16,0,0)}),(('torso','head'),{'neck':(0,16,0)}),(('shin_r','foot_r'),{'an_r':45}),(('shin_r','foot_r'),{'an_r':(0,20)}),(('forearm_r','hand_r'),{'wr_r':(25,0,0)}),(('forearm_r','hand_r'),{'wr_r':(0,8,60)})],1); g=[x.get() for x in g]
     print('gaps <0.6:',{a[0]+'/'+a[1]:round(v,3) for a,v in g if v<.6})
     bad=[a for a,v in g if v<.27]; print('FUSED OR TOO CLOSE' if bad else 'all gaps ok',bad)
     for n in dict.fromkeys(x[0] for x in r):

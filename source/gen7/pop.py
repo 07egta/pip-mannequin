@@ -14,7 +14,7 @@ def one(a):
     return j,p,round(best[0],1),best[1]
 if __name__=='__main__':
     only=sys.argv[1:]
-    X=[(*q,{}) for q in PR]+[('upper_arm_r','humerus_r','armtwist',{'tw_r':90}),('thigh_r','femur_r','legtwist',{'lt_r':45}),('shin_r','foot_r','ankle',{'an_r':45}),('shin_r','foot_r','ankle',{'an_r':(0,20)}),('forearm_r','hand_r','wrist',{'wr_r':(25,0,0)}),('pelvis','thigh_r','hip',{'hip_r':(0,50)}),('torso','upper_arm_r','shoulder',{'sh_r':(0,90)})]
+    X=[(*q,{}) for q in PR]+[('upper_arm_r','humerus_r','armtwist',{'tw_r':90}),('thigh_r','femur_r','legtwist',{'lt_r':45}),('shin_r','foot_r','ankle',{'an_r':45}),('shin_r','foot_r','ankle',{'an_r':(0,20)}),('forearm_r','hand_r','wrist',{'wr_r':(25,0,0)}),('pelvis','thigh_r','hip',{'hip_r':(0,45)}),('torso','upper_arm_r','shoulder',{'sh_r':(0,90)})]
     X=[x for x in X if not only or x[2] in only]
     with Pool(4) as p:
         for r in p.imap(one,X,1): print(*r)
