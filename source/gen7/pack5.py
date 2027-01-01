@@ -1,7 +1,7 @@
 """tightest way to put five figures (alternately head up and head down) on the plate: free offsets, then the whole row turned"""
 import numpy as np,math,json; from files import *; import shapely; from shapely.geometry import MultiPolygon,Polygon; from shapely.affinity import translate as tr,rotate as ro; from multiprocessing import Pool
-GAP=2.5
-u=M.batch_boolean([lay(v) for v in figure('fig').values()],m3.OpType.Add).project(); u=shapely.unary_union([Polygon(p) for p in u.to_polygons() if len(p)>3]).simplify(.15); u=max(u.geoms,key=lambda g:g.area) if 0 else u
+GAP=2.1
+u=M.batch_boolean([lay(v) for v in figure(os.environ.get('OUTLINE','fig')).values()],m3.OpType.Add).project(); u=shapely.unary_union([Polygon(p) for p in u.to_polygons() if len(p)>3]).simplify(.15); u=max(u.geoms,key=lambda g:g.area) if 0 else u
 c=shapely.box(*u.bounds).centroid; u=tr(u,-c.x,-c.y); d=ro(u,180,origin=(0,0)); ug=u.buffer(GAP,quad_segs=4); dg=d.buffer(GAP,quad_segs=4); [shapely.prepare(a) for a in(ug,dg)]
 Y=np.arange(-96,97,4.)
 def first(a):

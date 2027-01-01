@@ -49,14 +49,21 @@ def along(a,b,r0,r1,n=96):  # cone frustum from a to b, points (x,h,z)
     else: R=np.diag([1,1,1.]) if d[2]>0 else np.diag([1,-1,-1.])
     return q.transform(np.c_[R,a])
 def vee(c,r,t,base): h=c[1]; return [(h-t-.01,base),(h-t+(0),base),(h,base+t),(h+t,base)]
+def bumps(j,hole):   # blunt cones round the ball's waist, each loose in a dimple of its own as printed; whichever way the joint turns they leave it and rub
+    c,r,o=j['c'],j['r'],[]; e=SG+BITE; a=.35
+    for t in j['grip']:
+        if not hole: t+=j.get('printed',0)
+        u=(c_(t),s_(t)); P=lambda d:(c[0]+u[0]*d,c[1],c[2]+u[1]*d)
+        o.append(along(P(r-.35),P(r+e+SG),a+e+.35+1.42*SG,a+.42*SG,32) if hole else along(P(r-.35),P(r+e),a+e+.35,a,32))
+    return M.batch_boolean(o,m3.OpType.Add)
 def ball(j,grip=True):
     c,r,f=j['c'],j['r'],j['foot']; h=c[1]; q=revh([(0,0),(0,f)]+arc(h,r,135,0),c)
-    if grip: e=SG+BITE; q+=revh([(h-e-.3,r-.3),(h,r+e),(h+e+.3,r-.3)],c)
+    if grip and not NOGRIP: q+=bumps(j,0)
     return q
-BITE=.05
+NOGRIP=os.environ.get('GRIP')=='0'      # plain joints, to test that nothing else touches
 def cup(j,grip=True):
     c,r,f=j['c'],j['r'],j['foot']; h=c[1]; C=r+SG; t=.4*C; top=h+C*1.41421-t+SGZ-SG; q=revh([(-1,0),(-1,f+.28+SG),(0,f+.28+SG)]+arc(h,C,135,45)+[(top,t),(top,0)],c)
-    if grip: e=SG+BITE+1.42*SG; q+=revh([(h-e,r),(h,r+e),(h+e,r)],c)
+    if grip and not NOGRIP: q+=bumps(j,1)
     return q
 def rev_dist(x,r,P):    # distance to a solid turned about an axis; P = (along, radius), runs on at both ends
     P=((-40,P[0][1]),)+tuple(P)+((40,P[-1][1]),); d=None
@@ -94,7 +101,10 @@ def hinge_pins(j,lower):
         if lower: d=j['rc']+.414*SG+SGZ-SG; o.append(along((c[0]+s*(w+.3),c[1],c[2]),(c[0]+s*(w-j['hc']),c[1],c[2]),d+.3,d-j['hc']))
         else: p=w+SG; o+= [along((c[0]+s*p,c[1],c[2]),(c[0]+s*(p-j['hc']),c[1],c[2]),j['rc'],j['rc']-j['hc']),along((c[0]+s*(p+.6),c[1],c[2]),(c[0]+s*p,c[1],c[2]),j['rc'],j['rc'])]
     return M.batch_boolean(o,m3.OpType.Add)
-def hinge_grip(j,lower):    # small ridges on the tongue: loose in their grooves as printed, rubbing once the joint has turned
+def hinge_grip(j,lower):
+    if NOGRIP: return M()
+    return hinge_grip_(j,lower)
+def hinge_grip_(j,lower):    # small ridges on the tongue: loose in their grooves as printed, rubbing once the joint has turned
     c=j['c']; w=j['wt']/2; o=[]
     for z0,z1 in((c[2]+j['rc']+.5,c[2]+j['eye']-.15),(c[2]-j['eye']-1.,c[2]-j['rc']-.5)):
         if z1-z0<.5: continue
@@ -112,6 +122,16 @@ def tomesh(f,g,tol=.008,both=False,whole=False):
 def biggest(q): d=q.decompose(); return max(d,key=lambda a:a.volume()) if len(d)>1 else q
 def ease(f,g,sg,w): f=np.broadcast_to(f,g.n).astype(np.float32); return f+w*np.maximum(gaussian_filter(f,sg/g.S,mode='nearest')-f,0)
 def tm(q): e=q.to_mesh(); return trimesh.Trimesh(np.asarray(e.vert_properties)[:,:3],np.asarray(e.tri_verts),process=False)
+def lean_moves(c,fx,rh,turns,n=9,rings=(0,.5,1.)):
+    """child placements: Fx between fx[0]..fx[1] and Rh between rh[0]..rh[1] inside one ellipse, spun about its own stem"""
+    o=[]
+    for t in turns:
+        for r in rings:
+            for a in np.arange(0,360,360/(4*n)) if r else(0,):
+                p,q=r*c_(a),r*s_(a); o.append(R3(Fx(p*(fx[1] if p>0 else -fx[0]))@Rh(q*(rh[1] if q>0 else -rh[0]))@Tz(t),c))
+    return o
+def ankle_moves(turns=(0,),**k): a=J['ankle']; return lean_moves(a['c'],(-a['bend'],a['back']),(-a['side'][1],-a['side'][0]),turns,**k)
+def wrist_moves(turns=(0,),**k): a=J['wrist']; return lean_moves(a['c'],(-a['dev'],a['dev']),(-a['flex'],a['flex']),turns,**k)
 def leans(j,n=8,turns=(0,)):  # forward/back and side bend inside one ellipse, for each turn
     o=[]; 
     for t in turns:

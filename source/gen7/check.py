@@ -7,7 +7,7 @@ from multiprocessing import Pool
 def man(t): return M(m3.Mesh(np.asarray(t.vertices,np.float32),np.asarray(t.faces,np.uint32)))
 Q={}
 def init(f): Q.update({k:man(v) for k,v in load(f).items()})
-PAIRS=[('torso','head'),('torso','upper_arm_r'),('upper_arm_r','forearm_r'),('pelvis','torso'),('pelvis','thigh_r'),('thigh_r','shin_r'),('shin_r','foot_r')]
+PAIRS=[('torso','head'),('torso','upper_arm_r'),('upper_arm_r','forearm_r'),('pelvis','torso'),('pelvis','thigh_r'),('thigh_r','shin_r'),('shin_r','foot_r'),('forearm_r','hand_r')]
 def at(k,T): return Q[k].transform(T[k][:3])
 def one(a):
     n,p,pr=a; T=pose(p); return n,p,pr,(at(pr[0],T)^at(pr[1],T)).volume()
@@ -24,7 +24,10 @@ def jobs():
     for f in A(17,*J['hip']['flex']):
         for q in A(7,0,hip_out_max(f)): o.append(('hip',{'hip_r':(f,q)},('pelvis','thigh_r')))
     for e in A(24,-J['knee']['back'],J['knee']['bend']): o.append(('knee',{'kn_r':e},('thigh_r','shin_r')))
-    for e in A(16,-J['ankle']['back'],J['ankle']['bend']): o.append(('ankle',{'an_r':e},('shin_r','foot_r')))
+    for n,pr,key,f in(('ankle',('shin_r','foot_r'),'an_r',lambda p,q,t:((J['ankle']['bend'] if p>0 else J['ankle']['back'])*p,(J['ankle']['side'][1] if q>0 else -J['ankle']['side'][0])*q,t*J['ankle']['turn'])),('wrist',('forearm_r','hand_r'),'wr_r',lambda p,q,t:(J['wrist']['flex']*p,J['wrist']['dev']*q,t*J['wrist']['turn']))):
+        for t in((-1,-.5,-.25,0,.25,.5,1) if n=='wrist' else (-1,0,1)):
+            for r in(.5,1):
+                for a in range(0,360,20): o.append((n,{key:f(r*math.cos(math.radians(a)),r*math.sin(math.radians(a)),t)},pr))
     return o
 def gap(a): return a,Q[a[0]].min_gap(Q[a[1]],3.)
 def capt(a):
@@ -41,7 +44,7 @@ if __name__=='__main__':
     print('overhang mm2 flatter than 50/40/30/20:',{k:over(t) for k,t in P.items() if not k.endswith('_l')})
     with Pool(4,init,(f,)) as p:
         ks=list(P); g=[p.apply_async(gap,((a,b),)) for i,a in enumerate(ks) for b in ks[i+1:] if not(a.endswith('_l') and b.endswith('_l'))]
-        r=p.map(one,jobs(),8); c=p.map(capt,[(pr,{}) for pr in PAIRS]+[(('pelvis','thigh_r'),{'hip_r':(100,30)}),(('pelvis','thigh_r'),{'hip_r':(0,50)}),(('torso','upper_arm_r'),{'sh_r':(0,90)}),(('pelvis','torso'),{'waist':(27,0,0)}),(('pelvis','torso'),{'waist':(0,22,0)}),(('torso','head'),{'neck':(30,0,0)}),(('torso','head'),{'neck':(0,24,0)})],1); g=[x.get() for x in g]
+        r=p.map(one,jobs(),8); c=p.map(capt,[(pr,{}) for pr in PAIRS]+[(('pelvis','thigh_r'),{'hip_r':(100,30)}),(('pelvis','thigh_r'),{'hip_r':(0,50)}),(('torso','upper_arm_r'),{'sh_r':(0,90)}),(('pelvis','torso'),{'waist':(27,0,0)}),(('pelvis','torso'),{'waist':(0,22,0)}),(('torso','head'),{'neck':(30,0,0)}),(('torso','head'),{'neck':(0,24,0)}),(('shin_r','foot_r'),{'an_r':45}),(('shin_r','foot_r'),{'an_r':(0,20)}),(('forearm_r','hand_r'),{'wr_r':(25,0,0)}),(('forearm_r','hand_r'),{'wr_r':(0,8,60)})],1); g=[x.get() for x in g]
     print('gaps <0.6:',{a[0]+'/'+a[1]:round(v,3) for a,v in g if v<.6})
     for n in dict.fromkeys(x[0] for x in r):
         b=[x for x in r if x[0]==n]; w=max(b,key=lambda x:x[3]); print(f'{n}: {len(b)} poses, {sum(x[3]>.02 for x in b)} overlap, worst {w[3]:.3f} mm3 at {({k:np.round(v,0).tolist() for k,v in w[1].items()})}')

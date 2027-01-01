@@ -1,6 +1,6 @@
 from mk import *
 import pickle
-hip,kn,an,sh,el,nk,wa=[J[k] for k in('hip','knee','ankle','shoulder','elbow','neck','waist')]
+hip,kn,an,sh,el,nk,wa,wr=[J[k] for k in('hip','knee','ankle','shoulder','elbow','neck','waist','wrist')]
 SOLE_Z=.3; SLEEVE=12.2     # the sleeve's bed side ends here, before it gets paper thin
 FOOT=dict(z=8.,long=4.2,wide=.16,out=5.)      # toes longer and broader, turned out a little
 def footwarp(x,h,z):      # where a point of the finished foot comes from in the outer form
@@ -39,17 +39,32 @@ def finish(nm,q,mirror=False):
 def leg(_=0):
     o={}
     # foot
-    gf=G(1.5,19,-.45,27,-.9,16); bf=b_leg(gf); ft=hinge_child(gf,bf,an,1)
-    gs=G(1.5,19,-.45,14.5,1,56); bs=b_leg(gs); gt=G(-.3,19,-.45,17,38,97); bt=b_leg(gt)
-    sc=hinge_child(gs,bs,kn,1); sp=smax(sc,hinge_upper(gs,an),.5); sp=carve(sp,gs,ft,gf,hinge_moves(an,1),c=an['c'],reach=20)
-    sp=ease(sp,gs,.5,np.clip((gs.h-.8)/.8,0,1)*np.clip((gs.z-13)/2,0,1)*np.clip((38-gs.z)/2,0,1)); q=tomesh(np.maximum(sp,-hinge_roof(gs,an)),gs); q=q-hinge_pins(kn,1)+(hinge_grip(kn,1)^tomesh(bs,gs)); q=q-hinge_grip(an,0)+hinge_pins(an,0); o.update(finish('shin',q,1))
-    q=tomesh(np.maximum(ft,(SOLE_Z-gf.z+gf.h*math.tan(math.radians(SOLE)))*c_(SOLE)),gf); q=q-hinge_pins(an,1)+(hinge_grip(an,1)); o.update(finish('foot',q,1)); log('lower leg')
+    gf=G(1.5,19,-.45,27,-.9,19); bf=b_leg(gf); gs=G(1.5,19,-.45,14.5,1,56); bs=b_leg(gs); gt=G(-.3,19,-.45,17,38,97); bt=b_leg(gt)
+    sc=hinge_child(gs,bs,kn,1); sp=smax(sc,below(gs,an),.8); Ma=ankle_moves((-an['turn'],0,an['turn']))
+    sp=ease(sp,gs,.5,np.clip((gs.h-.8)/.8,0,1)*np.clip((gs.z-13)/2,0,1)*np.clip((38-gs.z)/2,0,1))
+    ft=carve(smax(bf,gf.z-an['c'][2]-5.,.5),gf,sp,gs,[inv(m) for m in Ma],c=an['c'],reach=22)
+    q=tomesh(np.maximum(sp,-necksweep(gs,an,ankle_moves(n=12,rings=(0,.25,.5,.75,1.)))),gs); q=q-hinge_pins(kn,1)+(hinge_grip(kn,1)^tomesh(bs,gs)); q=q-cup(an); o.update(finish('shin',q,1))
+    q=tomesh(np.maximum(ft,(SOLE_Z-gf.z+gf.h*math.tan(math.radians(SOLE)))*c_(SOLE)),gf); q=q+ball(an)+stub(an,.9); o.update(finish('foot',q,1)); log('lower leg')
     tt,_=thigh_top(gt,bt); th=np.maximum(smax(tt,hinge_upper(gt,kn),.5),-sideslot(gt,hip,3,-hip['out'][1]-1.5)); th=carve(th,gt,sc,gs,hinge_moves(kn,1),c=kn['c'],reach=22)
-    q=tomesh(np.maximum(th,-hinge_roof(gt,kn)),gt); q=q-cup(hip,False)-hinge_grip(kn,0)+hinge_pins(kn,0); o.update(finish('thigh',q,1)); return o
+    q=tomesh(np.maximum(th,-hinge_roof(gt,kn)),gt); q=q-cup(hip)-hinge_grip(kn,0)+hinge_pins(kn,0); o.update(finish('thigh',q,1)); return o
 def arm(_=0):
     o={}; g=G(7,26,-.45,13,60,136); a=arm_body(g); fa=hinge_child(g,a,el,-1); ua=smax(a,hinge_upper(g,el),.5); ua=smax(ua,-sideslot(g,sh,AO-sh['out'][0]-AO+2,-sh['out'][1]-1.5),.5); ua=carve(ua,g,fa,g,hinge_moves(el,-1),c=el['c'],reach=20)
     at=ARMP; X=sum(ARMP[0,j]*v for j,v in enumerate((g.x,g.h,g.z)))+ARMP[0,3]; ua=smax(ua,np.minimum(SLEEVE-X,3.4-g.h).astype(np.float32),.3); q=tomesh(np.maximum(ua,-hinge_roof(g,el)),g); q=q-cup(sh)-hinge_grip(el,0)+hinge_pins(el,0); q=q.transform(carried(at)); o.update(finish('upper_arm',q,1))
-    q=tomesh(fa,g); q=q-hinge_pins(el,1)+(hinge_grip(el,1)); q=q.transform(carried(at)); o.update(finish('forearm',q,1)); return o
+    f=smin(fa,roundcone(g.x,g.h,g.z,wr['c'],wr['R'],(18.4,2.8,91.),2.9),2.); f=smax(np.where(g.z>el['c'][2]-9,fa,f),below(g,wr),.5)      # a cuff that holds the wrist's ball
+    gw=G(8,30,-.45,8,56,84); hd=carve(hand_form(gw),gw,f,g,[inv(m) for m in wrist_moves(tuple(range(-180,180,30)),n=6)],c=wr['c'],reach=14)
+    q=tomesh(np.maximum(f,-necksweep(g,wr,wrist_moves(n=12,rings=(0,.25,.5,.75,1.)))),g); q=q-hinge_pins(el,1)+(hinge_grip(el,1))-cup(wr); o.update(finish('forearm',q.transform(carried(at)),1))
+    q=tomesh(hd,gw)+ball(wr)+stub(wr,2.2); o.update(finish('hand',q.transform(carried(at)),1)); return o
+# a flat open hand, palm up as the figure lies on its back: dx towards the thumb side and z of the knuckle, length, slant, radius
+FINGERS=dict(index=(3.35,71.,6.9,4.,1.02),middle=(1.1,71.3,8.0,1.,1.07),ring=(-1.15,71.,7.2,-2.,1.02),little=(-3.3,70.3,5.6,-5.5,.92))
+THUMB=((1.8,75.6,1.6),(4.8,72.6,1.35),(6.0,68.6,1.05))
+def hand_form(g):
+    cx=wr['c'][0]; P=lambda dx,h,z:(cx+dx,h,z); f=roundcone(g.x,g.h,g.z,P(0,2.2,76.4),2.35,P(0,1.7,73.),1.75)
+    for dx,z,L,a,r in FINGERS.values(): f=smin(f,roundcone(g.x,g.h,g.z,P(dx*.5,1.5,75.4),1.55,P(dx,1.02,z),r+.12),1.3)      # the palm
+    (x0,z0,r0),(x1,z1,r1),(x2,z2,r2)=THUMB; f=smin(f,roundcone(g.x,g.h,g.z,P(x0,1.6,z0),r0,P(x1,1.3,z1),r1),1.2); f=smin(f,roundcone(g.x,g.h,g.z,P(x1,1.3,z1),r1,P(x2,.9,z2),r2),.6)
+    for dx,z,L,a,r in FINGERS.values(): t=math.radians(a); e=r*.9; l=L-e; f=smin(f,roundcone(g.x,g.h,g.z,P(dx,.8*r,z),r,P(dx+l*math.sin(t),.74*e,z-l*math.cos(t)),e),.3)
+    return f
+def below(g,j): c=j['c']; return np.where(g.z<c[2],sph(g,c,j['R']),np.maximum((np.hypot(g.x-c[0],g.h-c[1])-j['R']-.8*(g.z-c[2]))/1.28,-9)).astype(np.float32)
+def stub(j,d): c=j['c']; z=c[2]-j['R']-d; a,b=j['stem'],j.get('deep',j['stem']); return M.cylinder(c[2]-z,a,a,96).scale((1,b/a,1)).translate((c[0],-c[1],z))
 def carried(A): F=np.diag([1,-1,1.]); return np.c_[F@A[:,:3]@F,F@A[:,3]]      # (x,h,z) placement -> (x,-h,z)
 def mirror_full(f,g): # field given for x>=0 (grid starts just left of 0) -> full width
     k=int(round(-g.o[0]/g.S)); F=np.concatenate([f[:k:-1],f[k:]],0); q=type('g',(),{})(); q.S=g.S; q.o=np.array([-(f.shape[0]-1-k)*g.S,g.o[1],g.o[2]]); q.n=list(F.shape); q.h=g.h; return F,q
@@ -77,11 +92,14 @@ def core(_=0):
     p=smax(p,np.where(gp.h>6,(np.abs(gp.x)-np.interp(gp.z,*zip(*PANEL)))*.9,-9).astype(np.float32),.8)      # front panel: one calm V
     p=smax(p,np.where(gp.z<85,np.abs(gp.x)-np.interp(gp.z,(74,78,82,85),(1.6,2.5,3.2,4.4)),-9).astype(np.float32),.6)     # no thin wings under the hips
     p=ease(p,gp,.5,np.clip((gp.h-7)/2,0,1))
-    q=tomesh(p,gp,both=True); a=sideaxle(hip)+ball(hip,False); ne=along((0,cw[1],cw[2]-wa['R']-1.3),(0,cw[1],cw[2]),wa['stem'],wa['stem'])+ball(wa); q=q+a+a.mirror((1,0,0))+ne; o.update(finish('pelvis',q)); return o
-def necksweep(g,j,down):   # mouth of the cup: the stem in every lean, seen from the cup's own part
-    f=None; c=j['c']; act=np.hypot(np.hypot(np.broadcast_to(g.x,g.n)-c[0],g.h-c[1]),g.z-c[2])<15; P=g.pts(act); v=np.full(len(P),9.,np.float32)
-    for m in leans(j,12):
-        q=(P-m[:,3])@m[:,:3] if 0 else P@m[:,:3].T+m[:,3]; v=np.minimum(v,np.maximum(np.hypot(q[:,0]-c[0],q[:,1]-c[1])-j['stem']-.38,q[:,2]-c[2]))
+    q=tomesh(p,gp,both=True); a=sideaxle(hip)+ball(hip); ne=along((0,cw[1],cw[2]-wa['R']-1.3),(0,cw[1],cw[2]),wa['stem'],wa['stem'])+ball(wa); q=q+a+a.mirror((1,0,0))+ne; o.update(finish('pelvis',q)); return o
+def stemd(x,y,j):      # outside distance to a round or oval stem
+    a,b=j['stem'],j.get('deep',j['stem'])
+    if a==b: return np.hypot(x,y)-a
+    k=np.hypot(x/a,y/b); return k*(k-1)/np.maximum(np.hypot(x/a**2,y/b**2),1e-6)
+def necksweep(g,j,moves=True):   # mouth of the cup: the stem in every lean, seen from the cup's own part (moves: placements of the stem's part)
+    c=j['c']; act=np.hypot(np.hypot(np.broadcast_to(g.x,g.n)-c[0],g.h-c[1]),g.z-c[2])<15; P=g.pts(act); v=np.full(len(P),9.,np.float32)
+    for m in leans(j,12) if moves is True else [inv(m) for m in moves]: q=P@m[:,:3].T+m[:,3]; v=np.minimum(v,np.maximum(stemd(q[:,0]-c[0],q[:,1]-c[1],j)-j.get('clear',.38),q[:,2]-c[2]))
     o=np.full(g.n,9.,np.float32); o[act]=v; return o
 def build():
     from multiprocessing import Pool

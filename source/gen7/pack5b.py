@@ -1,13 +1,13 @@
 """loosen that row: every figure free to slide and turn, side of the square plate shrunk step by step"""
 import numpy as np,json,sys,time; import pack5; from pack5 import u,Y; from shapely.affinity import translate as tr,rotate as ro; import shapely; from multiprocessing import Pool
-GAP=2.4; A=u.simplify(.35).buffer(GAP/2,quad_segs=2).simplify(.05)
+GAP=2.; A=u.simplify(.35).buffer(GAP/2,quad_segs=2).simplify(.05)
 def put(p): return tr(ro(A,p[2],origin=(0,0)),p[0],p[1])
 def cost(G,side,i): b=G[i].bounds; o=sum(max(0,v)**2 for v in(-side/2-b[0],-side/2-b[1],b[2]-side/2,b[3]-side/2))*3; return o
 def run(seed):
     r=np.random.default_rng(seed); j=json.load(open('plate5.json')); P=np.array(j['pos']); t=np.radians(j['turn']); R=np.array([[np.cos(t),-np.sin(t)],[np.sin(t),np.cos(t)]]); P=P@R.T; a=j['turn']
     X=np.array([[*p,a+180*(k%2)] for k,p in enumerate(P)]); G=[put(x) for x in X]; b=np.array([g.bounds for g in G]); X[:,:2]-=[(b[:,0].min()+b[:,2].max())/2,(b[:,1].min()+b[:,3].max())/2]; G=[put(x) for x in X]; side=256.5; good=None; t0=time.time(); T=1.
     def E(i,g): return cost([g],side,0)+sum(g.intersection(G[k]).area for k in range(5) if k!=i and g.intersects(G[k]))
-    while time.time()-t0<80:
+    while time.time()-t0<55:
         bad=0
         for i in r.permutation(5):
             e=E(i,G[i]); 
