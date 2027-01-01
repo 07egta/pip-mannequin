@@ -1,0 +1,406 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "place": "desk",
+ "design": {
+  "fixed": true
+ },
+ "props": {
+  "mug": {
+   "model": "mug",
+   "at": [
+    "130 mm",
+    "80 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "30 deg"
+   ]
+  },
+  "notebook": {
+   "model": "notebook",
+   "at": [
+    "-190 mm",
+    "110 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "12 deg"
+   ]
+  },
+  "pencil": {
+   "model": "pencil",
+   "at": [
+    "-75 mm",
+    "-75 mm",
+    "4 mm"
+   ],
+   "turn": [
+    0,
+    0,
+    "70 deg"
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "-32 deg",
+   "10 deg"
+  ],
+  "at": [
+   0,
+   "-15 mm",
+   "62 mm"
+  ],
+  "span": "250 mm"
+ },
+ "scenes": [
+  {
+   "title": "机の上で動かす",
+   "duration": "6.8 s",
+   "expect": [
+    "joint of right_elbow over 70 deg",
+    "joint of left_knee over 60 deg"
+   ],
+   "steps": [
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "drive": "right_elbow",
+     "to": "80 deg",
+     "hand": false,
+     "button": "腕を曲げる"
+    },
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "drive": "left_elbow",
+     "to": "80 deg",
+     "hand": false
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.7 s",
+     "drive": "right_elbow",
+     "to": "0 deg",
+     "hand": false
+    },
+    {
+     "t": "1.6 s",
+     "for": "0.7 s",
+     "drive": "left_elbow",
+     "to": "0 deg",
+     "hand": false
+    },
+    {
+     "t": "2.6 s",
+     "for": "0.8 s",
+     "drive": "right_knee",
+     "to": "85 deg",
+     "hand": false,
+     "button": "ひざを曲げる"
+    },
+    {
+     "t": "3.8 s",
+     "for": "0.8 s",
+     "drive": "right_knee",
+     "to": "0 deg",
+     "hand": false
+    },
+    {
+     "t": "5.2 s",
+     "for": "0.9 s",
+     "drive": "right_elbow",
+     "to": "80 deg",
+     "hand": false,
+     "button": "決めポーズ"
+    },
+    {
+     "t": "5.2 s",
+     "for": "0.9 s",
+     "drive": "left_elbow",
+     "to": "45 deg",
+     "hand": false
+    },
+    {
+     "t": "5.2 s",
+     "for": "0.9 s",
+     "drive": "left_knee",
+     "to": "70 deg",
+     "hand": false
+    },
+    {
+     "t": "5.2 s",
+     "for": "0.9 s",
+     "drive": "left_hip#x",
+     "to": "-8 deg",
+     "hand": false
+    },
+    {
+     "t": "5.2 s",
+     "for": "0.9 s",
+     "drive": "right_shoulder#x",
+     "to": "-10 deg",
+     "hand": false
+    },
+    {
+     "t": "5.2 s",
+     "for": "0.9 s",
+     "drive": "left_shoulder#x",
+     "to": "10 deg",
+     "hand": false
+    },
+    {
+     "t": "5.2 s",
+     "for": "0.9 s",
+     "drive": "head_tilt#z",
+     "to": "25 deg",
+     "hand": false
+    },
+    {
+     "t": "5.2 s",
+     "for": "0.9 s",
+     "drive": "neck_base#z",
+     "to": "10 deg",
+     "hand": false
+    },
+    {
+     "t": "5.2 s",
+     "for": "0.9 s",
+     "drive": "spine#z",
+     "to": "12 deg",
+     "hand": false
+    }
+   ],
+   "inputs": [
+    "100 mm <= all.zsize <= 140 mm"
+   ],
+   "sliders": [
+    {
+     "name": "関節の固さ",
+     "id": "grip",
+     "range": [
+      "0.1 N·mm",
+      "3 N·mm"
+     ],
+     "value": "1.5 N·mm",
+     "step": "0.1 N·mm",
+     "shownAs": "torque (N·mm)"
+    }
+   ]
+  },
+  {
+   "title": "自立させる",
+   "duration": "5 s",
+   "design": {
+    "fixed": false
+   },
+   "sliders": [
+    {
+     "name": "関節の固さ",
+     "id": "grip",
+     "range": [
+      "0.1 N·mm",
+      "3 N·mm"
+     ],
+     "value": "1.5 N·mm",
+     "step": "0.1 N·mm",
+     "shownAs": "torque (N·mm)"
+    }
+   ],
+   "expect": [
+    "design may tip"
+   ],
+   "inputs": [
+    "100 mm <= all.zsize <= 140 mm"
+   ],
+   "steps": [
+    {
+     "t": "2.5 s",
+     "for": "0.6 s",
+     "push": [
+      "chest",
+      0,
+      0,
+      "97 mm"
+     ],
+     "force": [
+      0,
+      "0.02 N",
+      0
+     ],
+     "button": "胸をつつく"
+    }
+   ]
+  }
+ ],
+ "result": "simulated",
+ "joints": {
+  "waist#x": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "waist#y": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "waist#z": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "spine#x": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "spine#y": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "spine#z": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "neck_base#x": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "neck_base#y": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "neck_base#z": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "head_tilt#x": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "head_tilt#y": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "head_tilt#z": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "right_shoulder#x": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "right_shoulder#y": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "right_shoulder#z": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "right_wrist#x": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "right_wrist#y": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "right_wrist#z": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "right_hip#x": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "right_hip#y": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "right_hip#z": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "right_ankle#x": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "right_ankle#y": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "right_ankle#z": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "left_shoulder#x": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "left_shoulder#y": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "left_shoulder#z": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "left_wrist#x": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "left_wrist#y": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "left_wrist#z": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "left_hip#x": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "left_hip#y": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "left_hip#z": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "left_ankle#x": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "left_ankle#y": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "left_ankle#z": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "right_elbow": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "right_knee": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "left_elbow": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  },
+  "left_knee": {
+   "friction": "grip",
+   "damping": "0.01 N·mm·s/deg"
+  }
+ }
+}

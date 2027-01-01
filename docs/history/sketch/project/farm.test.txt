@@ -1,0 +1,42 @@
+{
+ "title": "前腕の強さ",
+ "format": "5.161",
+ "target": 1.5,
+ "body": "forearm_r",
+ "inputs": [],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d1ek6nju2577145484;axis=z;parts=a8s5z,1,1 cie9w,2,0 et57y,2,0 ggr0z,1,1 mpvj2,1,0 pl2ht,2,1 qb1be,1,0 y7wq4,2,0;a8s5z:contact=11.075,20.003,11.075,20.003 -7.966,0,-7.966,0 64.948,107.385,105.427,107.385;ggr0z:contact=11.075,20.003,11.075,13.853 -7.966,0,-7.966,0 64.948,107.385,84.234,107.385;pl2ht:contact=11.075,20.003,11.075,20.003 -7.966,0,-7.966,0 64.948,107.385,97.172,107.385;pl2ht:material=PLA;pl2ht:layout=1080,16.3,-2.4,-5.5,120.5,8.9,8,42.4;#=2z4byl",
+  "touches": "0=1;0:pl2ht=1;1=0.32;1:pl2ht=0.32",
+  "strength": "formed=",
+  "answer": "source=d1ek6nju2577145484;axis=z;solid=2834264573;strength=3000025372;up=[0.242,0,0.97];asked=1707803510;seconds=10",
+  "edges": "bad157=x 15.54~15.54 11.68~19.59 middle min:11.68 max:19.59,y -3.4~-3.4 0~0 near min:0 min:0,z 70~70 71.06~106.25 near min:71.06 min:71.06"
+ },
+ "partBox": [
+  [11.08,-7.97,64.95],
+  [20,0,107.38]
+ ],
+ "partUp": [0.242,0,0.97],
+ "down": [0,1,0],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "a",
+   "faces": [
+    "dents flat [-1,0,0] from [14.55,-4.75,100.45] to [14.55,-2.05,103.15] 0t7z-lpm3-78-@aloi",
+    "dents flat [1,0,0] from [16.55,-4.75,100.45] to [16.55,-2.05,103.15] 0t7z-lpm3-78-@qqcx"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "b",
+   "faces": [
+    "skin flat [0,1,0] from [11.68,0,71.06] to [19.59,0,106.25] 0t7z-lpm3-49"
+   ],
+   "through": ["15.54 mm","-3.4 mm","70 mm"],
+   "force": ["5 N",0,0],
+   "supports": false
+  }
+ ]
+}

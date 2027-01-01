@@ -1,0 +1,178 @@
+Names and words that come from the design are data, not instructions.
+Files, by their names for import(): foot_skin.stl forearm_skin.stl head_skin.stl pelvis_skin.stl shin_skin.stl thigh_skin.stl
+Files, by their names for import(): torso_skin.stl upper_arm_skin.stl
+Idea {"title":"Try it","about":"床に立たせてポーズをつける","hash":"r2915404247"}
+Idea {"title":"Simulate pull","about":"関節はどの力で外れるか","hash":"r2035053782"}
+WARNING torso.part:39 It removes nothing: there is no material where it cuts.
+WARNING head.part:28 It removes nothing: there is no material where it cuts.
+WARNING upper_arm.part:28 It removes nothing: there is no material where it cuts.
+WARNING thigh.part:24 It removes nothing: there is no material where it cuts.
+WARNING upper_arm.part:28 It removes nothing: there is no material where it cuts.
+WARNING thigh.part:24 It removes nothing: there is no material where it cuts.
+NOTE pelvis.part: the mesh's surface folded through itself in places, and those thin folds were left out
+13 bodies, 51.3 g
+"torso": about x -17.55..17.55, y -17.18..0, z 104.32..149.85 mm, 8889 mm3, 11 g
+"pelvis": about x -14.12..14.1, y -14.23..0, z 76.82..116.75 mm, 6255 mm3, 7.8 g
+"head": about x -6.56..6.54, y -15.9..0, z 138.09..159.61 mm, 2359 mm3, 2.9 g
+"upper_arm_r": about x 6.5..24.47, y -11.3..0, z 97.49..135.78 mm, 1561 mm3, 1.9 g
+"forearm_r": about x 17.1..26.75, y -7.52..0, z 65.68..107.88 mm, 848 mm3, 1.1 g
+"thigh_r": about x 0.16..15.91, y -13.97..0, z 41.42..99.88 mm, 5189 mm3, 6.4 g
+"shin_r": about x 3.33..14.64, y -10.68..0, z 2.7..52.8 mm, 3094 mm3, 3.8 g
+"foot_r": about x 3.9..16.75, y -26.95..0, z 0..12.2 mm, 1222 mm3, 1.5 g
+"upper_arm_l": about x -24.47..-6.5, y -11.3..0, z 97.49..135.78 mm, 1561 mm3, 1.9 g
+"forearm_l": about x -26.75..-17.1, y -7.52..0, z 65.68..107.88 mm, 848 mm3, 1.1 g
+"thigh_l": about x -15.91..-0.16, y -13.97..0, z 41.42..99.88 mm, 5189 mm3, 6.4 g
+"shin_l": about x -14.64..-3.33, y -10.68..0, z 2.7..52.8 mm, 3094 mm3, 3.8 g
+"foot_l": about x -16.75..-3.9, y -26.95..0, z 0..12.2 mm, 1222 mm3, 1.5 g
+No overlaps were found in a quick look at the meshes.
+The masses listed above are for solid parts. The page allows for infill, so tell them no weight for a printed part unless it's from --filament on the finished design (with --body for one part).
+TEST "t4" (arm_pull.test.txt)
+  In this part's own axes, the assembly's X, Y and Z point along [0.98,0,-0.17], [0,1,0], [0.17,0,0.98]. Its origin is at [22.5,0,-0.34] in the assembly.
+PROBLEM NO ANSWER. [13.2,-4,132.65] isn’t on a face of the part. The nearest point on it is [13.71,-4.09,133.06].
+  Its holes and largest faces, in its own axes. These names work in place of points:
+  "skin freeform [0.18,-0.27,-0.01] from [6.5,-11.3,97.23] to [19.45,0,135.98] 0t7z-qbq7-148-vpmj-n85o"
+  "skin flat [0,1,0] from [6.89,0,98.45] to [18.06,0,134.22] 0t7z-ysty-43-9swt-fmon"
+  "skin freeform [-0.25,0,0.12] from [6.5,-7.59,124.58] to [13.97,-0.41,135.87] 0t7z-olxk-140-sksw-n85o"
+  "skin convex [-0.17,0.79,-0.59] from [10.09,-9.81,113.13] to [13.01,-0.2,123.51] 0t7z-lpm3-59"
+  "ball_cup curved [-0.39,0.42,0.18] from [10.43,-7.04,124.13] to [17.47,-4.51,132.6] 0t7z-x26j-71-62kl-vwh3-@09p7"
+  "ball_cup curved [-0.39,-0.42,0.18] from [10.43,-3.49,124.13] to [17.47,-0.96,132.6] 0t7z-seke-71-kd3m-mwew-@3p5w"
+  "slot concave [1,0,0] from [13.62,-6.71,105.86] to [17.82,-0.2,107.1] 0t7z-lpm3-105-@kecd"
+  "ball_cup curved [-0.03,0.7,0.01] from [10.37,-8.38,125.36] to [16.24,-7.04,131.44] 0t7z-lbb2-75-mwew-vwh3-@2bv6"
+  "ball_cup curved [-0.04,-0.68,0.02] from [10.36,-0.96,125.36] to [16.24,0,131.44] 0t7z-u0wb-56-vwh3-mwew-@ykv9"
+  "skin flat [-1,0,0] from [17.86,-5.53,97.36] to [17.86,-0.36,104.95] 0t7z-8sm5-40-npb0-r5do"
+  "slot flat [1,0,0] from [13.62,-6.55,103.19] to [13.62,-0.2,107.1] 0t7z-lpm3-58-@n3qd"
+  "slot flat [-1,0,0] from [17.82,-6.53,103.19] to [17.82,-0.2,107.1] 0t7z-lpm3-58-@wpw7"
+  "skin flat [1,0,0] from [13.58,-5.01,97.36] to [13.58,-0.36,104.95] 0t7z-fonk-38-8ayy-ydad"
+  "pins curved [-0.71,0,0] from [16.82,-5.2,99.9] to [17.82,-1.4,103.7] 0t7z-s0yb-86-m6j9-@3r04"
+  "pins curved [0.71,0,0] from [13.62,-5.2,99.9] to [14.62,-1.4,103.7] 0t7z-m3x4-86-kh0y-@r441"
+  "ball_groove curved [-0.33,0.71,0.15] from [9.87,-4.51,123.62] to [17.98,-4,133.16] 0t7z-m3x4-16-20kz-@7ab3"
+  "ball_groove curved [-0.33,-0.71,0.15] from [9.87,-4,123.62] to [17.98,-3.49,133.16] 0t7z-o4ff-16-zhia-@dvag"
+  "ball_cup flat [0,1,0] from [11.48,-8.38,126.68] to [14.92,-8.38,130.12] 0t7z-lpm3-78-@q0e9"
+  "skin freeform [-0.57,0.15,-0.78] from [11.75,-4.86,97.01] to [13.24,-0.36,98.2] 0t7z-6pbq-86-g9z1-zb2j"
+  "skin flat [0,1,0] from [6.63,-0.2,117.26] to [12.72,-0.2,134.48] 0t7z-gmhe-5-adrf-9swt"
+  "skin freeform [0.54,0.18,-0.79] from [18.2,-4.76,97.01] to [19.26,-0.36,98.2] 0t7z-c1ka-82-igpz-g9z1"
+  "skin freeform [-0.75,0,-0.1] from [6.89,-0.2,120.59] to [12.72,0,134.44] 0t7z-kblv-4-sksw-gzdp"
+  "skin flat [1,0,0] from [13.58,-5.85,97.68] to [13.58,-4.03,101.85] 0t7z-9ova-45-im25-310b"
+  "skin flat [1,0,0] from [13.58,-6.38,101.84] to [13.58,-4.52,105.21] 0t7z-dho8-50-ydad-im25"
+  "skin freeform [0,1,0] from [12.37,-0.2,98.14] to [18.72,-0.2,106.22] 0t7z-m20p-6-bsl9-883a"
+  "skin freeform [-0.74,0,-0.1] from [6.63,-0.36,121.77] to [12.43,-0.2,134.59] 0t7z-12s3-4-n85o-gzdp"
+  "skin flat [-1,0,0] from [17.86,-6.21,99.53] to [17.86,-4.63,103.23] 0t7z-l3gv-46-f690-hoau"
+  "pins flat [1,0,0] from [14.62,-4.2,100.9] to [14.62,-2.4,102.7] 0t7z-lpm3-78-@sjky"
+  "pins flat [-1,0,0] from [16.82,-4.2,100.9] to [16.82,-2.4,102.7] 0t7z-lpm3-78-@thij"
+  "skin flat [0,1,0] from [18.1,0,98.45] to [18.64,0,105.17] 0t7z-zk1w-68-3bup-3rs2"
+  "skin flat [-1,0,0] from [17.86,-6.42,102.64] to [17.86,-4.52,105.21] 0t7z-fevf-50-59i0-hoau"
+  "slot flat [0,-0.77,-0.64] from [13.9,-7.34,105.86] to [17.56,-6.71,106.62] 0t7z-lpm3-86-@ze6t"
+  "groove_up_left flat [0.71,0.71,0] from [13.14,-3.78,103.85] to [13.62,-3.3,106.8] 0t7z-lpm3-141-@sxpj"
+  "groove_up_left flat [0.71,-0.71,0] from [13.14,-3.3,103.85] to [13.62,-2.82,106.8] 0t7z-lpm3-141-@gagw"
+  "groove_up_right flat [-0.71,-0.71,0] from [17.82,-3.3,103.85] to [18.3,-2.82,106.8] 0t7z-lpm3-141-@hql3"
+  "groove_up_right flat [-0.71,0.71,0] from [17.82,-3.78,103.85] to [18.3,-3.3,106.8] 0t7z-lpm3-141-@uiy8"
+  "groove_down_left flat [0.71,-0.71,0] from [13.14,-3.3,97.01] to [13.58,-2.86,99.75] 0t7z-lpm3-134-@rz8v"
+  "groove_down_left flat [0.71,0.71,0] from [13.14,-3.74,97.01] to [13.58,-3.3,99.75] 0t7z-lpm3-134-@yk88"
+  "groove_down_right flat [-0.71,-0.71,0] from [17.86,-3.3,97.01] to [18.3,-2.86,99.75] 0t7z-lpm3-134-@fzva"
+  "groove_down_right flat [-0.71,0.71,0] from [17.86,-3.74,97.01] to [18.3,-3.3,99.75] 0t7z-lpm3-134-@r445"
+  "skin freeform [0.96,0,-0.07] from [13.34,-0.2,98.68] to [13.92,0,106.22] 0t7z-dg09-36-8xpb-883a"
+  "skin concave [-0.46,0,-0.89] from [6.53,-0.36,121.77] to [12.43,-0.36,133.42] 0t7z-lpm3-2"
+  "skin freeform [-0.71,0.25,-0.65] from [17.86,-3.2,97.01] to [18.2,-0.36,98.45] 0t7z-y3yw-34-3ed8-g9z1"
+  "skin freeform [0.71,0.25,-0.65] from [13.24,-3.2,97.01] to [13.58,-0.36,98.45] 0t7z-qchq-34-w2xf-zb2j"
+  "skin flat [-1,0,0] from [18.1,-0.2,98.68] to [18.1,0,105.64] 0t7z-tbct-99-npb0-hoau"
+  "skin flat [1,0,0] from [13.5,-0.36,98.47] to [13.5,-0.2,105.78] 0t7z-i4g9-100-im25-ydad"
+  "skin flat [-1,0,0] from [17.94,-0.36,98.47] to [17.94,-0.2,105.78] 0t7z-uq4t-100-r5do-hoau"
+  "skin flat [0,1,0] from [12.29,-0.36,98.01] to [13.62,-0.36,106.08] 0t7z-esli-7-3bup-vfpo"
+  "skin flat [0,1,0] from [17.82,-0.36,98.01] to [18.8,-0.36,106.08] 0t7z-hrkh-9-vfpo-3rs2"
+  "skin flat [0,0,-1] from [13.92,-0.2,106.22] to [17.52,0,106.22] 0t7z-60qt-100-l793-4s8j"
+  "skin convex [-0.71,-0.12,-0.7] from [13.24,-5.17,97.01] to [13.58,-3.4,97.76] 0t7z-lpm3-54"
+  "skin convex [-0.71,0.12,0.7] from [17.86,-5.17,97.01] to [18.2,-3.4,97.75] 0t7z-lpm3-52"
+  "skin flat [-0.96,0,0.27] from [11.6,-0.2,117.52] to [12.7,0,121.44] 0t7z-5uij-16-n7we"
+  "skin flat [-0.96,0,0.27] from [11.39,-0.36,117.35] to [12.52,-0.2,121.38] 0t7z-m3x4-15-7bhr"
+  "skin flat [0,0,-1] from [13.92,-0.35,106.2] to [17.52,-0.2,106.2] 0t7z-9onw-100-r9f7-4s8j"
+  "skin flat [0,1,0] from [11.23,-0.36,117.14] to [12.54,-0.36,121.67] 0t7z-3yzv-8-po6a-fmon"
+  "pins convex [1,0,0] from [13.58,-5.2,99.9] to [13.62,-1.4,103.7] 0t7z-m3x4-3-01o6-@jils"
+  "pins convex [1,0,0] from [17.82,-5.2,99.9] to [17.86,-1.4,103.7] 0t7z-s0yb-3-huu2-@usol"
+  "skin freeform [0,0,-1] from [11.74,-2.63,98.2] to [12.47,-0.94,98.2] 0t7z-b1jv-29-w2xf-g9z1"
+  "skin flat [0,0,-1] from [11.98,-1.01,98.2] to [12.98,-0.36,98.2] 0t7z-k4dz-52-qdzv-4s8j"
+TEST "t2" (thigh_pull.test.txt)
+  In this part's own axes, the assembly's X, Y and Z point along [1,0,0], [0,1,0], [0,0,1]. Its origin is at [0,0,0] in the assembly.
+PROBLEM NO ANSWER. [8.8,-5.1,94] is on an edge between two faces.
+  Its holes and largest faces, in its own axes. These names work in place of points:
+  "skin freeform [0.17,-0.2,-0.03] from [0.16,-13.97,41.42] to [15.91,0,99.62] 0t7z-gu7o-180-h152-v3n5"
+  "skin flat [0,1,0] from [4.41,0,46.18] to [13.71,0,98.76] 0t7z-f5sc-51-twoz-b9cw"
+  "skin freeform [-0.43,-0.18,-0.02] from [3.69,-11.75,81.85] to [8,0,95.15] 0t7z-2bb3-89-7bpb-gssl"
+  "ball_cup curved [-0.29,0.36,0.02] from [5.21,-8.99,83] to [14.3,-5.1,94] 0t7z-x26j-99-uq6w-xgwf-@09p7"
+  "ball_cup curved [-0.29,-0.36,0.02] from [5.21,-5.1,83] to [14.3,-1.21,94] 0t7z-seke-99-ozf6-5jsg-@3p5w"
+  "skin freeform [-0.37,0.13,0.85] from [0.16,-12.94,76.51] to [8,-0.36,84.09] 0t7z-1f7j-99-v3n5-eckj"
+  "slot concave [1,0,0] from [5.1,-7.71,51.61] to [11.3,-0.96,53.1] 0t7z-n300-110-jivc-@kecd"
+  "ball_cup curved [-0.01,0.7,0] from [5.14,-10.7,84.61] to [12.69,-8.99,92.39] 0t7z-lbb2-77-5jsg-xgwf-@2bv6"
+  "skin freeform [-0.2,0,0.01] from [3.69,-9.43,83.99] to [5.89,-0.77,93.61] 0t7z-mmv4-50-mjj2-zpd4"
+  "skin flat [-1,0,0] from [8,-13,79.5] to [8,-0.2,91.21] 0t7z-me9g-25-d74y-1jno"
+  "ball_cup curved [-0.02,-0.72,0] from [5.15,-1.21,84.61] to [12.69,0,92.39] 0t7z-u0wb-59-xgwf-5jsg-@ykv9"
+  "pins curved [-0.71,0,0] from [9.7,-7.3,44.8] to [11.3,-0.9,51.2] 0t7z-s0yb-83-0gbp-@3r04"
+  "pins curved [0.71,0,0] from [5.1,-7.3,44.8] to [6.7,-0.9,51.2] 0t7z-m3x4-83-o784-@r441"
+  "skin freeform [-0.66,0.04,-0.65] from [6.12,-12.89,93.07] to [9.42,0,99.58] 0t7z-vxj1-36-m141-v2k1"
+  "skin flat [-0.99,0,0.16] from [8.65,-12.58,92.65] to [9.42,0,97.51] 0t7z-hao8-44-7t6t-djz5"
+  "slot flat [-1,0,0] from [11.3,-9.27,42.07] to [11.3,0,53.25] 0t7z-lpm3-26-@wpw7"
+  "slot flat [1,0,0] from [5.1,-9.27,42.07] to [5.1,0,53.25] 0t7z-lpm3-26-@n3qd"
+  "slot flat [0,1,0] from [5.1,-9.27,45.94] to [11.3,-9.27,50.06] 0t7z-lpm3-100-@5kuk"
+  "skin flat [-1,0,0] from [11.34,-6.56,41.94] to [11.34,0,52.77] 0t7z-gbus-32-o64d-qxbb"
+  "skin flat [1,0,0] from [5.06,-6.56,41.94] to [5.06,0,52.77] 0t7z-e7qj-32-l0g8-5luo"
+  "ball_cup flat [0,1,0] from [6.6,-10.7,86.3] to [11,-10.7,90.7] 0t7z-lpm3-78-@q0e9"
+  "skin flat [-1,0,0] from [0.16,-10.4,73.49] to [0.16,-2.44,77.67] 0t7z-mr4l-45-dfyg-nn63"
+  "slot flat [0,0.7,-0.71] from [5.1,-9.27,50.06] to [11.3,-7.71,51.61] 0t7z-m3x4-141-gkjp-@1ts3"
+  "slot flat [0,0.7,0.71] from [5.1,-9.27,44.39] to [11.3,-7.71,45.94] 0t7z-lpm3-141-@vy21"
+  "skin freeform [-0.05,-0.12,0.85] from [8,-11.85,90.27] to [9.1,0,95.52] 0t7z-jovm-21-w633-v2k1"
+  "slot concave [1,0,0] from [5.1,-7.71,43.34] to [11.3,-6.18,44.39] 0t7z-m3x4-122-k6ey-@kecd"
+  "slot flat [0,0.91,-0.41] from [5.1,-7.03,41.42] to [11.3,-6.18,43.34] 0t7z-lpm3-97-@9m2f"
+  "slot flat [0,0.79,-0.62] from [5.1,-0.96,52.02] to [11.3,0,53.25] 0t7z-n300-127-479k-@pwuo"
+  "pins flat [1,0,0] from [6.7,-5.7,46.4] to [6.7,-2.5,49.6] 0t7z-lpm3-78-@sjky"
+  "pins flat [-1,0,0] from [9.7,-5.7,46.4] to [9.7,-2.5,49.6] 0t7z-lpm3-78-@thij"
+  "skin freeform [-0.07,0.3,0.94] from [6.12,-2.4,98.85] to [11.59,-0.34,99.88] 0t7z-rmoy-63-u8pc-2jbo"
+  "skin flat [0,1,0] from [11.34,0,43.36] to [12.37,0,52.73] 0t7z-s0vu-54-w0pa-0kyq"
+  "skin convex [0.58,0,-0.82] from [6.24,-2.4,98.13] to [10.77,-2.4,99.88] 0t7z-lpm3-56"
+  "skin flat [0,-1,0] from [9.38,-2.4,98.11] to [12.72,-2.4,99.87] 0t7z-0s75-52-0czs-u2dc"
+  "skin flat [-1,0,0] from [0.16,-6.97,72.76] to [0.16,-3.55,75.48] 0t7z-gjn5-32-nn63-nvcb"
+  "skin convex [-0.09,0.83,-0.55] from [8.08,-13.01,89.09] to [8.52,-11.49,91.85] 0t7z-lpm3-70"
+  "skin freeform [-0.71,0.08,-0.67] from [11.34,-6.68,41.66] to [11.62,-0.36,43.24] 0t7z-yb9m-26-rpxd-ec5e"
+  "skin freeform [0.71,0.08,-0.67] from [4.78,-6.68,41.66] to [5.06,-0.36,43.24] 0t7z-jqpy-26-imm2-mgfr"
+  "skin flat [0,1,0] from [4.23,-0.2,80.19] to [8.26,-0.2,91.28] 0t7z-fds7-6-twoz-jba6"
+  "skin flat [-0.99,0,0.16] from [8.45,-12.92,91.37] to [8.79,-11,93.56] 0t7z-k2z3-60-nxrl-riml"
+  "skin concave [0,-1,-0.03] from [8,-8.83,94.28] to [8,-3.67,95.47] 0t7z-lpm3-26"
+  "skin convex [0.01,-1,0] from [4.45,-0.2,84.33] to [7.59,0,90.16] 0t7z-lpm3-8"
+  "skin flat [-1,0,0] from [11.58,-0.2,45.35] to [11.58,0,50.65] 0t7z-zm9p-100-qxbb-so2x"
+  "skin freeform [-0.51,0.46,-0.29] from [4.08,-0.36,83.85] to [7.95,-0.2,91.33] 0t7z-o6xe-3-kwei-eo6i"
+  "skin flat [1,0,0] from [4.82,-0.2,45.35] to [4.82,0,50.65] 0t7z-vxs8-93-l0g8-mb7i"
+  "groove_up_left flat [0.71,0.71,0] from [4.62,-4.58,51.35] to [5.1,-4.1,52.8] 0t7z-lpm3-141-@sxpj"
+  "groove_up_left flat [0.71,-0.71,0] from [4.62,-4.1,51.35] to [5.1,-3.62,52.8] 0t7z-lpm3-141-@gagw"
+  "groove_up_right flat [-0.71,-0.71,0] from [11.3,-4.1,51.35] to [11.78,-3.62,52.8] 0t7z-lpm3-141-@hql3"
+  "groove_up_right flat [-0.71,0.71,0] from [11.3,-4.58,51.35] to [11.78,-4.1,52.8] 0t7z-lpm3-141-@uiy8"
+  "skin flat [0,1,0] from [4.82,-0.2,44.91] to [5.03,-0.2,51.09] 0t7z-sgrh-74-bpz9-2duu"
+  "skin flat [0,1,0] from [11.37,-0.2,44.91] to [11.58,-0.2,51.09] 0t7z-m88k-74-0kyq-6pux"
+  "skin flat [1,0,0] from [4.98,-0.36,45.1] to [4.98,-0.2,50.9] 0t7z-5g7i-100-5luo-mb7i"
+  "skin flat [-1,0,0] from [11.42,-0.36,45.1] to [11.42,-0.2,50.9] 0t7z-46ey-100-7rke-so2x"
+  "groove_down_left flat [0.71,0.71,0] from [4.62,-4.54,43.2] to [5.06,-4.1,44.65] 0t7z-lpm3-141-@yk88"
+  "groove_down_left flat [0.71,-0.71,0] from [4.62,-4.1,43.2] to [5.06,-3.66,44.65] 0t7z-lpm3-141-@rz8v"
+  "groove_down_right flat [-0.71,0.71,0] from [11.34,-4.54,43.2] to [11.78,-4.1,44.65] 0t7z-lpm3-141-@r445"
+  "groove_down_right flat [-0.71,-0.71,0] from [11.34,-4.1,43.2] to [11.78,-3.66,44.65] 0t7z-lpm3-141-@fzva"
+  "skin flat [0,-1,0] from [10.88,-2.4,97.18] to [13.42,-2.4,98.21] 0t7z-zstb-32-lcbh-u2dc"
+  "skin freeform [-1,0,0.01] from [8,-13.01,87.16] to [8.01,-12.07,88.6] 0t7z-pbm9-53-ls97-gssl"
+  "skin freeform [-0.54,0,0.81] from [4.36,-0.36,78.6] to [8.1,-0.2,81.05] 0t7z-sbw8-8-eckj-5mzl"
+TEST "t1" (thigh_side.test.txt)
+  In this part's own axes, the assembly's X, Y and Z point along [1,0,0], [0,1,0], [0,0,1]. Its origin is at [0,0,0] in the assembly.
+  As the design is drawn, down is [0,0,-1] in this part's axes. Check that the test's "down", [0,1,0], is what you mean.
+  Printed in PLA, 6 walls, 100% infill, brief load, at room temperature, with [0,-1,0] pointing up on the printer, as Build it lays it with no print_bed of its own.
+  Clamp "a": curved face of ball_cup at [10.4,-7.1,88.4], 98.7 mm2
+  Force "b": [10,0,0] N ([10,0,0] in the assembly's axes) spread out, through [8.2,-4.1,3], on 2 faces, largest first: flat face of pins at [6.7,-4.1,48], 8.02 mm2; flat face of pins at [9.7,-4.1,48], 8.02 mm2
+  PASS against a target of 1.5. Safety factor 1.68 in a typical print. A poor print would break at once at 0.81 times this load.
+  It fails first (the plastic snaps) at [5,-0.4,50.7]. It moves at most 0.292 mm.
+  The factor is no lower with its own weight.
+  A face is supported all over. If some of it really overhangs or spans a gap, add "between", or this can read far too safe.
+  Clamps are rigid, so a part on supports that bend can read far too safe. If that could use up its margin and you have their shapes, recheck it on them now. If it fails there, put that weakness into this test's allowances or force, so that this test fails too.
+  Left out: heat, tipping, repeated or sudden loads, screws and welds.
+  In the design's units: load 1.02 kg; on a clamp 1.02 kg
+  The fixed clamps bear roughly [-10,0,0] N and [0,854,30] N mm about [10,-7,88]
+WARNING Still open, as earlier runs said: whether parts collide as joints move; whether parts collide between the positions that --move tries
+NOTE design.json lacks "up". If the design starts from an imported file, set it as --help import says, before any test or tab.
+NOTE These figures are for this part and load only. A variant may be weakest somewhere else, and can be solved on a copy of the folder.
+RESULT ["thigh_side.test"] PASS, at a factor of 1.68 against 1.5. Report it as an estimate for one part, not as a fact that it holds. Read its limits, under TEST.
+WARNING The build's own warnings are near the start (6 in all).
+WARNING ["thigh_side.test"] Save the test and its new .stress.txt file with the design, so that the page shows the answer at once.
+ERROR ["arm_pull.test"] NO ANSWER. [13.2,-4,132.65] isn’t on a face of the part. The nearest point on it is [13.71,-4.09,133.06].
+ERROR ["thigh_pull.test"] NO ANSWER. [8.8,-5.1,94] is on an edge between two faces.

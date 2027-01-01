@@ -1,0 +1,44 @@
+{
+ "title": "胴の強さ",
+ "format": "5.161",
+ "target": 1.5,
+ "body": "torso",
+ "inputs": [],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d1ek6nju2577145484;axis=z;parts=cie9w,2,0 et57y,2,0 ggr0z,1,1 mpvj2,2,2 pl2ht,2,2 qb1be,1,1 y7wq4,2,0;ggr0z:contact=-17.5,17.6,-14.9,14.9 -17.2,0,-14.5,0 105.8,150.3,105.8,124.3;mpvj2:contact=-17.5,17.6,-17.5,16.2,-16.2,17.6 -17.2,0,-8,-8,0,0 105.8,150.3,105.8,105.8,109.7,109.7;pl2ht:contact=-17.5,17.6,-17.5,4.8,-4.8,17.6 -17.2,0,-11.1,-11.1,0,0 105.8,150.3,105.8,105.8,137.4,137.4;qb1be:contact=-17.5,17.6,-6.5,6.5 -17.2,0,-15.9,0 105.8,150.3,139.1,150.3;ggr0z:material=PLA;pl2ht:layout=1080,16.3,0,-5.5,116.9,35.1,17.2,44.4;#=j0vcv8",
+  "touches": "0=1;0:ggr0z=1;1=1;1:pl2ht=1",
+  "strength": "formed=",
+  "answer": "source=d1ek6nju2577145484;axis=z;solid=3707224986;strength=3000025372;up=[0,0,1];asked=1170637181;seconds=18",
+  "edges": "1xlrtqj=none;w4pcz3=x 15~15 10.16~17.18 near max:17.18 min:10.16,y -4~-4 -8~-4.37 near max:-4.37 max:-4.37,z 70~70 124.42~132.38 near min:124.42 min:124.42"
+ },
+ "partBox": [
+  [-17.55,-17.15,105.81],
+  [17.55,0,150.25]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,1,0],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "a",
+   "faces": [
+    "skin freeform [0,-0.26,0.07] from [-13.26,-17.15,105.81] to [13.26,0,138.04] 0t7z-lpm3-214"
+   ],
+   "between": {
+    "z": ["105.81 mm","109 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "b",
+   "faces": [
+    "shoulder_ball curved [0.11,-0.57,0] from [10.16,-8,124.42] to [17.18,-4.37,132.38] 0t7z-rmna-145-m6hr-uveg-@bimd"
+   ],
+   "through": ["15 mm","-4 mm","70 mm"],
+   "force": ["10 N",0,0],
+   "supports": false
+  }
+ ]
+}

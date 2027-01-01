@@ -1,0 +1,33 @@
+partdown 3
+part "Forearm and hand" {
+  material "PLA"
+  color "#e8e2d6"
+  made by print(walls: 4, infill: 60, layer: 0.16 mm, in_place: true, supports: false)
+
+  param gap = 0.3 mm in 0.15..0.45 mm "Joint clearance, sideways"
+  param gap_z = 0.32 mm in 0.2..0.5 mm "Joint clearance, under roofs"
+  param bite = 0.05 mm in 0..0.3 mm "How far the grip rings press"
+
+  // Forearm, wrist and a relaxed hand, with the tongue of the elbow.
+  skin = import("forearm_skin.stl")
+
+  let tongue_w = 3.6 mm
+  // Cone sockets for the hinge pin, one clearance larger all round.
+  let dent_r = 2 mm + 0.414 * gap + (gap_z - gap)
+  sketch dent_plan on xz(3.4 mm) {
+    right = polygon([[15.55 mm + tongue_w / 2 + 0.3 mm, 101.8 mm], [15.55 mm + tongue_w / 2 + 0.3 mm, 101.8 mm + dent_r + 0.3 mm], [15.55 mm + tongue_w / 2 - 0.8 mm, 101.8 mm + dent_r - 0.8 mm], [15.55 mm + tongue_w / 2 - 0.8 mm, 101.8 mm]])
+    left = polygon([[15.55 mm - tongue_w / 2 - 0.3 mm, 101.8 mm], [15.55 mm - tongue_w / 2 - 0.3 mm, 101.8 mm + dent_r + 0.3 mm], [15.55 mm - tongue_w / 2 + 0.8 mm, 101.8 mm + dent_r - 0.8 mm], [15.55 mm - tongue_w / 2 + 0.8 mm, 101.8 mm]])
+  }
+  dents = cut(dent_plan, axis: x, at: 101.8 mm)
+  // Small ridges: loose when straight, rubbing once bent, so a pose holds.
+  sketch ridge_up_right_plan on xy(104.30 mm) { vee = polygon([[15.55 mm + (1.850 mm - gap), -3.4 mm - ((2.100 mm + bite) - (1.850 mm - gap))], [15.55 mm + (2.100 mm + bite), -3.4 mm], [15.55 mm + (1.850 mm - gap), -3.4 mm + ((2.100 mm + bite) - (1.850 mm - gap))]]) }
+  ridge_up_right = extrude(ridge_up_right_plan, 2.75 mm)
+  sketch ridge_up_left_plan on xy(104.30 mm) { vee = polygon([[15.55 mm - (1.850 mm - gap), -3.4 mm - ((2.100 mm + bite) - (1.850 mm - gap))], [15.55 mm - (2.100 mm + bite), -3.4 mm], [15.55 mm - (1.850 mm - gap), -3.4 mm + ((2.100 mm + bite) - (1.850 mm - gap))]]) }
+  ridge_up_left = extrude(ridge_up_left_plan, 2.75 mm)
+  sketch ridge_down_right_plan on xy(96.55 mm) { vee = polygon([[15.55 mm + (1.850 mm - gap), -3.4 mm - ((2.100 mm + bite) - (1.850 mm - gap))], [15.55 mm + (2.100 mm + bite), -3.4 mm], [15.55 mm + (1.850 mm - gap), -3.4 mm + ((2.100 mm + bite) - (1.850 mm - gap))]]) }
+  ridge_down_right = extrude(ridge_down_right_plan, 2.75 mm)
+  sketch ridge_down_left_plan on xy(96.55 mm) { vee = polygon([[15.55 mm - (1.850 mm - gap), -3.4 mm - ((2.100 mm + bite) - (1.850 mm - gap))], [15.55 mm - (2.100 mm + bite), -3.4 mm], [15.55 mm - (1.850 mm - gap), -3.4 mm + ((2.100 mm + bite) - (1.850 mm - gap))]]) }
+  ridge_down_left = extrude(ridge_down_left_plan, 2.75 mm)
+  frame elbow_r = place(origin: [15.55 mm, -3.4 mm, 101.8 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame elbow_l = place(origin: [15.55 mm, -3.4 mm, 101.8 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

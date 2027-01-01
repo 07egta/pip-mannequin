@@ -1,0 +1,30 @@
+partdown 3
+part "Head" {
+  material "PLA"
+  color "#e8e2d6"
+  made by print(walls: 4, infill: 60, layer: 0.16 mm, in_place: true, supports: false)
+
+  param gap = 0.3 mm in 0.15..0.45 mm "Joint clearance, sideways"
+  param gap_z = 0.32 mm in 0.2..0.5 mm "Joint clearance, under roofs"
+  param bite = 0.05 mm in 0..0.3 mm "How far the grip rings press"
+
+  // Quiet, smooth head.
+  skin = import("head_skin.stl")
+
+  // Cup for the hidden ball. Pointed roof, so it prints without support.
+  param neck_r = 3.9 mm in 3.5..4.3 mm "Neck ball radius"
+  let neck_h = 4 mm
+  let neck_c = neck_r + gap
+  let neck_k = neck_c * 0.70711
+  let neck_top = -neck_h - neck_c * 1.41421 + 1.68 mm - (gap_z - gap)
+  sketch neck_cup_plan on yz(0 mm) { half = path([1 mm, 146 mm], line([1 mm, 146 mm + 1.48 mm + gap]), line([0, 146 mm + 1.48 mm + gap]), line([-neck_h + neck_k, 146 mm + neck_k]), arc([-neck_h, 146 mm + neck_c], through: [-neck_h + neck_c * 0.38268, 146 mm + neck_c * 0.92388]), arc([-neck_h - neck_k, 146 mm + neck_k], through: [-neck_h - neck_c * 0.38268, 146 mm + neck_c * 0.92388]), line([neck_top, 146 mm + 1.68 mm]), line([neck_top, 146 mm])) }
+  neck_cup = cut(neck_cup_plan, axis: x, at: 146 mm)
+  // Hidden groove: the ball's ring floats in it as printed, and rubs on the wall once the joint has turned.
+  let neck_t = gap + bite + 1.42 * gap
+  sketch neck_groove_plan on yz(0 mm) { vee = polygon([[-neck_h - neck_t, 146 mm + neck_r], [-neck_h, 146 mm + neck_r + neck_t], [-neck_h + neck_t, 146 mm + neck_r]]) }
+  neck_groove = cut(neck_groove_plan, axis: x, at: 146 mm)
+  // Mouth, narrower than the ball, with room for the neck to lean.
+  sketch neck_mouth_plan on yz(0) { half = polygon([[-4 mm, 146 mm], [-7.4 mm, 143.144 mm], [-9.758 mm, 137 mm], [-4 mm, 137 mm]]) }
+  neck_mouth = cut(neck_mouth_plan, axis: y, at: -4 mm)
+  frame neck_side = place(origin: [0 mm, -4 mm, 146 mm], z: [0, -1, 0], x: [1, 0, 0])
+}

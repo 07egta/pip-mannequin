@@ -1,0 +1,43 @@
+{
+ "title": "腰の軸と股の強さ",
+ "format": "5.161",
+ "target": 1.5,
+ "body": "pelvis",
+ "inputs": [],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d1ek6nju2577145484;axis=z;parts=a8s5z,1,1 cie9w,2,0 et57y,2,2 mpvj2,2,0 pl2ht,2,2 qb1be,1,0 y7wq4,2,0;a8s5z:contact=-14.883,14.883,-14.883,14.883 -14.508,0,-14.508,0 83.302,124.35,105.808,124.35;et57y:contact=-14.883,14.883,-14.883,0.199,-0.199,14.883 -14.508,0,-13.932,-13.932,0,0 83.302,124.35,83.302,83.302,99.671,99.671;pl2ht:contact=-14.883,14.883,-14.883,4.841,-4.841,14.883 -14.508,0,-11.077,-11.077,0,0 83.302,124.35,96.466,96.466,124.35,124.35;a8s5z:material=PLA;et57y:layout=1830,8.1,0,-7,70.6,29.8,14.5,41;#=mrchwq",
+  "touches": "0=1;0:a8s5z=1;1=1;1:et57y=1",
+  "strength": "formed=",
+  "answer": "source=d1ek6nju2577145484;axis=z;solid=2001353326;strength=3000025372;up=[0,0,1];asked=3767237920;seconds=73",
+  "edges": "5esbf7=none"
+ },
+ "partBox": [
+  [-14.88,-14.51,83.3],
+  [14.88,0,124.35]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,1,0],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "a",
+   "faces": [
+    "waist_ball curved [0,-0.56,0.11] from [-4.98,-10.4,115.24] to [4.99,-5.76,123.99] 0t7z-beti-148-kxd9-33rr-@9ot3",
+    "waist_ball curved [0,0.4,0.18] from [-4.98,-5.04,115.24] to [4.99,-1.86,123.99] 0t7z-lw2x-95-33rr-zhld-@9ot3",
+    "waist_ball curved [0,0.66,0] from [-3.53,-1.86,115.46] to [3.54,0,122.54] 0t7z-b6gb-85-kxd9-zhld-@vi5e"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "b",
+   "faces": [
+    "hip_ball curved [0.13,-0.17,0] from [4.7,-10.3,83.3] to [14,-1.42,93.7] 0t7z-s0yb-263-5gfq-@bujg"
+   ],
+   "through": ["9 mm","-5.1 mm","3 mm"],
+   "force": ["10 N",0,0],
+   "supports": false
+  }
+ ]
+}

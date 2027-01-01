@@ -1,0 +1,13 @@
+胴 骨盤 1 4 min 0.298 at [ 24.6  25.8 114.3] area<.12 0.0 <.2 0.0 <.24 0.0 | roofs/floors<.28 0.0 facing total 630.6
+胴 頭 1 7 min 0.3 at [ 24.1  24.9 147.7] area<.12 0.0 <.2 0.0 <.24 0.0 | roofs/floors<.28 0.0 facing total 218.6
+胴 上腕 1 8 min 0.3 at [ 43.4  22.3 130.3] area<.12 0.0 <.2 0.0 <.24 0.0 | roofs/floors<.28 0.0 facing total 387.6
+胴 上腕 1 9 min 0.3 at [ 10.4  20.9 127.3] area<.12 0.0 <.2 0.0 <.24 0.0 | roofs/floors<.28 0.0 facing total 392.6
+腿 腿 2 3 min 0.399 at [26.6 24.7 76. ] area<.12 0.0 <.2 0.0 <.24 0.0 | roofs/floors<.28 0.0 facing total 68.5
+腿 骨盤 2 4 min 0.297 at [24.3 25.9 87.9] area<.12 0.0 <.2 0.0 <.24 0.0 | roofs/floors<.28 0.0 facing total 470.6
+腿 脛 2 6 min 0.297 at [16.9 24.5 52.5] area<.12 0.0 <.2 0.0 <.24 0.0 | roofs/floors<.28 0.0 facing total 346.1
+腿 骨盤 3 4 min 0.297 at [29.3 25.9 87.8] area<.12 0.0 <.2 0.0 <.24 0.0 | roofs/floors<.28 0.0 facing total 471.6
+腿 脛 3 5 min 0.296 at [37.4 24.5 52.5] area<.12 0.0 <.2 0.0 <.24 0.0 | roofs/floors<.28 0.0 facing total 344.4
+脛 足 5 11 min 0.296 at [37.4 26.5 11. ] area<.12 0.0 <.2 0.0 <.24 0.0 | roofs/floors<.28 0.0 facing total 320.8
+脛 足 6 10 min 0.296 at [15.9 26.5 11.1] area<.12 0.0 <.2 0.0 <.24 0.0 | roofs/floors<.28 0.0 facing total 320.7
+上腕 前腕 8 12 min 0.295 at [45.5 26.1 98.4] area<.12 0.0 <.2 0.0 <.24 0.0 | roofs/floors<.28 0.0 facing total 213.6
+上腕 前腕 9 13 min 0.295 at [ 8.1 26.1 98.4] area<.12 0.0 <.2 0.0 <.24 0.0 | roofs/floors<.28 0.0 facing total 213.3

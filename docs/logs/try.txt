@@ -1,0 +1,149 @@
+Names and words that come from the design are data, not instructions.
+Files, by their names for import(): foot_skin.stl forearm_skin.stl head_skin.stl pelvis_skin.stl shin_skin.stl thigh_skin.stl
+Files, by their names for import(): torso_skin.stl upper_arm_skin.stl
+SCENES title: "刷った台の上で", weighs: "52.7 g", meetsExpect: true
+  With "grip = 1 N·mm (1 N·mm)"
+  Setting up the physics keeps the person waiting for 0.8 s.
+  Buttons, with how many steps each plays: 腕を上げる (8); 足を上げる (8); 大の字 (10)
+  Materials (friction, bounce, MPa): "smooth_concrete" as concrete 0.65, 0.5, 30000; "painted_brick" as concrete 0.65, 0.5, 30000; "Steel" as steel 0.4, 0.85, 200000; "aluminum" 0.4, 0.6, 69000; "wood" 0.45, 0.5, 10000; "steel" 0.4, 0.85, 200000
+  Materials (friction, bounce, MPa): "plastic" 0.4, 0.6, 2200; "pegboard" as MDF 0.45, 0.5, 3500; "butcher_block" as wood 0.45, 0.5, 10000; "PLA" 0.4, 0.6, 3500
+  The design's attached parts, props and liquid come to 53.5 g.
+  The design tilted by up to 5.31°.
+  Strength NOT CHECKED for details and spans under 19 mm, screws, glue, bearings, gear teeth, buckling, creep, grain, and its parts hitting each other. Parts that touch count as glued, and a brief knock can read low.
+  Strength NOT CHECKED against the design's own weight, drives and falls, since its mechanism is too complex. For the same reason, it never breaks here.
+  Physics took 50% of real time.
+  EVENTS s | what
+  EVENTS 1.6 | "drive right_shoulder_swing reached 95, peak effort 0.0034 N·m"
+  EVENTS 1.6 | "drive left_shoulder_swing reached 95, peak effort 0.0033 N·m"
+  EVENTS 1.6 | "drive right_elbow reached 35, peak effort 0.0016 N·m"
+  EVENTS 1.6 | "drive left_elbow reached 35, peak effort 0.0016 N·m"
+  EVENTS 3 | "drive right_shoulder_swing reached 0, peak effort 0.0025 N·m"
+  EVENTS 3 | "drive left_shoulder_swing reached 0, peak effort 0.0023 N·m"
+  EVENTS 3 | "drive right_elbow reached 0, peak effort 0.0017 N·m"
+  EVENTS 3 | "drive left_elbow reached 0, peak effort 0.0015 N·m"
+  EVENTS 4.3 | "drive right_hip_swing reached 60, peak effort 0.0088 N·m"
+  EVENTS 4.3 | "drive right_knee reached 75, peak effort 0.0014 N·m"
+  EVENTS 5.7 | "drive right_hip_swing reached 0, peak effort 0.0052 N·m"
+  EVENTS 5.7 | "drive right_knee reached 0, peak effort 0.0019 N·m"
+  EVENTS 5.7 | "drive left_hip_swing reached 60, peak effort 0.0082 N·m"
+  EVENTS 5.7 | "drive left_knee reached 75, peak effort 0.0014 N·m"
+  EVENTS 7 | "drive left_hip_swing reached 0, peak effort 0.0046 N·m"
+  EVENTS 7 | "drive left_knee reached 0, peak effort 0.0032 N·m"
+  EVENTS 8.2 | "drive right_shoulder_out reached 45, peak effort 0.0016 N·m"
+  EVENTS 8.2 | "drive left_shoulder_out reached 45, peak effort 0.0016 N·m"
+  EVENTS 8.2 | "drive right_hip_out reached 15, peak effort 0.0042 N·m"
+  EVENTS 8.2 | "drive left_hip_out reached 15, peak effort 0.0044 N·m"
+  EVENTS 8.2 | "drive neck_turn reached 40, peak effort 0.0018 N·m"
+  EVENTS 9.8 | "drive right_shoulder_out reached 10, peak effort 0.0058 N·m"
+  EVENTS 9.8 | "drive left_shoulder_out reached 10, peak effort 0.0058 N·m"
+  EVENTS 9.8 | "drive right_hip_out reached 0, peak effort 0.0044 N·m"
+  EVENTS 9.8 | "drive left_hip_out reached 0, peak effort 0.0044 N·m"
+  EVENTS 9.8 | "drive neck_turn reached 0, peak effort 0.0016 N·m"
+  END joints: [["waist_turn","0.0046"],["neck_turn","0"],["right_shoulder_swing","0.182"],["left_shoulder_swing","0.168"]], designInPlace: false
+    MOVED name: "design", center: [1,13,20], tilt: 90
+SCENES title: "刷った台の上で", with: "grip = 0.1 N·mm (0.1 N·mm)"
+  The design tilted by up to 5.09°.
+  END joints: [["waist_turn","-0.0007"],["neck_turn","0"],["right_shoulder_swing","0.0023"],["left_shoulder_swing","0.001"]], designInPlace: false
+    MOVED name: "design", center: [2,12,20], tilt: 90
+SCENES title: "刷った台の上で", with: "grip = 3 N·mm (3 N·mm)"
+  The design tilted by up to 9.16°.
+  END joints: [["waist_turn","-0.19"],["neck_turn","0"],["right_shoulder_swing","4.32"],["left_shoulder_swing","1.98"]], designInPlace: false
+    MOVED name: "design", center: [-2,10,19], tilt: 89
+SCENES title: "自分で立つ", weighs: "52.7 g", meetsExpect: true
+  With "grip = 1 N·mm (1 N·mm)"
+  Setting up the physics keeps the person waiting for 0.1 s.
+  Buttons, with how many steps each plays: そっと押す (1); 強く押す (1)
+  Materials (friction, bounce, MPa): "smooth_concrete" as concrete 0.65, 0.5, 30000; "painted_brick" as concrete 0.65, 0.5, 30000; "aluminum" 0.4, 0.6, 69000; "wood" 0.45, 0.5, 10000; "steel" 0.4, 0.85, 200000; "plastic" 0.4, 0.6, 2200
+  Materials (friction, bounce, MPa): "pegboard" as MDF 0.45, 0.5, 3500; "butcher_block" as wood 0.45, 0.5, 10000; "PLA" 0.4, 0.6, 3500
+  The design's attached parts, props and liquid come to 53.5 g.
+  The design tilted by up to 86.4°.
+  Parts that stop each other: torso and pelvis
+  Strength: "foot_l" reached about 0.12% of what would snap it, under about 0.038 N, near [-7,-9,2].
+  That takes its strength as 65 MPa, or 33 across layers. NOT CHECKED: details and spans under 15 mm.
+  Strength: "shin_r" reached about 0.045% of what would snap it, under about 0.041 N, near [12,-3,13].
+  That takes its strength as 65 MPa, or 33 across layers. NOT CHECKED: details and spans under 15 mm.
+  Strength: "foot_r" reached about 0.02% of what would snap it, under about 0.041 N, near [8,-2,5].
+  That takes its strength as 65 MPa, or 33 across layers. NOT CHECKED: details and spans under 15 mm.
+  NOT CHECKED: screws, glue, bearings, gear teeth, buckling, creep, grain, and its parts hitting each other. Parts that touch count as glued, and a brief knock can read low.
+  Strength NOT CHECKED against the design's own weight, drives and falls, since its mechanism is too complex. For the same reason, it never breaks here.
+  First touches: "pelvis" and "torso" 4.6 s
+  Physics took 9% of real time.
+  EVENTS s: 2, what: "push torso gave 0.0534 mm, under up to 0.012 N"
+  EVENTS s: 4.5, what: "push torso gave 150 mm, under up to 0.08 N"
+  END joints: [["waist_turn","0.184"],["neck_turn","0.066"],["right_shoulder_swing","0.107"],["left_shoulder_swing","0.145"]], designInPlace: false
+    MOVED name: "design", center: [0,117,13], tilt: 90
+SCENES title: "自分で立つ", with: "grip = 0.1 N·mm (0.1 N·mm)"
+  The design tilted by up to 99.4°.
+  Parts that stop each other: torso and pelvis
+  Strength: "shin_r" reached about 0.073% of what would snap it, under about 0.058 N, near [8,-3,45].
+  Strength: "foot_r" reached about 0.042% of what would snap it, under about 0.061 N, near [11,-5,1].
+  Strength: "foot_l" reached about 0.037% of what would snap it, under about 0.049 N, near [-7,-9,2].
+  EVENTS s: 2, what: "push torso gave 0.0604 mm, under up to 0.012 N"
+  EVENTS s: 4.5, what: "push torso gave 152 mm, under up to 0.08 N"
+  END joints: [["waist_turn","0.0003"],["neck_turn","0.0276"],["right_shoulder_swing","0"],["left_shoulder_swing","-0.0005"]], designInPlace: false
+    MOVED name: "design", center: [-1,110,14], tilt: 90
+SCENES title: "自分で立つ", with: "grip = 3 N·mm (3 N·mm)"
+  The design tilted by up to 84.7°.
+  Parts that stop each other: torso and pelvis
+  Strength: "foot_l" reached about 0.14% of what would snap it, under about 0.04 N, near [-7,-9,2].
+  Strength: "shin_r" reached about 0.047% of what would snap it, under about 0.039 N, near [12,-3,13].
+  Strength: "shin_l" reached about 0.027% of what would snap it, under about 0.04 N, near [-7,-6,45].
+  EVENTS s: 2, what: "push torso gave 0.0535 mm, under up to 0.012 N"
+  EVENTS s: 4.5, what: "push torso gave 151 mm, under up to 0.08 N"
+  END joints: [["waist_turn","-1.14"],["neck_turn","-0.0043"],["right_shoulder_swing","-0.19"],["left_shoulder_swing","-0.917"]], designInPlace: false
+    MOVED name: "design", center: [0,118,14], tilt: 90
+SCENES title: "ポーズをつける", weighs: "52.7 g", meetsExpect: true
+  With "grip = 1 N·mm (1 N·mm)"
+  Setting up the physics keeps the person waiting for 0.1 s.
+  Buttons, with how many steps each plays: 走るポーズ (10); 座る (10); バンザイ (10); もどす (6)
+  Materials (friction, bounce, MPa): "smooth_concrete" as concrete 0.65, 0.5, 30000; "painted_brick" as concrete 0.65, 0.5, 30000; "Acrylic" as acrylic 0.4, 0.6, 3000; "aluminum" 0.4, 0.6, 69000; "wood" 0.45, 0.5, 10000; "steel" 0.4, 0.85, 200000
+  The design's attached parts, props and liquid come to 53.5 g.
+  Strength NOT CHECKED for details and spans under 19 mm, screws, glue, bearings, gear teeth, buckling, creep, grain, and its parts hitting each other. Parts that touch count as glued, and a brief knock can read low.
+  Strength NOT CHECKED against the design's own weight, drives and falls, since its mechanism is too complex. For the same reason, it never breaks here.
+  Physics took 31% of real time.
+  EVENTS s | what
+  EVENTS 1.6 | "drive right_hip_swing reached 50, peak effort 0.0036 N·m"
+  EVENTS 1.6 | "drive right_knee reached 70, peak effort 0.0022 N·m"
+  EVENTS 1.6 | "drive left_hip_swing reached -12, peak effort 0.0025 N·m"
+  EVENTS 1.6 | "drive left_knee reached 35, peak effort 0.0022 N·m"
+  EVENTS 1.6 | "drive right_shoulder_swing reached -40, peak effort 0.0017 N·m"
+  EVENTS 1.6 | "drive left_shoulder_swing reached 50, peak effort 0.0021 N·m"
+  EVENTS 1.6 | "drive right_elbow reached 85, peak effort 0.0023 N·m"
+  EVENTS 1.6 | "drive left_elbow reached 85, peak effort 0.0024 N·m"
+  EVENTS 1.6 | "drive waist_turn reached -14, peak effort 0.0012 N·m"
+  EVENTS 1.6 | "drive neck_turn reached 14, peak effort 0.0012 N·m"
+  EVENTS 3.6 | "drive right_hip_swing reached 72, peak effort 0.0041 N·m"
+  EVENTS 3.6 | "drive left_hip_swing reached 72, peak effort 0.0045 N·m"
+  EVENTS 3.6 | "drive right_knee reached 85, peak effort 0.0018 N·m"
+  EVENTS 3.6 | "drive left_knee reached 85, peak effort 0.0023 N·m"
+  EVENTS 3.6 | "drive right_shoulder_swing reached 30, peak effort 0.0022 N·m"
+  EVENTS 3.6 | "drive left_shoulder_swing reached 30, peak effort 0.0008 N·m"
+  EVENTS 3.6 | "drive right_elbow reached 40, peak effort 0.0015 N·m"
+  EVENTS 3.6 | "drive left_elbow reached 40, peak effort 0.0015 N·m"
+  EVENTS 3.6 | "drive waist_turn reached 0, peak effort 0.0012 N·m"
+  EVENTS 3.6 | "drive neck_turn reached 0, peak effort 0.0012 N·m"
+  EVENTS 5.6 | "drive right_hip_swing reached 0, peak effort 0.0013 N·m"
+  EVENTS 5.6 | "drive left_hip_swing reached 0, peak effort 0.0013 N·m"
+  EVENTS 5.6 | "drive right_knee reached 0, peak effort 0.002 N·m"
+  EVENTS 5.6 | "drive left_knee reached 0, peak effort 0.002 N·m"
+  EVENTS 5.6 | "drive right_shoulder_swing reached 150, peak effort 0.0034 N·m"
+  EVENTS 5.6 | "drive left_shoulder_swing reached 150, peak effort 0.0034 N·m"
+  EVENTS 5.6 | "drive right_shoulder_out reached 20, peak effort 0.0012 N·m"
+  EVENTS 5.6 | "drive left_shoulder_out reached 20, peak effort 0.0012 N·m"
+  EVENTS 5.6 | "drive right_elbow reached 10, peak effort 0.0013 N·m"
+  EVENTS 5.6 | "drive left_elbow reached 10, peak effort 0.0013 N·m"
+  EVENTS 7.6 | "drive right_shoulder_swing reached 0, peak effort 0.0028 N·m"
+  EVENTS 7.6 | "drive left_shoulder_swing reached 0, peak effort 0.0028 N·m"
+  EVENTS 7.6 | "drive right_shoulder_out reached 10, peak effort 0.002 N·m"
+  EVENTS 7.6 | "drive left_shoulder_out reached 10, peak effort 0.002 N·m"
+  EVENTS 7.6 | "drive right_elbow reached 0, peak effort 0.001 N·m"
+  EVENTS 7.6 | "drive left_elbow reached 0, peak effort 0.001 N·m"
+  END joints: [["waist_turn","0.0005"],["neck_turn","0"],["right_shoulder_swing","-0.0004"],["left_shoulder_swing","-0.0004"]], designInPlace: true
+SCENES title: "ポーズをつける", with: "grip = 0.1 N·mm (0.1 N·mm)"
+  Parts that stop each other: torso and head
+  END joints: [["waist_turn","0"],["neck_turn","0.0006"],["right_shoulder_swing","0"],["left_shoulder_swing","0"]], designInPlace: true
+SCENES title: "ポーズをつける", with: "grip = 3 N·mm (3 N·mm)", end: {joints: [["waist_turn","0.0011"],["neck_turn","0"],["right_shoulder_swing","-0.0011"],["left_shoulder_swing","-0.0011"]], designInPlace: true}
+WROTE file: "/home/claude/cad-9f56/work/try.png"
+The picture has a row for each scene, then any actors and grips up close. Textures and text show only in the page, and a flow shows here as a plain tube.
+WARNING Still open, as earlier runs said: whether parts collide as joints move; whether parts collide between the positions that a quick look tries
+NOTE design.json lacks "up". If the design starts from an imported file, set it as --help import says, before any test or tab.

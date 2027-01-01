@@ -1,0 +1,54 @@
+partdown 3
+part "Upper arm" {
+  material "PLA"
+  color "#e8e2d6"
+  made by print(walls: 4, infill: 60, layer: 0.16 mm, in_place: true, supports: false)
+
+  param gap = 0.3 mm in 0.15..0.45 mm "Joint clearance, sideways"
+  param gap_z = 0.32 mm in 0.2..0.5 mm "Joint clearance, under roofs"
+  param bite = 0.05 mm in 0..0.3 mm "How far the grip rings press"
+
+  // Shoulder and upper arm in one smooth piece.
+  skin = import("upper_arm_skin.stl")
+
+  // Cup for the hidden ball. Pointed roof, so it prints without support.
+  param ball_r = 4 mm in 3.6..4.4 mm "Shoulder ball radius"
+  let ball_h = 4 mm
+  let ball_c = ball_r + gap
+  let ball_k = ball_c * 0.70711
+  let ball_top = -ball_h - ball_c * 1.41421 + 1.72 mm - (gap_z - gap)
+  sketch ball_cup_plan on yz(13.2 mm) { half = path([1 mm, 128.4 mm], line([1 mm, 128.4 mm + 1.68 mm + gap]), line([0, 128.4 mm + 1.68 mm + gap]), line([-ball_h + ball_k, 128.4 mm + ball_k]), arc([-ball_h, 128.4 mm + ball_c], through: [-ball_h + ball_c * 0.38268, 128.4 mm + ball_c * 0.92388]), arc([-ball_h - ball_k, 128.4 mm + ball_k], through: [-ball_h - ball_c * 0.38268, 128.4 mm + ball_c * 0.92388]), line([ball_top, 128.4 mm + 1.72 mm]), line([ball_top, 128.4 mm])) }
+  ball_cup = cut(ball_cup_plan, axis: x, at: 128.4 mm)
+  // Hidden groove: the ball's ring floats in it as printed, and rubs on the wall once the joint has turned.
+  let ball_t = gap + bite + 1.42 * gap
+  sketch ball_groove_plan on yz(13.2 mm) { vee = polygon([[-ball_h - ball_t, 128.4 mm + ball_r], [-ball_h, 128.4 mm + ball_r + ball_t], [-ball_h + ball_t, 128.4 mm + ball_r]]) }
+  ball_groove = cut(ball_groove_plan, axis: x, at: 128.4 mm)
+
+  // Slot between the cheeks for the lower limb's tongue. Its rear end is the end stop.
+  sketch slot_plan on yz(15.55 mm) {
+    hollow = circle(r: (5.6 mm + gap), center: [-3.4 mm, 101.8 mm])
+    sweep = polygon([[-3.4 mm - 0.64279 * 11.6 mm, 101.8 mm + 0.76604 * 11.6 mm], [-3.4 mm - 0.76895 * 11.6 mm, 101.8 mm + 0.63931 * 11.6 mm], [-3.4 mm - 0.87051 * 11.6 mm, 101.8 mm + 0.49214 * 11.6 mm], [-3.4 mm - 0.94425 * 11.6 mm, 101.8 mm + 0.32923 * 11.6 mm], [-3.4 mm - 0.98779 * 11.6 mm, 101.8 mm + 0.15580 * 11.6 mm], [-3.4 mm - 0.99974 * 11.6 mm, 101.8 mm + -0.02262 * 11.6 mm], [-3.4 mm - 0.97973 * 11.6 mm, 101.8 mm + -0.20032 * 11.6 mm], [-3.4 mm - 0.92839 * 11.6 mm, 101.8 mm + -0.37161 * 11.6 mm], [-3.4 mm - 0.84736 * 11.6 mm, 101.8 mm + -0.53102 * 11.6 mm], [-3.4 mm - 0.73924 * 11.6 mm, 101.8 mm + -0.67344 * 11.6 mm], [-3.4 mm - 0.60748 * 11.6 mm, 101.8 mm + -0.79434 * 11.6 mm], [-3.4 mm - 0.45629 * 11.6 mm, 101.8 mm + -0.88983 * 11.6 mm], [-3.4 mm - 0.29052 * 11.6 mm, 101.8 mm + -0.95687 * 11.6 mm], [-3.4 mm - 0.11545 * 11.6 mm, 101.8 mm + -0.99331 * 11.6 mm], [-3.4 mm - -0.06331 * 11.6 mm, 101.8 mm + -0.99799 * 11.6 mm], [-3.4 mm - -0.24004 * 11.6 mm, 101.8 mm + -0.97076 * 11.6 mm], [-3.4 mm - -0.40910 * 11.6 mm, 101.8 mm + -0.91249 * 11.6 mm], [-3.4 mm - -0.56507 * 11.6 mm, 101.8 mm + -0.82504 * 11.6 mm], [-3.4 mm - -0.70298 * 11.6 mm, 101.8 mm + -0.71121 * 11.6 mm], [-3.4 mm - -0.81841 * 11.6 mm, 101.8 mm + -0.57463 * 11.6 mm], [-3.4 mm - -0.90767 * 11.6 mm, 101.8 mm + -0.41969 * 11.6 mm], [-3.4 mm - -0.96790 * 11.6 mm, 101.8 mm + -0.25132 * 11.6 mm], [-3.4 mm - -0.99719 * 11.6 mm, 101.8 mm + -0.07491 * 11.6 mm], [-3.4 mm - -0.99459 * 11.6 mm, 101.8 mm + 0.10389 * 11.6 mm], [-3.4 mm - -0.96019 * 11.6 mm, 101.8 mm + 0.27936 * 11.6 mm], [-3.4 mm - -0.89508 * 11.6 mm, 101.8 mm + 0.44591 * 11.6 mm], [-3.4 mm - -0.80135 * 11.6 mm, 101.8 mm + 0.59820 * 11.6 mm], [-3.4 mm - -0.68200 * 11.6 mm, 101.8 mm + 0.73135 * 11.6 mm], [-3.4 mm, 101.8 mm]])
+    way = hollow + sweep
+  }
+  slot = cut(slot_plan, depth: 3.6 mm + 2 * gap, both: true)
+  // Fat cones on the inside of the cheeks are the hinge pin.
+  let pin_x = 2.1 mm
+  sketch pin_plan on xz(3.4 mm) {
+    right = polygon([[15.55 mm + pin_x + 0.5 mm, 101.8 mm], [15.55 mm + pin_x + 0.5 mm, 103.8 mm], [15.55 mm + pin_x, 103.8 mm], [15.55 mm + pin_x - 0.8 mm, 103 mm], [15.55 mm + pin_x - 0.8 mm, 101.8 mm]])
+    left = polygon([[15.55 mm - pin_x - 0.5 mm, 101.8 mm], [15.55 mm - pin_x - 0.5 mm, 103.8 mm], [15.55 mm - pin_x, 103.8 mm], [15.55 mm - pin_x + 0.8 mm, 103 mm], [15.55 mm - pin_x + 0.8 mm, 101.8 mm]])
+  }
+  pins = revolve(pin_plan, axis: x, at: 101.8 mm)
+  // Grooves in the cheeks for the tongue's small ridges.
+  sketch groove_up_right_plan on xy(107.40 mm) { vee = polygon([[15.55 mm + 1.800 mm, -3.4 mm - ((2.100 mm + bite + 1.42 * gap) - 1.800 mm)], [15.55 mm + (2.100 mm + bite + 1.42 * gap), -3.4 mm], [15.55 mm + 1.800 mm, -3.4 mm + ((2.100 mm + bite + 1.42 * gap) - 1.800 mm)]]) }
+  groove_up_right = cut(groove_up_right_plan, depth: 3.45 mm)
+  sketch groove_up_left_plan on xy(107.40 mm) { vee = polygon([[15.55 mm - 1.800 mm, -3.4 mm - ((2.100 mm + bite + 1.42 * gap) - 1.800 mm)], [15.55 mm - (2.100 mm + bite + 1.42 * gap), -3.4 mm], [15.55 mm - 1.800 mm, -3.4 mm + ((2.100 mm + bite + 1.42 * gap) - 1.800 mm)]]) }
+  groove_up_left = cut(groove_up_left_plan, depth: 3.45 mm)
+  sketch groove_down_right_plan on xy(99.65 mm) { vee = polygon([[15.55 mm + 1.800 mm, -3.4 mm - ((2.100 mm + bite + 1.42 * gap) - 1.800 mm)], [15.55 mm + (2.100 mm + bite + 1.42 * gap), -3.4 mm], [15.55 mm + 1.800 mm, -3.4 mm + ((2.100 mm + bite + 1.42 * gap) - 1.800 mm)]]) }
+  groove_down_right = cut(groove_down_right_plan, depth: 3.45 mm)
+  sketch groove_down_left_plan on xy(99.65 mm) { vee = polygon([[15.55 mm - 1.800 mm, -3.4 mm - ((2.100 mm + bite + 1.42 * gap) - 1.800 mm)], [15.55 mm - (2.100 mm + bite + 1.42 * gap), -3.4 mm], [15.55 mm - 1.800 mm, -3.4 mm + ((2.100 mm + bite + 1.42 * gap) - 1.800 mm)]]) }
+  groove_down_left = cut(groove_down_left_plan, depth: 3.45 mm)
+  frame shoulder_r = place(origin: [13.2 mm, -4 mm, 128.4 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame shoulder_l = place(origin: [13.2 mm, -4 mm, 128.4 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame elbow_r = place(origin: [15.55 mm, -3.4 mm, 101.8 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame elbow_l = place(origin: [15.55 mm, -3.4 mm, 101.8 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

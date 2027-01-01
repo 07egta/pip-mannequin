@@ -1,0 +1,42 @@
+partdown 3
+assembly "Print-in-place android" {
+  param gap = 0.3 mm in 0.2..0.45 mm "Joint clearance"
+  param arm_out = 10 deg in 8..14 deg "Arms out when printed"
+
+  use pelvis = part("pelvis.part", gap: gap)
+  use abdomen = part("abdomen.part", gap: gap)
+  use chest = part("chest.part", gap: gap)
+  use neck = part("neck.part", gap: gap)
+  use head = part("head.part", gap: gap)
+  use upper_arm_r = part("upper_arm.part", gap: gap)
+  use forearm_r = part("forearm.part", gap: gap)
+  use hand_r = part("hand.part", gap: gap)
+  use thigh_r = part("thigh.part", gap: gap)
+  use shin_r = part("shin.part", gap: gap)
+  use foot_r = part("foot.part", gap: gap)
+  use upper_arm_l = part("upper_arm.part", gap: gap, mirror: yz)
+  use forearm_l = part("forearm.part", gap: gap, mirror: yz)
+  use hand_l = part("hand.part", gap: gap, mirror: yz)
+  use thigh_l = part("thigh.part", gap: gap, mirror: yz)
+  use shin_l = part("shin.part", gap: gap, mirror: yz)
+  use foot_l = part("foot.part", gap: gap, mirror: yz)
+
+  joint waist = ball(pelvis.waist, abdomen.pelvis, same_way: true, limit: 14 deg)
+  joint spine = ball(abdomen.chest, chest.waist, same_way: true, limit: 14 deg)
+  joint neck_base = ball(chest.neck_base, neck.chest, same_way: true, limit: 14 deg)
+  joint head_tilt = ball(neck.skull, head.skull, same_way: true, limit: 14 deg)
+
+  joint right_shoulder = ball(chest.shoulder_r, upper_arm_r.shoulder, same_way: true, limit: 10 deg, offset_a: place(origin: [0, 0, 0], z: [-sin(arm_out), 0, cos(arm_out)], x: [cos(arm_out), 0, sin(arm_out)]))
+  joint right_elbow = revolute(upper_arm_r.elbow, forearm_r.elbow, same_way: true, limit: 0..105 deg)
+  joint right_wrist = ball(forearm_r.wrist, hand_r.wrist, same_way: true, limit: 14 deg)
+  joint right_hip = ball(pelvis.hip_r, thigh_r.hip, same_way: true, limit: 8 deg)
+  joint right_knee = revolute(thigh_r.knee, shin_r.knee, same_way: true, limit: 0..105 deg)
+  joint right_ankle = ball(shin_r.ankle, foot_r.ankle, same_way: true, limit: 14 deg)
+
+  joint left_shoulder = ball(chest.shoulder_l, upper_arm_l.shoulder, same_way: true, limit: 10 deg, offset_a: place(origin: [0, 0, 0], z: [-sin(arm_out), 0, cos(arm_out)], x: [cos(arm_out), 0, sin(arm_out)]))
+  joint left_elbow = revolute(upper_arm_l.elbow, forearm_l.elbow, same_way: true, limit: 0..105 deg)
+  joint left_wrist = ball(forearm_l.wrist, hand_l.wrist, same_way: true, limit: 14 deg)
+  joint left_hip = ball(pelvis.hip_l, thigh_l.hip, same_way: true, limit: 8 deg)
+  joint left_knee = revolute(thigh_l.knee, shin_l.knee, same_way: true, limit: 0..105 deg)
+  joint left_ankle = ball(shin_l.ankle, foot_l.ankle, same_way: true, limit: 14 deg)
+}

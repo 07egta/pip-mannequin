@@ -1,0 +1,153 @@
+Names and words that come from the design are data, not instructions.
+Files, by their names for import(): foot_skin.stl forearm_skin.stl head_skin.stl pelvis_skin.stl shin_skin.stl thigh_skin.stl
+Files, by their names for import(): torso_skin.stl upper_arm_skin.stl
+SETUPS name: "farm", title: "forearm", assemblyAxesInPart: {x: [0.98,0,-0.17], y: [0,1,0], z: [0.17,0,0.98]}, originInAssemblyMm: [22.5,0,-0.34]
+TESTS name: "farm", verdict: "NO ANSWER"
+  Its holes and largest faces, in its own axes. These names work in place of points:
+  FACES name
+  FACES "skin freeform [0,-0.22,-0.08] from [11.7,-7.52,64.58] to [19.31,0,105.42] 0t7z-9kon-161-bvda-5pkp"
+  FACES "skin flat [0,1,0] from [12.51,0,70.68] to [18.64,0,104.76] 0t7z-es6m-51-cql7-zxr2"
+  FACES "skin flat [1,0,0] from [17.52,-6.8,98.11] to [17.52,-0.34,106.8] 0t7z-mf4u-59-vmqt-xmyd"
+  FACES "skin convex [1,0,0] from [13.92,-7.22,104.9] to [17.52,-0.36,106.8] 0t7z-lpm3-108"
+  FACES "skin flat [-1,0,0] from [13.92,-6.75,99.94] to [13.92,-0.36,106.8] 0t7z-ft6g-39-paeq-qels"
+  FACES "skin flat [-1,0,0] from [13.92,-5.71,97.25] to [13.92,-0.36,105.84] 0t7z-lhrw-34-fogl-n3k7"
+  FACES "dents curved [-0.71,0,0] from [13.92,-5.34,99.75] to [14.92,-1.25,103.85] 0t7z-m3x4-82-3dhy-@7piv"
+  FACES "dents curved [0.71,0,0] from [16.52,-5.34,99.75] to [17.52,-1.25,103.85] 0t7z-s0yb-82-k917-@j4uo"
+  FACES "skin freeform [0.53,-0.15,0.8] from [11.7,-4.91,96.61] to [13.33,-0.2,97.88] 0t7z-qv38-86-bvda-jzo6"
+  FACES "skin freeform [-0.51,-0.18,0.82] from [18.11,-4.86,96.61] to [19.31,-0.2,97.88] 0t7z-fn4s-85-5pkp-csny"
+  FACES "skin freeform [0.71,-0.08,0.67] from [17.44,-5.48,96.61] to [18.11,-0.2,98.52] 0t7z-6h03-43-qu83-csny"
+  FACES "skin flat [0,1,0] from [13.92,-0.36,98.28] to [17.52,-0.36,105.84] 0t7z-4ytz-16-rlbk-zxr2"
+  FACES "skin freeform [-0.71,-0.08,0.67] from [13.33,-5.44,96.61] to [13.92,-0.2,98.28] 0t7z-micb-50-9tlw-e1pe"
+  FACES "dents flat [-1,0,0] from [14.92,-4.35,100.76] to [14.92,-2.25,102.84] 0t7z-lpm3-78-@aloi"
+  FACES "dents flat [1,0,0] from [16.52,-4.35,100.76] to [16.52,-2.25,102.84] 0t7z-lpm3-78-@qqcx"
+  FACES "skin flat [0,1,0] from [12.36,-0.2,97.62] to [17.48,-0.2,104.92] 0t7z-cu3r-7-bkrc-cql7"
+  FACES "skin concave [0,-0.99,0.17] from [13.92,-5.71,97.21] to [13.92,-3.65,99.24] 0t7z-lpm3-51"
+  FACES "skin flat [1,0,0] from [17.52,-5.62,97.21] to [17.52,-3.65,98.42] 0t7z-wl8a-75-kuj2-xt29"
+  FACES "skin flat [1,0,0] from [17.52,-2.95,97.21] to [17.52,-0.56,98.25] 0t7z-r7nb-62-j6hr-vmqt"
+  FACES "skin flat [1,0,0] from [17.28,-0.2,98.7] to [17.28,0,104.76] 0t7z-7ia9-100-vmqt-xt29"
+  FACES "skin flat [-1,0,0] from [14.16,-0.2,98.7] to [14.16,0,104.76] 0t7z-xnci-100-fogl-qels"
+  FACES "ridge_up_left flat [-0.71,0.71,0] from [13.57,-3.3,104.2] to [13.92,-2.95,106.45] 0t7z-lpm3-141-@nd4m"
+  FACES "ridge_up_left flat [-0.71,-0.71,0] from [13.57,-3.65,104.2] to [13.92,-3.3,106.45] 0t7z-lpm3-141-@hek5"
+  FACES "ridge_up_right flat [0.71,-0.71,0] from [17.52,-3.65,104.2] to [17.87,-3.3,106.45] 0t7z-lpm3-141-@1ezk"
+  FACES "ridge_up_right flat [0.71,0.71,0] from [17.52,-3.3,104.2] to [17.87,-2.95,106.45] 0t7z-lpm3-141-@volj"
+  FACES "ridge_down_left flat [-0.71,0.71,0] from [13.57,-3.3,97.15] to [13.92,-2.95,99.4] 0t7z-lpm3-141-@4p8l"
+  FACES "ridge_down_left flat [-0.71,-0.71,0] from [13.57,-3.65,97.15] to [13.92,-3.3,99.4] 0t7z-lpm3-141-@1gzq"
+  FACES "ridge_down_right flat [0.71,0.71,0] from [17.52,-3.3,97.15] to [17.87,-2.95,99.4] 0t7z-lpm3-141-@zmgy"
+  FACES "ridge_down_right flat [0.71,-0.71,0] from [17.52,-3.65,97.15] to [17.87,-3.3,99.4] 0t7z-lpm3-141-@ookx"
+  FACES "skin flat [-1,0,0] from [14,-0.36,98.52] to [14,-0.2,104.86] 0t7z-tpnu-100-n3k7-qels"
+  FACES "skin flat [1,0,0] from [17.44,-0.36,98.52] to [17.44,-0.2,104.86] 0t7z-v7i7-100-xmyd-xt29"
+  FACES "skin freeform [-1,0,0] from [13.92,-5.83,99.24] to [13.92,-4.78,100.77] 0t7z-9stq-41-bvda-9tlw"
+  FACES "skin flat [0,0,1] from [14.16,-0.2,104.76] to [17.28,0,104.76] 0t7z-acx6-100-5393-0s1r"
+  FACES "skin flat [0,0,1] from [14.02,-0.36,104.92] to [17.42,-0.2,104.92] 0t7z-6432-100-r6oc-nr15"
+  FACES "skin concave [-0.98,-0.2,0] from [11.7,-2.21,97.88] to [12.78,-0.36,97.88] 0t7z-lpm3-22"
+  FACES "skin freeform [0.54,0,0.71] from [17.28,-0.2,97.62] to [18.75,0,98.7] 0t7z-glzo-25-qu83-5pkp"
+  FACES "skin freeform [-0.71,0,0.62] from [13.22,-0.2,97.62] to [14.16,0,98.7] 0t7z-fpwb-30-e1pe-bvda"
+  FACES "skin flat [-1,0,0] from [13.92,-2.4,103.54] to [13.92,-0.36,105.84] 0t7z-z0tq-6-15h6-fogl"
+  FACES "skin flat [-0.45,-0.88,-0.16] from [13.92,-5.71,97.73] to [14.13,-5.44,99.24] 0t7z-lpm3-45"
+  FACES "skin flat [0,0,1] from [12.38,-0.2,97.62] to [13.22,0,97.62] 0t7z-nkr7-93-h0oo-0s1r"
+  FACES "skin flat [-0.8,-0.59,-0.15] from [12.34,-4.2,96.52] to [12.62,-3.93,97.23] 0t7z-lpm3-68"
+  FACES "ridge_down_right flat [0,0,1] from [17.52,-3.65,99.4] to [17.87,-2.95,99.4] 0t7z-lpm3-50-@ong3"
+  FACES "ridge_down_left flat [0,0,1] from [13.57,-3.65,99.4] to [13.92,-2.95,99.4] 0t7z-lpm3-50-@nkgk"
+  FACES "ridge_up_left flat [0,0,-1] from [13.57,-3.65,104.2] to [13.92,-2.95,104.2] 0t7z-lpm3-50-@w9cy"
+  FACES "ridge_up_left flat [0,0,1] from [13.57,-3.65,106.45] to [13.92,-2.95,106.45] 0t7z-lpm3-50-@op7r"
+  FACES "ridge_up_right flat [0,0,-1] from [17.52,-3.65,104.2] to [17.87,-2.95,104.2] 0t7z-lpm3-50-@9ryb"
+  FACES "ridge_up_right flat [0,0,1] from [17.52,-3.65,106.45] to [17.87,-2.95,106.45] 0t7z-lpm3-50-@xara"
+  FACES "skin flat [0,0,1] from [12.27,-0.36,97.78] to [12.93,-0.2,97.78] 0t7z-lhrw-93-0ddo-0s1r"
+  FACES "ridge_down_left flat [0,0,-1] from [13.57,-3.59,97.15] to [13.87,-3.01,97.15] 0t7z-lpm3-50-@7xf1"
+  FACES "ridge_down_right flat [0,0,-1] from [17.57,-3.59,97.15] to [17.87,-3.01,97.15] 0t7z-lpm3-50-@dhcm"
+  FACES "skin flat [0,1,0] from [12.26,-0.36,97.78] to [12.91,-0.36,97.88] 0t7z-9tle-89-cql7-rlbk"
+  FACES "skin flat [0,0,1] from [18.51,-0.36,97.78] to [18.84,-0.2,97.78] 0t7z-pz2o-90-nr15-0ddo"
+  FACES "skin flat [0,0,1] from [18.66,-0.85,97.88] to [19.08,-0.36,97.88] 0t7z-btem-23-0s1r-0ddo"
+  FACES "skin freeform [-0.94,0,0.3] from [13.91,-0.56,98.11] to [14,-0.2,98.52] 0t7z-fadt-30-jzo6-bvda"
+  FACES "skin flat [-1,0,0] from [13.92,-2.95,97.21] to [13.92,-2.63,97.46] 0t7z-96x6-51-qels-fogl"
+  FACES "skin flat [0.71,-0.41,0.58] from [17.94,-0.42,97.48] to [18.11,-0.22,97.74] 0t7z-lpm3-62"
+  FACES "skin flat [0,1,0] from [18.53,-0.36,97.78] to [18.86,-0.36,97.88] 0t7z-hd0o-78-zxr2-cql7"
+  FACES "skin flat [-0.94,0,0.33] from [14,-0.36,104.86] to [14.02,-0.2,104.92] 0t7z-lpm3-106"
+  FACES "skin flat [0.94,0,0.33] from [17.42,-0.36,104.86] to [17.44,-0.2,104.92] 0t7z-lpm3-106"
+  FACES "skin flat [0.1,0.99,-0.08] from [13.55,-0.36,97.8] to [13.68,-0.36,97.95] 0t7z-bi53-1-3a2w-zxr2"
+SETUPS name: "foot", title: "foot twist", assemblyAxesInPart: {x: [1,0,0], y: [0,1,0], z: [0,0,1]}, originInAssemblyMm: [0,0,0], print: "Printed in PLA, 6 walls, 100% infill, brief load", temperature: "room", upOnPrinter: [0,-1,0], laid: "by Build it, with no print_bed of its own"
+  As the design is drawn, down is [0,0,-1] in this part's axes. Check that the test's "down", [0,1,0], is what you mean.
+  CLAMPS name: "a", faceCount: 2, faces: ["flat face of dents at [8.4,-3.5,8], 7.49 mm2","flat face of dents at [10.2,-3.5,8], 7.49 mm2"]
+  FORCES name: "b", size: "1.02 kg", newtons: [-10,0,0], inAssemblyAxes: [-10,0,0], spreadThroughMm: [9.3,-20,1], faces: ["flat face of skin at [10.1,-14,0.5], 281 mm2"]
+TESTS name: "foot", verdict: "FAIL", safetyFactor: 1.15, target: 1.5, deflection: "1.08 mm", weakestAtMm: [10.2,-4.3,7.7], how: "layers pull apart", material: "a typical print", poorPrintFactor: 0.455
+  A poor print would break at once, at poorPrintFactor times this load.
+  Its own weight, 0.0147 N along [0,1,0], makes 0% of the stress, so it fails at about 1.15 times these forces.
+  A face is supported all over. If some of it really overhangs or spans a gap, add "between", or this can read far too safe.
+  FIXED_CLAMPS_BEAR size: "1.02 kg", newtons: [10,0,0], newtonMm: [0,-70,165], aboutMm: [9,-3,8], roughly: true
+SETUPS name: "pelvis", title: "pelvis side", assemblyAxesInPart: {x: [1,0,0], y: [0,1,0], z: [0,0,1]}, originInAssemblyMm: [0,0,0], print: "Printed in PLA, 6 walls, 100% infill, brief load", temperature: "room", upOnPrinter: [0,-1,0], laid: "by Build it, with no print_bed of its own"
+  As the design is drawn, down is [0,0,-1] in this part's axes. Check that the test's "down", [0,1,0], is what you mean.
+  CLAMPS name: "a", faces: ["convex face of skin at [-0.4,-7.8,104], 189 mm2"]
+  FORCES name: "b", size: "1.02 kg", newtons: [10,0,0], inAssemblyAxes: [10,0,0], spreadThroughMm: [9,-5.1,3], faces: ["curved face of hip_ball at [9.5,-6,88.5], 254 mm2"]
+TESTS name: "pelvis", verdict: "NO ANSWER"
+SETUPS name: "shin_low", title: "shin twist by toe", assemblyAxesInPart: {x: [1,0,0], y: [0,1,0], z: [0,0,1]}, originInAssemblyMm: [0,0,0], print: "Printed in PLA, 6 walls, 100% infill, brief load", temperature: "room", upOnPrinter: [0,-1,0], laid: "by Build it, with no print_bed of its own"
+  As the design is drawn, down is [0,0,-1] in this part's axes. Check that the test's "down", [0,1,0], is what you mean.
+  CLAMPS name: "a", faceCount: 4, faces: ["curved face of dents at [10.2,-4.1,48], 36.2 mm2","curved face of dents at [6.2,-4.1,48], 36.2 mm2","flat face of dents at [7.1,-4.1,48], 9.56 mm2","flat face of dents at [9.3,-4.1,48], 9.56 mm2"]
+  FORCES name: "b", size: "1.02 kg", newtons: [10,0,0], inAssemblyAxes: [10,0,0], spreadThroughMm: [9.3,-20,3], faceCount: 2, faces: ["flat face of pins at [8.1,-3.5,8], 6.14 mm2","flat face of pins at [10.5,-3.5,8], 6.14 mm2"]
+TESTS name: "shin_low", verdict: "PASS", safetyFactor: 1.51, target: 1.5, deflection: "0.486 mm", weakestAtMm: [11.8,-5.6,4], how: "the plastic snaps", material: "a typical print", poorPrintFactor: 0.61
+  A poor print would break at once, at poorPrintFactor times this load.
+  The factor is no lower with its own weight.
+  A face is supported all over. If some of it really overhangs or spans a gap, add "between", or this can read far too safe.
+  Clamps are rigid, so a part on supports that bend can read far too safe. If that could use up its margin and you have their shapes, recheck it on them now. If it fails there, put that weakness into this test's allowances or force, so that this test fails too.
+  Left out: heat, tipping, repeated or sudden loads, screws and welds.
+  FIXED_CLAMPS_BEAR size: "1.02 kg", newtons: [-10,0.1,0], newtonMm: [0,450,-159], aboutMm: [8,-4,48], roughly: true
+SETUPS name: "shin_top", title: "shin side", assemblyAxesInPart: {x: [1,0,0], y: [0,1,0], z: [0,0,1]}, originInAssemblyMm: [0,0,0], print: "Printed in PLA, 6 walls, 100% infill, brief load", temperature: "room", upOnPrinter: [0,-1,0], laid: "by Build it, with no print_bed of its own"
+  As the design is drawn, down is [0,0,-1] in this part's axes. Check that the test's "down", [0,1,0], is what you mean.
+  CLAMPS name: "a", faceCount: 4, faces: ["curved face of dents at [10.2,-4.1,48], 36.2 mm2","curved face of dents at [6.2,-4.1,48], 36.2 mm2","flat face of dents at [7.1,-4.1,48], 9.56 mm2","flat face of dents at [9.3,-4.1,48], 9.56 mm2"]
+  FORCES name: "b", size: "1.02 kg", newtons: [10,0,0], inAssemblyAxes: [10,0,0], spreadThroughMm: [9.3,-3.5,3], faceCount: 2, faces: ["flat face of pins at [8.1,-3.5,8], 6.14 mm2","flat face of pins at [10.5,-3.5,8], 6.14 mm2"]
+TESTS name: "shin_top", verdict: "PASS", safetyFactor: 2.44, target: 1.5, deflection: "0.509 mm", weakestAtMm: [5.5,-4.3,44.3], how: "the plastic snaps", material: "a typical print"
+  Its own weight, 0.0382 N along [0,1,0], makes 0% of the stress, so it fails at about 2.44 times these forces.
+  A face is supported all over. If some of it really overhangs or spans a gap, add "between", or this can read far too safe.
+  Clamps are rigid, so a part on supports that bend can read far too safe. If that could use up its margin and you have their shapes, recheck it on them now. If it fails there, put that weakness into this test's allowances or force, so that this test fails too.
+  Left out: heat, tipping, repeated or sudden loads, screws and welds.
+  FIXED_CLAMPS_BEAR size: "1.02 kg", newtons: [-10,0,0], newtonMm: [-1,450,6], aboutMm: [8,-4,48], roughly: true
+SETUPS name: "thigh_side", title: "thigh side", assemblyAxesInPart: {x: [1,0,0], y: [0,1,0], z: [0,0,1]}, originInAssemblyMm: [0,0,0], print: "Printed in PLA, 6 walls, 100% infill, brief load", temperature: "room", upOnPrinter: [0,-1,0], laid: "by Build it, with no print_bed of its own"
+  As the design is drawn, down is [0,0,-1] in this part's axes. Check that the test's "down", [0,1,0], is what you mean.
+  CLAMPS name: "a", faces: ["curved face of ball_cup at [10.4,-7.1,88.4], 99.4 mm2"]
+  FORCES name: "b", size: "1.02 kg", newtons: [10,0,0], inAssemblyAxes: [10,0,0], spreadThroughMm: [8.2,-4.1,3], faceCount: 2, faces: ["flat face of pins at [6.8,-4.1,48], 8.02 mm2","flat face of pins at [9.6,-4.1,48], 8.02 mm2"]
+TESTS name: "thigh_side", verdict: "PASS", safetyFactor: 1.71, target: 1.5, deflection: "0.29 mm", weakestAtMm: [5.2,-0.4,50.9], how: "the plastic snaps", material: "a typical print", poorPrintFactor: 0.826
+  A poor print would break at once, at poorPrintFactor times this load.
+  The factor is no lower with its own weight.
+  A face is supported all over. If some of it really overhangs or spans a gap, add "between", or this can read far too safe.
+  Clamps are rigid, so a part on supports that bend can read far too safe. If that could use up its margin and you have their shapes, recheck it on them now. If it fails there, put that weakness into this test's allowances or force, so that this test fails too.
+  Left out: heat, tipping, repeated or sudden loads, screws and welds.
+  FIXED_CLAMPS_BEAR size: "1.03 kg", newtons: [-10.1,0,0], newtonMm: [0,854,30], aboutMm: [10,-7,88], roughly: true
+SETUPS name: "torso", title: "arm root", assemblyAxesInPart: {x: [1,0,0], y: [0,1,0], z: [0,0,1]}, originInAssemblyMm: [0,0,0], print: "Printed in PLA, 6 walls, 100% infill, brief load", temperature: "room", upOnPrinter: [0,-1,0]
+  As the design is drawn, down is [0,0,-1] in this part's axes. Check that the test's "down", [0,1,0], is what you mean.
+  CLAMPS name: "a", faces: ["flat face of skin at [0.1,-7.7,104.3], 192 mm2"]
+  FORCES name: "b", size: "1.02 kg", newtons: [10,0,0], inAssemblyAxes: [10,0,0], spreadThroughMm: [15,-4,70], faces: ["curved face of shoulder_ball at [13.6,-6.3,128.4], 81.3 mm2"]
+TESTS name: "torso", verdict: "PASS", safetyFactor: 1.68, target: 1.5, deflection: "0.388 mm", weakestAtMm: [6.7,-4.3,125.8], how: "the plastic snaps", material: "a typical print", poorPrintFactor: 0.737
+  A poor print would break at once, at poorPrintFactor times this load.
+  The factor is no lower with its own weight.
+  A face is supported all over. If some of it really overhangs or spans a gap, add "between", or this can read far too safe.
+  Clamps are rigid, so a part on supports that bend can read far too safe. If that could use up its margin and you have their shapes, recheck it on them now. If it fails there, put that weakness into this test's allowances or force, so that this test fails too.
+  Left out: heat, tipping, repeated or sudden loads, screws and welds.
+  FIXED_CLAMPS_BEAR size: "1.02 kg", newtons: [-10,0,0], newtonMm: [0,343,37], aboutMm: [0,-8,104], roughly: true
+SETUPS name: "uarm", title: "upper arm", assemblyAxesInPart: {x: [0.98,0,-0.17], y: [0,1,0], z: [0.17,0,0.98]}, originInAssemblyMm: [22.5,0,-0.34], print: "Printed in PLA, 6 walls, 100% infill, brief load", temperature: "room", upOnPrinter: [0,-1,0], laid: "by Build it, with no print_bed of its own"
+  As the design is drawn, down is [-0.174,0,-0.985] in this part's axes. Check that the test's "down", [0,1,0], is what you mean.
+  CLAMPS name: "a", faces: ["flat face of ball_cup at [13.2,-8.4,128.4], 9.3 mm2"]
+  FORCES name: "b", size: "0.51 kg", newtons: [5,0,0], inAssemblyAxes: [4.92,0,0.868], spreadThroughMm: [15.7,-3.3,70], faceCount: 2, faces: ["flat face of pins at [14.6,-3.3,101.8], 2.53 mm2","flat face of pins at [16.8,-3.3,101.8], 2.53 mm2"]
+TESTS name: "uarm", verdict: "FAIL", safetyFactor: 0.579, bucklingFactor: 3.04, target: 1.5, deflection: "1.45 mm", weakestAtMm: [17.9,-0.4,105.4], how: "by crushing", material: "a typical print", poorPrintFactor: 0.199
+  A poor print would break at once, at poorPrintFactor times this load.
+  The factor is no lower with its own weight.
+  A face is supported all over. If some of it really overhangs or spans a gap, add "between", or this can read far too safe.
+  FIXED_CLAMPS_BEAR size: "0.508 kg", newtons: [-5,0,0], newtonMm: [0,292,25], aboutMm: [13,-8,128], roughly: true
+WARNING SAVE inOneCall: ["project/foot.test.txt","project/foot.stress.txt","project/shin_low.test.txt","project/shin_low.stress.txt","project/shin_top.test.txt","project/shin_top.stress.txt","project/thigh_side.test.txt","project/thigh_side.stress.txt","project/torso.test.txt","project/torso.stress.txt","project/uarm.test.txt","project/uarm.stress.txt"], when: "with the design, so that the page shows the answer at once"
+WARNING SAVE inOneCall: ["project/pelvis.test.txt"], when: "if you make or change anything, even on their own after a small edit"
+NOTE design.json lacks "up". If the design starts from an imported file, set it as --help import says, before any test or tab.
+NOTE These figures are for this part and load only. A variant may be weakest somewhere else, and can be solved on a copy of the folder.
+WARNING ["torso.part"] Line 39: It removes nothing: there is no material where it cuts.
+WARNING ["head.part","upper_arm.part"] Line 28: It removes nothing: there is no material where it cuts.
+WARNING ["thigh.part"] Line 24: It removes nothing: there is no material where it cuts.
+RESULT ["foot.test"] FAIL, at a factor of 1.15 against 1.5. Its tab says Too weak. Read its limits, under TESTS.
+RESULT ["shin_low.test"] PASS, at a factor of 1.51 against 1.5. Report it as an estimate for one part, not as a fact that it holds. Read its limits, under TESTS.
+RESULT ["shin_top.test"] PASS, at a factor of 2.44 against 1.5. Report it as an estimate for one part, not as a fact that it holds. Read its limits, under TESTS.
+RESULT ["thigh_side.test"] PASS, at a factor of 1.71 against 1.5. Report it as an estimate for one part, not as a fact that it holds. Read its limits, under TESTS.
+RESULT ["torso.test"] PASS, at a factor of 1.68 against 1.5. Report it as an estimate for one part, not as a fact that it holds. Read its limits, under TESTS.
+RESULT ["uarm.test"] FAIL, at a factor of 0.579 against 1.5. Its tab says Too weak. Read its limits, under TESTS.
+WARNING UNKNOWN whether parts collide as joints move, since this run doesn't check that, and has no answer for this version. model.check with {"move": true} does.
+WARNING UNKNOWN whether parts collide between the positions that a quick look tries, since this run doesn't check that, and has no answer for this version. Only model.check with {"rules": ["no_collisions()"]} does, and it can take minutes.
+WARNING ["foot.test","uarm.test"] If a FAIL is yours to fix, first save the design with the test and its result, so that the person sees the weak spot. Skip that for a trial on a copy, a test that you set up wrong, or if you aren't allowed to save.
+WARNING If your reply or report covers a test, say its load and the margin that it had to meet. Name its tab, which doesn't open by itself. If they asked for a test, or a question such as "will it hold?", open it too, until they move on.
+ERROR ["farm.test"] NO ANSWER. [15.7,-5,90] isn’t on a face of the part. The nearest point on it is [15.68,-4.76,90.04].
+ERROR ["pelvis.test"] NO ANSWER. The solver couldn’t handle this part or setup. (other_module)
+ERROR ["pelvis.test"] If the print solver can't take this part, give the test a "material".

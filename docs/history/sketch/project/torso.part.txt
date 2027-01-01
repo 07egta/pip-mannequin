@@ -1,0 +1,55 @@
+partdown 3
+part "Torso" {
+  material "PLA"
+  color "#e8e2d6"
+  made by print(walls: 4, infill: 60, layer: 0.16 mm, in_place: true, supports: false)
+
+  param gap = 0.3 mm in 0.15..0.45 mm "Joint clearance, sideways"
+  param gap_z = 0.32 mm in 0.2..0.5 mm "Joint clearance, under roofs"
+  param bite = 0.05 mm in 0..0.3 mm "How far the grip rings press"
+
+  // Chest and waist in one piece.
+  skin = import("torso_skin.stl")
+
+  // Hidden ball with a flat that sits on the bed.
+  sketch shoulder_ball_plan on yz(13.2 mm) { half = path([0, 128.4 mm], line([0, 129.8 mm]), line([-1.172 mm, 131.228 mm]), arc([-8 mm, 128.4 mm], through: [-5.531 mm, 132.096 mm])) }
+  shoulder_ball = revolve(shoulder_ball_plan, axis: x, at: 128.4 mm)
+  // Low ring around it that holds a pose by friction.
+  let shoulder_ball_e = gap + bite
+  sketch shoulder_ball_ring_plan on yz(13.2 mm) { vee = polygon([[-4 mm - shoulder_ball_e - 0.3 mm, 132.1 mm], [-4 mm, 132.4 mm + shoulder_ball_e], [-4 mm + shoulder_ball_e + 0.3 mm, 132.1 mm]]) }
+  shoulder_ball_ring = revolve(shoulder_ball_ring_plan, axis: x, at: 128.4 mm)
+  sketch shoulder_neck_plan on xz(4 mm) { half = polygon([[3 mm, 128.4 mm], [3 mm, 131.8 mm], [4.9 mm, 131.7 mm], [6.1 mm, 131 mm], [13.2 mm, 131 mm], [13.2 mm, 128.4 mm]]) }
+  shoulder_neck = revolve(shoulder_neck_plan, axis: x, at: 128.4 mm)
+  other_shoulder = mirror(shoulder_ball + shoulder_ball_ring + shoulder_neck, across: yz)
+
+  // Cup for the hidden ball. Pointed roof, so it prints without support.
+  param waist_r = 5 mm in 4.6..5.4 mm "Waist ball radius"
+  let waist_h = 5.4 mm
+  let waist_c = waist_r + gap
+  let waist_k = waist_c * 0.70711
+  let waist_top = -waist_h - waist_c * 1.41421 + 2.12 mm - (gap_z - gap)
+  sketch waist_cup_plan on yz(0 mm) { half = path([1 mm, 119 mm], line([1 mm, 119 mm + 2.18 mm + gap]), line([0, 119 mm + 2.18 mm + gap]), line([-waist_h + waist_k, 119 mm + waist_k]), arc([-waist_h, 119 mm + waist_c], through: [-waist_h + waist_c * 0.38268, 119 mm + waist_c * 0.92388]), arc([-waist_h - waist_k, 119 mm + waist_k], through: [-waist_h - waist_c * 0.38268, 119 mm + waist_c * 0.92388]), line([waist_top, 119 mm + 2.12 mm]), line([waist_top, 119 mm])) }
+  waist_cup = cut(waist_cup_plan, axis: x, at: 119 mm)
+  // Hidden groove: the ball's ring floats in it as printed, and rubs on the wall once the joint has turned.
+  let waist_t = gap + bite + 1.42 * gap
+  sketch waist_groove_plan on yz(0 mm) { vee = polygon([[-waist_h - waist_t, 119 mm + waist_r], [-waist_h, 119 mm + waist_r + waist_t], [-waist_h + waist_t, 119 mm + waist_r]]) }
+  waist_groove = cut(waist_groove_plan, axis: x, at: 119 mm)
+  // Funnel for the waist's neck: the torso can bend and twist on the hidden ball.
+  sketch waist_hole_plan on yz(0) { half = polygon([[-5.4 mm, 119 mm], [-5.4 mm - 3.42 mm - gap, 119 mm], [-5.4 mm - 7.741 mm - gap, 101 mm], [-5.4 mm, 101 mm]]) }
+  waist_hole = cut(waist_hole_plan, axis: y, at: -5.4 mm)
+
+  // Hidden ball with a flat that sits on the bed.
+  sketch head_ball_plan on yz(0 mm) { half = path([0, 146 mm], line([0, 147.2 mm]), line([-1.242 mm, 148.758 mm]), arc([-7.9 mm, 146 mm], through: [-5.492 mm, 149.603 mm])) }
+  head_ball = revolve(head_ball_plan, axis: x, at: 146 mm)
+  // Low ring around it that holds a pose by friction.
+  let head_ball_e = gap + bite
+  sketch head_ball_ring_plan on yz(0 mm) { vee = polygon([[-4 mm - head_ball_e - 0.3 mm, 149.6 mm], [-4 mm, 149.9 mm + head_ball_e], [-4 mm + head_ball_e + 0.3 mm, 149.6 mm]]) }
+  head_ball_ring = revolve(head_ball_ring_plan, axis: x, at: 146 mm)
+  sketch head_neck_plan on yz(0 mm) { half = polygon([[-4 mm, 132 mm], [-7.6 mm, 132 mm], [-7.1 mm, 136.1 mm], [-6.2 mm, 137.7 mm], [-6.2 mm, 146 mm], [-4 mm, 146 mm]]) }
+  head_neck = revolve(head_neck_plan, axis: y, at: -4 mm)
+  frame print_bed = place(origin: [0 mm, 0 mm, 115 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame waist = place(origin: [0 mm, -5.4 mm, 119 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame neck = place(origin: [0 mm, -4 mm, 146 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame shoulder_r = place(origin: [13.2 mm, -4 mm, 128.4 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame shoulder_l = place(origin: [-13.2 mm, -4 mm, 128.4 mm], z: [-1, 0, 0], x: [0, 0, 1])
+}

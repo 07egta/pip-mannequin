@@ -1,0 +1,60 @@
+partdown 3
+part "Shin" {
+  material "PLA"
+  color "#e8e2d6"
+  made by print(walls: 6, infill: 100, layer: 0.16 mm, in_place: true, supports: false)
+
+  param gap = 0.3 mm in 0.15..0.45 mm "Joint clearance, sideways"
+  param gap_z = 0.32 mm in 0.2..0.5 mm "Joint clearance, under roofs"
+  param bite = 0.05 mm in 0..0.3 mm "How far the grip rings press"
+
+  // Shin and calf, with the tongue of the knee.
+  skin = import("shin_skin.stl")
+
+  let tongue_w = 5.5 mm
+  // Cone sockets for the hinge pin, one clearance larger all round.
+  let dent_r = 3.2 mm + 0.414 * gap + (gap_z - gap)
+  sketch dent_plan on xz(4.1 mm) {
+    right = polygon([[8.2 mm + tongue_w / 2 + 0.3 mm, 48 mm], [8.2 mm + tongue_w / 2 + 0.3 mm, 48 mm + dent_r + 0.3 mm], [8.2 mm + tongue_w / 2 - 1.6 mm, 48 mm + dent_r - 1.6 mm], [8.2 mm + tongue_w / 2 - 1.6 mm, 48 mm]])
+    left = polygon([[8.2 mm - tongue_w / 2 - 0.3 mm, 48 mm], [8.2 mm - tongue_w / 2 - 0.3 mm, 48 mm + dent_r + 0.3 mm], [8.2 mm - tongue_w / 2 + 1.6 mm, 48 mm + dent_r - 1.6 mm], [8.2 mm - tongue_w / 2 + 1.6 mm, 48 mm]])
+  }
+  dents = cut(dent_plan, axis: x, at: 48 mm)
+  // Small ridges: loose when straight, rubbing once bent, so a pose holds.
+  sketch ridge_up_right_plan on xy(51.70 mm) { vee = polygon([[8.2 mm + (2.800 mm - gap), -4.1 mm - ((3.050 mm + bite) - (2.800 mm - gap))], [8.2 mm + (3.050 mm + bite), -4.1 mm], [8.2 mm + (2.800 mm - gap), -4.1 mm + ((3.050 mm + bite) - (2.800 mm - gap))]]) }
+  ridge_up_right = extrude(ridge_up_right_plan, 0.45 mm)
+  sketch ridge_up_left_plan on xy(51.70 mm) { vee = polygon([[8.2 mm - (2.800 mm - gap), -4.1 mm - ((3.050 mm + bite) - (2.800 mm - gap))], [8.2 mm - (3.050 mm + bite), -4.1 mm], [8.2 mm - (2.800 mm - gap), -4.1 mm + ((3.050 mm + bite) - (2.800 mm - gap))]]) }
+  ridge_up_left = extrude(ridge_up_left_plan, 0.45 mm)
+  sketch ridge_down_right_plan on xy(43.85 mm) { vee = polygon([[8.2 mm + (2.800 mm - gap), -4.1 mm - ((3.050 mm + bite) - (2.800 mm - gap))], [8.2 mm + (3.050 mm + bite), -4.1 mm], [8.2 mm + (2.800 mm - gap), -4.1 mm + ((3.050 mm + bite) - (2.800 mm - gap))]]) }
+  ridge_down_right = extrude(ridge_down_right_plan, 0.45 mm)
+  sketch ridge_down_left_plan on xy(43.85 mm) { vee = polygon([[8.2 mm - (2.800 mm - gap), -4.1 mm - ((3.050 mm + bite) - (2.800 mm - gap))], [8.2 mm - (3.050 mm + bite), -4.1 mm], [8.2 mm - (2.800 mm - gap), -4.1 mm + ((3.050 mm + bite) - (2.800 mm - gap))]]) }
+  ridge_down_left = extrude(ridge_down_left_plan, 0.45 mm)
+
+  // Slot between the cheeks for the lower limb's tongue. The front stays closed: a cap that is also the end stop.
+  sketch slot_plan on yz(9.3 mm) {
+    hollow = circle(r: (4 mm + gap), center: [-3.5 mm, 8 mm])
+    sweep = polygon([[-3.5 mm - 0.46947 * 9.2 mm, 8 mm + -0.88295 * 9.2 mm], [-3.5 mm - 0.30570 * 9.2 mm, 8 mm + -0.95213 * 9.2 mm], [-3.5 mm - 0.13226 * 9.2 mm, 8 mm + -0.99122 * 9.2 mm], [-3.5 mm - -0.04536 * 9.2 mm, 8 mm + -0.99897 * 9.2 mm], [-3.5 mm - -0.22155 * 9.2 mm, 8 mm + -0.97515 * 9.2 mm], [-3.5 mm - -0.39073 * 9.2 mm, 8 mm + -0.92050 * 9.2 mm], [-3.5 mm - -0.54756 * 9.2 mm, 8 mm + -0.83676 * 9.2 mm], [-3.5 mm - -0.68709 * 9.2 mm, 8 mm + -0.72657 * 9.2 mm], [-3.5 mm - -0.80489 * 9.2 mm, 8 mm + -0.59342 * 9.2 mm], [-3.5 mm - -0.89726 * 9.2 mm, 8 mm + -0.44151 * 9.2 mm], [-3.5 mm - -0.96126 * 9.2 mm, 8 mm + -0.27564 * 9.2 mm], [-3.5 mm - -0.99488 * 9.2 mm, 8 mm + -0.10106 * 9.2 mm], [-3.5 mm - -0.99705 * 9.2 mm, 8 mm + 0.07672 * 9.2 mm], [-3.5 mm - -0.96771 * 9.2 mm, 8 mm + 0.25207 * 9.2 mm], [-3.5 mm - -0.90778 * 9.2 mm, 8 mm + 0.41945 * 9.2 mm], [-3.5 mm - -0.81915 * 9.2 mm, 8 mm + 0.57358 * 9.2 mm], [-3.5 mm, 8 mm]])
+    roof = polygon([[-3.5 mm, 8 mm - ((4 mm + gap)) * 0.70711], [-3.5 mm, 8 mm + ((4 mm + gap)) * 0.70711], [-3.5 mm - ((4 mm + gap)) * 0.70711, 8 mm + ((4 mm + gap)) * 0.70711], [-3.5 mm - (((4 mm + gap)) * 1.41421 - 1.72 mm + gap_z - gap), 8 mm + 1.72 mm], [-3.5 mm - (((4 mm + gap)) * 1.41421 - 1.72 mm + gap_z - gap), 8 mm - 1.72 mm], [-3.5 mm - ((4 mm + gap)) * 0.70711, 8 mm - ((4 mm + gap)) * 0.70711]])
+    way = hollow + roof + sweep
+  }
+  slot = cut(slot_plan, depth: 4.6 mm + 2 * gap, both: true)
+  // Fat cones on the inside of the cheeks are the hinge pin.
+  let pin_x = 2.6 mm
+  sketch pin_plan on xz(3.5 mm) {
+    right = polygon([[9.3 mm + pin_x + 0.5 mm, 8 mm], [9.3 mm + pin_x + 0.5 mm, 10.7 mm], [9.3 mm + pin_x, 10.7 mm], [9.3 mm + pin_x - 1.2 mm, 9.5 mm], [9.3 mm + pin_x - 1.2 mm, 8 mm]])
+    left = polygon([[9.3 mm - pin_x - 0.5 mm, 8 mm], [9.3 mm - pin_x - 0.5 mm, 10.7 mm], [9.3 mm - pin_x, 10.7 mm], [9.3 mm - pin_x + 1.2 mm, 9.5 mm], [9.3 mm - pin_x + 1.2 mm, 8 mm]])
+  }
+  pins = revolve(pin_plan, axis: x, at: 8 mm)
+  // Grooves in the cheeks for the tongue's small ridges.
+  sketch groove_up_right_plan on xy(12.00 mm) { vee = polygon([[9.3 mm + 2.300 mm, -3.5 mm - ((2.600 mm + bite + 1.42 * gap) - 2.300 mm)], [9.3 mm + (2.600 mm + bite + 1.42 * gap), -3.5 mm], [9.3 mm + 2.300 mm, -3.5 mm + ((2.600 mm + bite + 1.42 * gap) - 2.300 mm)]]) }
+  groove_up_right = cut(groove_up_right_plan, depth: 1.15 mm)
+  sketch groove_up_left_plan on xy(12.00 mm) { vee = polygon([[9.3 mm - 2.300 mm, -3.5 mm - ((2.600 mm + bite + 1.42 * gap) - 2.300 mm)], [9.3 mm - (2.600 mm + bite + 1.42 * gap), -3.5 mm], [9.3 mm - 2.300 mm, -3.5 mm + ((2.600 mm + bite + 1.42 * gap) - 2.300 mm)]]) }
+  groove_up_left = cut(groove_up_left_plan, depth: 1.15 mm)
+  sketch groove_down_right_plan on xy(5.15 mm) { vee = polygon([[9.3 mm + 2.300 mm, -3.5 mm - ((2.600 mm + bite + 1.42 * gap) - 2.300 mm)], [9.3 mm + (2.600 mm + bite + 1.42 * gap), -3.5 mm], [9.3 mm + 2.300 mm, -3.5 mm + ((2.600 mm + bite + 1.42 * gap) - 2.300 mm)]]) }
+  groove_down_right = cut(groove_down_right_plan, depth: 1.15 mm)
+  sketch groove_down_left_plan on xy(5.15 mm) { vee = polygon([[9.3 mm - 2.300 mm, -3.5 mm - ((2.600 mm + bite + 1.42 * gap) - 2.300 mm)], [9.3 mm - (2.600 mm + bite + 1.42 * gap), -3.5 mm], [9.3 mm - 2.300 mm, -3.5 mm + ((2.600 mm + bite + 1.42 * gap) - 2.300 mm)]]) }
+  groove_down_left = cut(groove_down_left_plan, depth: 1.15 mm)
+  frame knee_r = place(origin: [8.2 mm, -4.1 mm, 48 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame knee_l = place(origin: [8.2 mm, -4.1 mm, 48 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame ankle_r = place(origin: [9.3 mm, -3.5 mm, 8 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame ankle_l = place(origin: [9.3 mm, -3.5 mm, 8 mm], z: [-1, 0, 0], x: [0, 0, 1])
+}

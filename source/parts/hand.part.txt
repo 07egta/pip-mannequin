@@ -1,0 +1,15 @@
+partdown 3
+part "Hand" {
+  material "PLA"
+  color "#e8e2d6"
+  made by print(walls: 6, infill: 100, layer: 0.16 mm, in_place: true, supports: false)
+
+  param gap = 0.3 mm in 0.15..0.45 mm "Joint clearance, sideways"
+  param gap_z = 0.32 mm in 0.2..0.5 mm "Joint clearance, under roofs"
+  param bite = 0.05 mm in 0..0.3 mm "How far the grip rings press"
+
+  // Swappable relaxed hand. Push a KASANE pin into it and the forearm.
+  skin = import("hand_skin.stl")
+  frame wrist_r = place(origin: [15.665 mm, -3.027 mm, 83.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame wrist_l = place(origin: [15.665 mm, -3.027 mm, 83.5 mm], z: [0, 0, 1], x: [-1, 0, 0])
+}

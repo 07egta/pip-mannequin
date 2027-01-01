@@ -1,0 +1,43 @@
+{
+ "title": "すねの横曲げ",
+ "format": "5.161",
+ "target": 1.5,
+ "body": "shin_r",
+ "inputs": [],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d1ek6nju2577145484;axis=z;parts=a8s5z,1,0 cie9w,2,1 et57y,2,1 ggr0z,1,0 mpvj2,2,0 pl2ht,2,0 qb1be,1,0 y7wq4,1,0;cie9w:contact=3.349,14.708,4.152,14.708 -10.741,0,-10.741,0 2.482,52.501,2.482,11.999;et57y:contact=3.349,14.708,3.349,14.708 -10.741,0,-10.741,0 2.482,52.501,41.514,52.501;et57y:material=PLA;cie9w:layout=834,11.4,0,-14.4,6,11.4,10.7,50;#=10u7ti3",
+  "touches": "0=1;0:et57y=1;1=1;1:cie9w=1",
+  "strength": "formed=",
+  "answer": "source=d1ek6nju2577145484;axis=z;solid=183296868;strength=3000025372;up=[0,0,1];asked=1960186053;seconds=29",
+  "edges": "19jwhyi=x 9.3~9.3 7.9~10.7 middle max:10.7 min:7.9,y -3.5~-3.5 -5~-2 middle min:-5 max:-2,z 3~3 6.5~9.5 near min:6.5 min:6.5"
+ },
+ "partBox": [
+  [3.35,-10.74,2.48],
+  [14.71,0,52.5]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,1,0],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "a",
+   "faces": [
+    "dents flat [-1,0,0] from [7.05,-5.85,46.26] to [7.05,-2.35,49.74] 0t7z-lpm3-78-@aloi",
+    "dents flat [1,0,0] from [9.35,-5.85,46.26] to [9.35,-2.35,49.74] 0t7z-lpm3-78-@qqcx"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "b",
+   "faces": [
+    "pins flat [1,0,0] from [7.9,-5,6.5] to [7.9,-2,9.5] 0t7z-lpm3-78-@sjky",
+    "pins flat [-1,0,0] from [10.7,-5,6.5] to [10.7,-2,9.5] 0t7z-lpm3-78-@thij"
+   ],
+   "through": ["9.3 mm","-3.5 mm","3 mm"],
+   "force": ["10 N",0,0],
+   "supports": false
+  }
+ ]
+}

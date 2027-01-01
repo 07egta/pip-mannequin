@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/claude/cad-9f56/gen6/drill.py", line 1, in <module>
+    from phys import *
+  File "/home/claude/cad-9f56/gen6/phys.py", line 3, in <module>
+    from clash import MS,B,J
+  File "/home/claude/cad-9f56/gen6/clash.py", line 4, in <module>
+    f=sys.argv[1]; B,J=load(f)
+                       ~~~~^^^
+  File "/home/claude/cad-9f56/gen6/tools.py", line 5, in load
+    d=json.load(open(f)); B={}
+                ~~~~^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../work/plain.json'

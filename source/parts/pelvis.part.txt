@@ -1,0 +1,33 @@
+partdown 3
+part "Pelvis" {
+  material "PLA"
+  color "#e8e2d6"
+  made by print(walls: 4, infill: 60, layer: 0.16 mm, in_place: true, supports: false)
+
+  param gap = 0.3 mm in 0.15..0.45 mm "Joint clearance, sideways"
+  param gap_z = 0.32 mm in 0.2..0.5 mm "Joint clearance, under roofs"
+  param bite = 0.05 mm in 0..0.3 mm "How far the grip rings press"
+
+  // Pelvis down to the leg lines, with the hidden end stops of the hips.
+  skin = import("pelvis_skin.stl")
+
+  // Hidden ball with a flat that sits on the bed.
+  sketch waist_ball_plan on yz(0 mm) { half = path([0, 119 mm], line([0, 120.9 mm]), line([-1.864 mm, 122.536 mm]), arc([-10.4 mm, 119 mm], through: [-7.313 mm, 123.619 mm])) }
+  waist_ball = revolve(waist_ball_plan, axis: x, at: 119 mm)
+  // Low ring around it that holds a pose by friction.
+  let waist_ball_e = gap + bite
+  sketch waist_ball_ring_plan on yz(0 mm) { vee = polygon([[-5.4 mm - waist_ball_e - 0.3 mm, 123.7 mm], [-5.4 mm, 124 mm + waist_ball_e], [-5.4 mm + waist_ball_e + 0.3 mm, 123.7 mm]]) }
+  waist_ball_ring = revolve(waist_ball_ring_plan, axis: x, at: 119 mm)
+  sketch waist_neck_plan on yz(0 mm) { half = polygon([[-5.4 mm, 99.5 mm], [-9.3 mm, 99.5 mm], [-9.3 mm, 102.8 mm], [-8.7 mm, 103.8 mm], [-8.7 mm, 119 mm], [-5.4 mm, 119 mm]]) }
+  waist_neck = revolve(waist_neck_plan, axis: y, at: -5.4 mm)
+
+  // Hidden ball with a flat that sits on the bed.
+  sketch hip_ball_plan on yz(8.8 mm) { half = path([0, 88.5 mm], line([0, 90.3 mm]), line([-1.423 mm, 92.177 mm]), arc([-10.3 mm, 88.5 mm], through: [-7.09 mm, 93.304 mm])) }
+  hip_ball = revolve(hip_ball_plan, axis: x, at: 88.5 mm)
+  sketch hip_neck_plan on xz(5.1 mm) { half = polygon([[0 mm, 88.5 mm], [0 mm, 92.8 mm], [1.6 mm, 92.7 mm], [2.7 mm, 91.7 mm], [8.8 mm, 91.7 mm], [8.8 mm, 88.5 mm]]) }
+  hip_neck = revolve(hip_neck_plan, axis: x, at: 88.5 mm)
+  other_hip = mirror(hip_ball + hip_neck, across: yz)
+  frame waist_side = place(origin: [0 mm, -5.4 mm, 119 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame hip_r = place(origin: [8.8 mm, -5.1 mm, 88.5 mm], z: [-1, 0, 0], x: [0, 0, 1])
+  frame hip_l = place(origin: [-8.8 mm, -5.1 mm, 88.5 mm], z: [-1, 0, 0], x: [0, 0, 1])
+}

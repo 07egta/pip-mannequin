@@ -1,0 +1,42 @@
+{
+ "title": "上腕の強さ",
+ "format": "5.161",
+ "target": 1.5,
+ "body": "upper_arm_r",
+ "inputs": [],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d1ek6nju2577145484;axis=z;parts=a8s5z,1,1 cie9w,2,0 et57y,2,1 ggr0z,1,1 mpvj2,2,1 pl2ht,1,0 qb1be,1,0 y7wq4,2,0;a8s5z:contact=6.446,20.43,6.446,20.43 -11.077,0,-11.077,0 97.172,135.864,105.427,135.864;et57y:contact=6.446,20.43,6.446,8.89 -11.077,0,-11.077,0 97.172,135.864,97.172,103.67;ggr0z:contact=6.446,20.43,6.446,13.853 -11.077,0,-11.077,0 97.172,135.864,97.172,131.264;mpvj2:contact=6.446,20.43,11.075,20.003 -11.077,0,-7.966,0 97.172,135.864,97.172,107.385;a8s5z:material=PLA;ggr0z:material=PLA;mpvj2:layout=758,25.7,-9.4,-4,92.4,14,11.1,38.7;#=129rhq8",
+  "touches": "0=1;0:a8s5z=1;0:ggr0z=0.28;1=1;1:mpvj2=1",
+  "strength": "formed=",
+  "answer": "source=d1ek6nju2577145484;axis=z;solid=2172700876;strength=3000025372;up=[0.242,0,0.97];asked=1780555477;seconds=22",
+  "edges": "1296z9c=x 15.55~15.55 14.4~16.7 middle max:16.7 min:14.4,y -3.4~-3.4 -4.45~-2.35 middle max:-2.35 min:-4.45,z 70~70 100.75~102.85 near min:100.75 min:100.75"
+ },
+ "partBox": [
+  [6.45,-11.08,97.17],
+  [20.43,0,135.86]
+ ],
+ "partUp": [0.242,0,0.97],
+ "down": [0,1,0],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "a",
+   "faces": [
+    "ball_cup curved [-0.35,0.42,0.16] from [10.18,-7.04,124.13] to [17.47,-4.51,132.65] 0t7z-x26j-72-n5lz-78ok-@2bv6"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "b",
+   "faces": [
+    "pins flat [1,0,0] from [14.25,-4.6,100.6] to [14.25,-2.2,103] 0t7z-lpm3-78-@sjky",
+    "pins flat [-1,0,0] from [16.85,-4.6,100.6] to [16.85,-2.2,103] 0t7z-lpm3-78-@thij"
+   ],
+   "through": ["15.55 mm","-3.4 mm","69.85 mm"],
+   "force": ["5 N",0,0],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+waist_turn [-60, 60]; waist_bend [-12, 12]; waist_side [-12, 12]; neck_turn [-75, 75]; neck_nod [-20, 20]; neck_side [-15, 15]; right_shoulder_swing [-60, 160]; right_shoulder_out [10, 50]; right_elbow [-3, 100]; right_hip_swing [-19, 74]; right_hip_out [0, 45]; right_knee [-3.5, 94]; right_ankle [-2.8, 50]; left_shoulder_swing [-60, 160]; left_shoulder_out [10, 50]; left_elbow [-3, 100]; left_hip_swing [-19, 74]; left_hip_out [0, 45]; left_knee [-3.5, 94]; left_ankle [-2.8, 50]; waist#x [-15, 15]; waist#y [-15, 15]; waist#z [-15, 15]; neck#x [-15, 15]; neck#y [-15, 15]; neck#z [-15, 15]; 
+poses 400 no touching at all 103
+('torso', 'pelvis') 292 max mm3 8.14
+('torso', 'head') 20 max mm3 4.41
+('forearm_r', 'thigh_r') 8 max mm3 161.7

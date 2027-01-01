@@ -1,0 +1,46 @@
+{
+ "title": "ももの横曲げ (edited)",
+ "format": "5.161",
+ "target": 1.5,
+ "body": "thigh_r",
+ "inputs": [],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=d1ek6nju2577145484;axis=z;parts=a8s5z,1,0 cie9w,2,0 et57y,1,1 ggr0z,1,1 mpvj2,2,1 pl2ht,2,1 qb1be,1,0 y7wq4,2,1;et57y:contact=0.2,15.9,0.2,0.2 -13.9,0,-13.9,0 41.5,99.7,41.5,99.7;ggr0z:contact=0.2,15.9,0.2,14.9 -13.9,0,-13.9,0 41.5,99.7,83.3,99.7;mpvj2:contact=0.2,15.9,15.9,15.9 -13.9,0,-8,0 41.5,99.7,66.3,99.7;pl2ht:contact=0.2,15.9,4.8,15.9 -13.9,0,-11.1,0 41.5,99.7,96.5,99.7;y7wq4:contact=0.2,15.9,3.3,14.7 -13.9,0,-10.7,0 41.5,99.7,41.5,52.5;ggr0z:material=PLA;y7wq4:layout=1140,9,0,-5.4,27.5,15.7,13.9,58.2;#=gvguh",
+  "touches": "0=1;0:ggr0z=1;1=1;1:y7wq4=1",
+  "strength": "formed=",
+  "answer": "source=d1ek6nju2577145484;axis=z;solid=3496374630;strength=3000025372;up=[0,0,1];asked=3388715006;seconds=36",
+  "edges": "1zs7v9=x 8.2~8.2 6.75~9.65 middle min:6.75 max:9.65,y -4.1~-4.1 -5.7~-2.5 middle max:-2.5 min:-5.7,z 3~3 46.4~49.6 near min:46.4 min:46.4"
+ },
+ "partBox": [
+  [0.2,-13.93,41.51],
+  [15.92,0,99.67]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,1,0],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "a",
+   "faces": [
+    "ball_cup curved [-0.32,0.37,0.13] from [4.77,-8.99,83] to [14.3,-5.1,94] 0t7z-x26j-88-56y2-sbz7-@2bv6"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "b",
+   "faces": [
+    "pins flat [1,0,0] from [6.75,-5.7,46.4] to [6.75,-2.5,49.6] 0t7z-lpm3-78-@sjky",
+    "pins flat [-1,0,0] from [9.65,-5.7,46.4] to [9.65,-2.5,49.6] 0t7z-lpm3-78-@thij"
+   ],
+   "through": ["8.2 mm","-4.1 mm","3 mm"],
+   "force": ["0.0980665 N",0,0],
+   "supports": false
+  }
+ ],
+ "original": {
+  "mark": 3341918715,
+  "setup": "{\"title\":\"ももの横曲げ\",\"target\":1.5,\"partBox\":[[0.2,-13.93,41.51],[15.92,0,99.67]],\"partUp\":[0,0,1],\"down\":[0,1,0],\"clamps\":[{\"name\":\"a\",\"faces\":[\"ball_cup curved [-0.32,0.37,0.13] from [4.77,-8.99,83] to [14.3,-5.1,94] 0t7z-x26j-88-56y2-sbz7-@2bv6\"]}],\"forces\":[{\"name\":\"b\",\"faces\":[\"pins flat [1,0,0] from [6.75,-5.7,46.4] to [6.75,-2.5,49.6] 0t7z-lpm3-78-@sjky\",\"pins flat [-1,0,0] from [9.65,-5.7,46.4] to [9.65,-2.5,49.6] 0t7z-lpm3-78-@thij\"],\"through\":[8.2,-4.1,3],\"newtons\":[10,0,0],\"supports\":false}],\"madeFor\":{\"loads\":\"source=d1b0vf9i3883289786;axis=z;parts=a8s5z,1,0 cie9w,2,0 et57y,1,1 ggr0z,1,1 mpvj2,2,1 pl2ht,2,1 qb1be,1,0 y7wq4,2,1;et57y:contact=0.2,15.9,0.2,0.2 -14,0,-14,0 41.5,99.5,41.5,99.5;ggr0z:contact=0.2,15.9,0.2,14.5 -14,0,-14,0 41.5,99.5,77.3,99.5;mpvj2:contact=0.2,15.9,14.6,15.9 -14,0,-8,0 41.5,99.5,65.5,99.5;pl2ht:contact=0.2,15.9,5.2,15.9 -14,0,-11.2,0 41.5,99.5,96.2,99.5;y7wq4:contact=0.2,15.9,3.3,14.7 -14,0,-10.7,0 41.5,99.5,41.5,52.5;ggr0z:material=PLA;y7wq4:layout=1140,9,0,-5.4,27.5,15.7,14,58;#=3wnboc\",\"touches\":\"0=1;0:ggr0z=1;1=1;1:y7wq4=1\",\"edges\":\"1zs7v9=x 8.2~8.2 6.75~9.65 middle min:6.75 max:9.65,y -4.1~-4.1 -5.7~-2.5 middle max:-2.5 min:-5.7,z 3~3 46.4~49.6 near min:46.4 min:46.4\"},\"format\":\"5.161\"}"
+ }
+}

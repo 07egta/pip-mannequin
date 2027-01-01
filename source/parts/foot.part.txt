@@ -1,0 +1,33 @@
+partdown 3
+part "Foot" {
+  material "PLA"
+  color "#e8e2d6"
+  made by print(walls: 6, infill: 100, layer: 0.16 mm, in_place: true, supports: false)
+
+  param gap = 0.3 mm in 0.15..0.45 mm "Joint clearance, sideways"
+  param gap_z = 0.32 mm in 0.2..0.5 mm "Joint clearance, under roofs"
+  param bite = 0.05 mm in 0..0.3 mm "How far the grip rings press"
+
+  // Foot with a flat sole, and the tongue of the ankle.
+  skin = import("foot_skin.stl")
+
+  let tongue_w = 4.6 mm
+  // Cone sockets for the hinge pin, one clearance larger all round.
+  let dent_r = 2.7 mm + 0.414 * gap + (gap_z - gap)
+  sketch dent_plan on xz(3.5 mm) {
+    right = polygon([[9.3 mm + tongue_w / 2 + 0.3 mm, 8 mm], [9.3 mm + tongue_w / 2 + 0.3 mm, 8 mm + dent_r + 0.3 mm], [9.3 mm + tongue_w / 2 - 1.2 mm, 8 mm + dent_r - 1.2 mm], [9.3 mm + tongue_w / 2 - 1.2 mm, 8 mm]])
+    left = polygon([[9.3 mm - tongue_w / 2 - 0.3 mm, 8 mm], [9.3 mm - tongue_w / 2 - 0.3 mm, 8 mm + dent_r + 0.3 mm], [9.3 mm - tongue_w / 2 + 1.2 mm, 8 mm + dent_r - 1.2 mm], [9.3 mm - tongue_w / 2 + 1.2 mm, 8 mm]])
+  }
+  dents = cut(dent_plan, axis: x, at: 8 mm)
+  // Small ridges: loose when straight, rubbing once bent, so a pose holds.
+  sketch ridge_up_right_plan on xy(11.20 mm) { vee = polygon([[9.3 mm + (2.350 mm - gap), -3.5 mm - ((2.600 mm + bite) - (2.350 mm - gap))], [9.3 mm + (2.600 mm + bite), -3.5 mm], [9.3 mm + (2.350 mm - gap), -3.5 mm + ((2.600 mm + bite) - (2.350 mm - gap))]]) }
+  ridge_up_right = extrude(ridge_up_right_plan, 0.45 mm)
+  sketch ridge_up_left_plan on xy(11.20 mm) { vee = polygon([[9.3 mm - (2.350 mm - gap), -3.5 mm - ((2.600 mm + bite) - (2.350 mm - gap))], [9.3 mm - (2.600 mm + bite), -3.5 mm], [9.3 mm - (2.350 mm - gap), -3.5 mm + ((2.600 mm + bite) - (2.350 mm - gap))]]) }
+  ridge_up_left = extrude(ridge_up_left_plan, 0.45 mm)
+  sketch ridge_down_right_plan on xy(4.35 mm) { vee = polygon([[9.3 mm + (2.350 mm - gap), -3.5 mm - ((2.600 mm + bite) - (2.350 mm - gap))], [9.3 mm + (2.600 mm + bite), -3.5 mm], [9.3 mm + (2.350 mm - gap), -3.5 mm + ((2.600 mm + bite) - (2.350 mm - gap))]]) }
+  ridge_down_right = extrude(ridge_down_right_plan, 0.45 mm)
+  sketch ridge_down_left_plan on xy(4.35 mm) { vee = polygon([[9.3 mm - (2.350 mm - gap), -3.5 mm - ((2.600 mm + bite) - (2.350 mm - gap))], [9.3 mm - (2.600 mm + bite), -3.5 mm], [9.3 mm - (2.350 mm - gap), -3.5 mm + ((2.600 mm + bite) - (2.350 mm - gap))]]) }
+  ridge_down_left = extrude(ridge_down_left_plan, 0.45 mm)
+  frame ankle_r = place(origin: [9.3 mm, -3.5 mm, 8 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame ankle_l = place(origin: [9.3 mm, -3.5 mm, 8 mm], z: [-1, 0, 0], x: [0, 0, 1])
+}

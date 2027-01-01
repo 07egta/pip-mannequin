@@ -1,0 +1,11 @@
+partdown 3
+part "Swing center" {
+  mass 0 g
+  // No body: just the center of a ball, so that swing and spread are two joints.
+  frame turn = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bend = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame side = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame axle = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame side_r = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame side_l = place(origin: [0, 0, 0], z: [0, 1, 0], x: [-1, 0, 0])
+}

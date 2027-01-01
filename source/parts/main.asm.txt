@@ -1,0 +1,56 @@
+partdown 3
+assembly "Print-in-place mannequin" {
+  param gap = 0.3 mm in 0.15..0.45 mm "Joint clearance, sideways"
+  param gap_z = 0.32 mm in 0.2..0.5 mm "Joint clearance, under roofs"
+  param bite = 0.05 mm in 0..0.3 mm "How far the grip rings press"
+  param arm_out = 14 deg in 8..18 deg "Arms out when printed"
+
+  use torso = part("torso.part", gap: gap, gap_z: gap_z, bite: bite)
+  use pelvis = part("pelvis.part", gap: gap, gap_z: gap_z, bite: bite)
+  use head = part("head.part", gap: gap, gap_z: gap_z, bite: bite)
+  use shoulder_r = part("swing_center.part")
+  use hip_r = part("swing_center.part")
+  use upper_arm_r = part("upper_arm.part", gap: gap, gap_z: gap_z, bite: bite)
+  use forearm_r = part("forearm.part", gap: gap, gap_z: gap_z, bite: bite)
+  use thigh_r = part("thigh.part", gap: gap, gap_z: gap_z, bite: bite)
+  use shin_r = part("shin.part", gap: gap, gap_z: gap_z, bite: bite)
+  use foot_r = part("foot.part", gap: gap, gap_z: gap_z, bite: bite)
+  use shoulder_l = part("swing_center.part")
+  use hip_l = part("swing_center.part")
+  use upper_arm_l = part("upper_arm.part", gap: gap, gap_z: gap_z, bite: bite, mirror: yz)
+  use forearm_l = part("forearm.part", gap: gap, gap_z: gap_z, bite: bite, mirror: yz)
+  use thigh_l = part("thigh.part", gap: gap, gap_z: gap_z, bite: bite, mirror: yz)
+  use shin_l = part("shin.part", gap: gap, gap_z: gap_z, bite: bite, mirror: yz)
+  use foot_l = part("foot.part", gap: gap, gap_z: gap_z, bite: bite, mirror: yz)
+
+  use waist_a = part("swing_center.part")
+  use waist_b = part("swing_center.part")
+  use neck_a = part("swing_center.part")
+  use neck_b = part("swing_center.part")
+
+  // Waist and neck are hidden balls; three joints in one place state their uneven ranges. The waist turns; its level seam keeps it upright.
+  joint waist_turn = revolute(torso.waist, waist_a.turn, same_way: true, limit: -60..60 deg)
+  joint waist_bend = revolute(waist_a.bend, waist_b.bend, same_way: true, limit: -12..12 deg)
+  joint waist_side = revolute(waist_b.side, pelvis.waist_side, same_way: true, limit: -12..12 deg)
+  joint neck_turn = revolute(torso.neck, neck_a.turn, same_way: true, limit: -75..75 deg)
+  joint neck_nod = revolute(neck_a.bend, neck_b.bend, same_way: true, limit: -20..20 deg)
+  joint neck_side = revolute(neck_b.side, head.neck_side, same_way: true, limit: -15..15 deg)
+
+  joint right_shoulder_swing = revolute(torso.shoulder_r, shoulder_r.axle, same_way: true, limit: -60..160 deg)
+  joint right_shoulder_out = revolute(shoulder_r.side_r, upper_arm_r.shoulder_r, same_way: true, limit: 10..50 deg, at: arm_out)
+  joint right_elbow = revolute(upper_arm_r.elbow_r, forearm_r.elbow_r, same_way: true, limit: -3..100 deg)
+  
+  joint right_hip_swing = revolute(pelvis.hip_r, hip_r.axle, same_way: true, limit: -19..74 deg)
+  joint right_hip_out = revolute(hip_r.side_r, thigh_r.hip_r, same_way: true, limit: 0..45 deg)
+  joint right_knee = revolute(thigh_r.knee_r, shin_r.knee_r, same_way: true, limit: -3.5..94 deg)
+  joint right_ankle = revolute(shin_r.ankle_r, foot_r.ankle_r, same_way: true, limit: -2.8..50 deg)
+
+  joint left_shoulder_swing = revolute(torso.shoulder_l, shoulder_l.axle, same_way: true, limit: -60..160 deg)
+  joint left_shoulder_out = revolute(shoulder_l.side_l, upper_arm_l.shoulder_l, same_way: true, limit: 10..50 deg, at: arm_out)
+  joint left_elbow = revolute(upper_arm_l.elbow_l, forearm_l.elbow_l, same_way: true, limit: -3..100 deg)
+  
+  joint left_hip_swing = revolute(pelvis.hip_l, hip_l.axle, same_way: true, limit: -19..74 deg)
+  joint left_hip_out = revolute(hip_l.side_l, thigh_l.hip_l, same_way: true, limit: 0..45 deg)
+  joint left_knee = revolute(thigh_l.knee_l, shin_l.knee_l, same_way: true, limit: -3.5..94 deg)
+  joint left_ankle = revolute(shin_l.ankle_l, foot_l.ankle_l, same_way: true, limit: -2.8..50 deg)
+}
