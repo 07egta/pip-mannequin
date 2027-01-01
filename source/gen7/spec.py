@@ -13,8 +13,8 @@ J=dict(
  shoulder=dict(printed=AO,grip=(0,50,-50),c=(13.2,4.7,128.4),r=4.6,foot=1.3,R=7.6,swing=(-60,180),out=(5,90),axle=((0,3.7),(4.4,3.6),(6.0,2.5),(13.2,2.5)),fold=((12.9,115.5),(13.8,124.5))),
  armtwist=dict(c=(15.1,3.2,116.5),r=3.1,foot=.9,stem=1.95,clear=.3,split=112.3,round=(4.3,4.6),turn=90,grip=(50,130)),      # the upper arm turns about its own length (arm frame)
  legtwist=dict(c=(8.5,4.3,68.),r=4.3,foot=1.3,stem=2.8,clear=.3,split=62.4,round=(5.7,6.2),turn=80,grip=(50,130)),      # and so does the thigh
- elbow=dict(c=(15.65,3.9,102.),R=7.0,eye=4.0,wt=3.5,W=8.6,rc=2.1,hc=1.,bend=125,back=3,front=52,wf=.43,ring=4.6,side=-1),
- neck=dict(grip=(90,40,140),c=(0,4.1,148.2),r=4.0,foot=1.35,stem=2.15,R=5.9,rim=5.4,rise=-24,nod=(-18,16),side=16,turn=80),
+ elbow=dict(c=(15.65,3.9,102.),R=7.0,eye=5.6,wt=3.5,W=8.6,rc=2.1,hc=1.,bend=115,back=3,front=52,wf=.43,ring=4.6,side=-1),
+ neck=dict(grip=(90,40,140),c=(0,4.4,148.4),r=4.3,foot=1.3,stem=2.1,R=6.2,rim=5.7,rise=-24,nod=(-15,16),side=16,turn=80),
  waist=dict(grip=(90,45,135),c=(0,5.7,118.6),r=5.7,foot=1.4,stem=3.0,R=14.8,nod=(-26,18),side=18,turn=45))
 def hip_out_max(f): return 45-max(0,f-55)*.4        # the more the hip is bent, the less it opens: 45 deg standing, 30 deg at full bend
 # what people have (AAOS / DVA norms, rounded; trunk = the waist's share of the spine)

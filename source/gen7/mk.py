@@ -7,7 +7,7 @@ M=m3.Manifold; S=float(os.environ.get('ST','.25')); HERE=os.path.dirname(os.path
 from common import clib,FIG,W as WORK
 LIB=clib('sw')
 c_,s_=lambda a:math.cos(math.radians(a)),lambda a:math.sin(math.radians(a))
-def smax(a,b,k): h=np.maximum(k-np.abs(a-b),0)/k; return np.maximum(a,b)+h*h*k*.25
+def smax(a,b,k): k=1.5*k; h=np.maximum(k-np.abs(a-b),0)/k; return np.maximum(a,b)+h*h*h*k/6      # cubic: the blend meets both shapes with the same curvature (G2), not just the same slope; 1.5 keeps the old depth
 def smin(a,b,k): return -smax(-a,-b,k)
 class G:
     def __init__(g,x0,x1,h0,h1,z0,z1,S_=None):
@@ -126,6 +126,11 @@ def tomesh(f,g,tol=.008,both=False,whole=False):
     return biggest(q)
 def biggest(q): d=q.decompose(); return max(d,key=lambda a:a.volume()) if len(d)>1 else q
 def ease(f,g,sg,w): f=np.broadcast_to(f,g.n).astype(np.float32); return f+w*np.maximum(gaussian_filter(f,sg/g.S,mode='nearest')-f,0)
+def calm(f,g,s,z0,z1,r=5.,R=6.):      # evens out the outer form between two heights: no bands where shapes were added; the small loss on a limb of radius R is given back
+    f=np.broadcast_to(f,g.n).astype(np.float32); a=np.clip((g.z-z0)/r,0,1); b=np.clip((z1-g.z)/r,0,1); w=a**3*(10-15*a+6*a*a)*b**3*(10-15*b+6*b*b)
+    k=np.flatnonzero((w.ravel()>0)); i,j=max(k[0]-int(3*s/g.S),0),min(k[-1]+1+int(3*s/g.S),g.n[2]); o=f.copy(); q=gaussian_filter(np.clip(f[:,:,i:j],-4,4),s/g.S,mode='nearest',truncate=3.); near=np.abs(f[:,:,i:j])<2.5; d=(q-s*s/(2*R)-f[:,:,i:j])*w[:,:,i:j]; o[:,:,i:j]+=np.where(near,d,0); return o
+def curve(z,P,s=1.2):      # a profile through the given points, without corners
+    P=np.array(P,float); t=np.arange(P[0,0]-12,P[-1,0]+12,.1); return np.interp(z,t,gaussian_filter(np.interp(t,P[:,0],P[:,1]),s/.1))
 def tm(q): e=q.to_mesh(); return trimesh.Trimesh(np.asarray(e.vert_properties)[:,:3],np.asarray(e.tri_verts),process=False)
 def lean_moves(c,fx,rh,turns,n=9,rings=(0,.5,1.)):
     """child placements: Fx between fx[0]..fx[1] and Rh between rh[0]..rh[1] inside one ellipse, spun about its own stem"""

@@ -29,7 +29,7 @@ def jobs():
             for r in(.5,1):
                 for a in range(0,360,20): o.append((n,{key:f(r*math.cos(math.radians(a)),r*math.sin(math.radians(a)),t)},pr))
     for t in A(13,-J['armtwist']['turn'],J['armtwist']['turn']):
-        o.append(('arm twist',{'tw_r':t},('upper_arm_r','humerus_r'))); o+=[('arm twist, elbow bent',{'tw_r':t,'el_r':e},('upper_arm_r','forearm_r')) for e in(60,90,110,125)]
+        o.append(('arm twist',{'tw_r':t},('upper_arm_r','humerus_r'))); o+=[('arm twist, elbow bent',{'tw_r':t,'el_r':e},('upper_arm_r','forearm_r')) for e in(60,90,115)]
     for t in A(13,-J['legtwist']['turn'],J['legtwist']['turn']):
         o.append(('thigh twist',{'lt_r':t},('thigh_r','femur_r'))); o+=[('thigh twist, knee bent',{'lt_r':t,'kn_r':e},('thigh_r','shin_r')) for e in(60,90,110,125)]
     return o

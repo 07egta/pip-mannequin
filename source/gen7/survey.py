@@ -7,10 +7,10 @@ def both(**k): return {a+s:v for a,v in k.items() for s in('_r','_l')}
 POSES={
  'natural stand':q(),
  'arms up':q(**both(sh=(175,12),el=5)),
- 'salute':q(sh_r=(91,47),tw_r=36,el_r=125,wr_r=(9,8,28)),
+ 'salute':q(sh_r=(91,47),tw_r=36,el_r=115,wr_r=(9,8,28)),
  'hands on hips':q(**both(sh=(-48,34),tw=23,el=107,wr=(0,-5,85)),**both(hip=(0,8),an=(0,8))),
  'arms crossed':q(sh_r=(50,5),tw_r=86,el_r=106,wr_r=(-18,4,38),sh_l=(37,5),tw_l=89,el_l=94,wr_l=(-10,6,64)),
- 'hand on heart':q(sh_r=(78,25),tw_r=89,el_r=125,wr_r=(3,-8,9)),
+ 'hand on heart':q(sh_r=(78,25),tw_r=89,el_r=115,wr_r=(3,-8,9)),
  'cross-legged':q(**both(hip=(88,42),lt=-80,kn=118,an=(20,0),sh=(35,15),tw=30,el=50)),
  'chair sit':q(**both(hip=(90,4),kn=88,an=(0,0),sh=(30,8),el=55)),
  'deep squat':q(**both(hip=(88,25),kn=88,an=(-10,5),lt=-25,sh=(85,10),el=10),waist=(18,0,0)),

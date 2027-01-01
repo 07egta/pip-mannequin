@@ -1,7 +1,7 @@
 """help a pose find its balance: nudge its joints inside their ranges until the feet lie flat and the tip angle is best; and how close the hand comes to places on the body"""
 import sys,time; from survey import *; from spec import J
 from spec import hip_out_max
-LIM=dict(hip=((-20,90),(0,45)),kn=((-3,125),),an=((-10,45),(-10,20)),lt=((-80,80),),waist=((-25,18),(-18,18),(-45,45)),sh=((-60,180),(5,90)),el=((-3,125),))
+LIM=dict(hip=((-20,90),(0,45)),kn=((-3,125),),an=((-10,45),(-10,20)),lt=((-80,80),),waist=((-25,18),(-18,18),(-45,45)),sh=((-60,180),(5,90)),el=((-3,115),))
 from scipy.spatial import cKDTree
 import balance as ba
 P=load(); ba.P={k:t for k,t in P.items()}
@@ -41,7 +41,7 @@ def reach(twist):
     """closest the right palm gets to places on the body; twist = range of a turn in the upper arm that the figure does not have"""
     r=np.random.default_rng(1); T0=pose({}); A=m4(R3(Rh(AO),J['shoulder']['c'])); palm=A@np.array([J['wrist']['c'][0],-3.,70.,1.]); G={'chin':(0,-20,141),'brow':(6,-19,153),'other shoulder':(-15,-15,127),'hip side':(16,-8,92),'belly':(3,-17,108),'other hand (middle, in front)':(0,-28,112),'back of waist':(4,2,104)}; best={k:(99,) for k in G}
     for _ in range(25000):
-        sw,ou,el,tw=r.uniform(-60,180),r.uniform(5,90),r.uniform(-3,125),r.uniform(-twist,twist) if twist else 0; w=(r.uniform(-25,25),0)
+        sw,ou,el,tw=r.uniform(-60,180),r.uniform(5,90),r.uniform(-3,115),r.uniform(-twist,twist) if twist else 0; w=(r.uniform(-25,25),0)
         E=A@m4(R3(Tz(tw),J['elbow']['c']))@m4(R3(Fx(el),J['elbow']['c']))@m4(R3(Rh(w[0]),J['wrist']['c']))@np.linalg.inv(A); x=(m4(R3(Fx(sw)@Rh(ou-AO),J['shoulder']['c']))@E@palm)[:3]
         for k,v in G.items():
             d=np.linalg.norm(x-v)
