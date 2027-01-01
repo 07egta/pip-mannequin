@@ -1,12 +1,12 @@
 """help a pose find its balance: nudge its joints inside their ranges until the feet lie flat and the tip angle is best; and how close the hand comes to places on the body"""
 import sys,time; from survey import *; from spec import J
-LIM=dict(hip=((-20,100),(0,50)),kn=((-3,135),),an=((-8,45),(-10,20)),waist=((-15,27),(-22,22),(-45,45)),sh=((-60,180),(5,90)),el=((-3,135),))
+LIM=dict(hip=((-20,100),(0,50)),kn=((-3,135),),an=((-10,45),(-10,20)),lt=((-80,80),),waist=((-15,27),(-22,22),(-45,45)),sh=((-60,180),(5,90)),el=((-3,135),))
 from scipy.spatial import cKDTree
 import balance as ba
 P=load(); ba.P={k:t for k,t in P.items()}
 HV={k:type('t',(),dict(vertices=t.vertices[ConvexHull(t.vertices).vertices]))() for k,t in P.items()}
 GOAL={ # joints free to move (right = left when sym), feet that carry, how far a joint may leave the sketch, arms too
- 'half squat':('hip kn an waist sh',('foot_r','foot_l'),1,22),'deep squat':('hip kn an waist sh',('foot_r','foot_l'),1,25),'bow':('hip an waist sh',('foot_r','foot_l'),1,20),
+ 'half squat':('hip kn an waist sh',('foot_r','foot_l'),1,22),'deep squat':('hip kn an lt waist sh',('foot_r','foot_l'),1,25),'bow':('hip an waist sh',('foot_r','foot_l'),1,20),
  'walk':('hip kn an waist sh',('foot_r','foot_l'),0,12),'lunge':('hip kn an waist sh',('foot_r','foot_l'),0,25),'high kick':('hip an waist sh',('foot_l',),0,20),
  'side lunge':('hip kn an waist sh',('foot_r','foot_l'),0,15),'one leg':('hip an waist sh',('foot_r',),0,15),'throw':('hip kn an waist',('foot_r','foot_l'),0,15)}
 SOLES={k:ba.sole(P[k]) for k in('foot_r','foot_l')}

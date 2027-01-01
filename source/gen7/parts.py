@@ -1,17 +1,26 @@
 from mk import *
 import pickle
-hip,kn,an,sh,el,nk,wa,wr=[J[k] for k in('hip','knee','ankle','shoulder','elbow','neck','waist','wrist')]
+hip,kn,an,sh,el,nk,wa,wr,at_,lt=[J[k] for k in('hip','knee','ankle','shoulder','elbow','neck','waist','wrist','armtwist','legtwist')]
 SOLE_Z=.3; SLEEVE=12.2     # the sleeve's bed side ends here, before it gets paper thin
 FOOT=dict(z=8.,long=4.2,wide=.16,out=5.)      # toes longer and broader, turned out a little
 def footwarp(x,h,z):      # where a point of the finished foot comes from in the outer form
     x,h,z=[a.astype(np.float32) for a in np.broadcast_arrays(x,h,z)]; w=np.clip((FOOT['z']-z)/2.5,0,1); q=np.clip((h-6)/10,0,1); q=q*q*(3-2*q); cx=an['c'][0]
     X=cx+(x-cx-math.tan(math.radians(FOOT['out']))*np.maximum(h-5,0)*w)/(1+FOOT['wide']*q*w); H=h-FOOT['long']*np.clip((h-9)/11,0,1)*w; return X,H,z
+def rounded(f,g,j):      # the limb turns round where it is split across, so that it still matches after a twist
+    (ch,R),c=j['round'],j['c']; cyl=np.hypot(g.x-c[0],g.h-ch)-R; cyl=smax(cyl,((.9*(np.abs(g.x-c[0])-.5*R)-g.h)*.72),1.); w=np.exp(-np.maximum(np.abs(g.z-j['split'])-1.2,0)**2/(2*(.3*R)**2)).astype(np.float32); f=f+w*(cyl-f)
+    q=j['r']+SG; boss=smax(sph(g,c,q+1.2),((.9*(np.abs(g.x-c[0])-.72*q)-g.h)*.72),.6); return smin(f,boss,1.2)      # enough flesh round the ball, at the back too
+def split(F,g,j,cf,gc,Ms,c,reach):
+    """upper and lower half of a limb that turns about its own length; cf: the next limb down, kept clear of the upper half in every turn"""
+    z=j['split']; up=carve(smax(F,z-g.z,.5),g,cf,gc,Ms,c=c,reach=reach); return np.maximum(up,-necksweep(g,j,[R3(np.eye(3),j['c'])])),smax(F,g.z-(z-SG-.03-bed(g.h)),.5)
+def after(a,b): A,B=np.eye(4),np.eye(4); A[:3],B[:3]=a,b; return (A@B)[:3]
+def twists(j,hinge,sg,lo): return [after(R3(Tz(t),j['c']),m) for t in np.linspace(-j['turn'],j['turn'],13) for m in hinge_moves(hinge,sg,5.)[lo:]]
+def twist_stub(j): c=j['c']; return along((c[0],c[1],j['split']-SG-1.2),c,j['stem'],j['stem'])
 def b_leg(g):
     b=body(g.x,g.h,g.z)
     if g.o[2]<FOOT['z']: k=int((FOOT['z']-g.o[2])/g.S)+1; b[:,:,:k]=body(*footwarp(g.x,g.h,g.z[:,:,:k]))
     # bony landmarks, and room for the hinges: kneecap, ankle bones, greater trochanter
     for (X,H,Z),A,s in(((9.7,9.,48.5),1.5,(5.,4.5,6.)),((10.3,4.5,8.5),1.35,(9.,8.,4.)),((15.,5.,83.),1.3,(6.,7.,8.))): b=b-A*np.exp(-(((g.x-X)/s[0])**2+((g.h-H)/s[1])**2+((g.z-Z)/s[2])**2)/2).astype(np.float32)
-    return b
+    return rounded(b,g,lt).astype(np.float32)
 CHEST=((96,10.3),(106,10.4),(109,10.9),(113,12.3),(117,13.3),(121,13.4)); PANEL=((75,1.2),(80,2.7),(86,4.2),(92,5.4),(95,7.),(98,13.)); RIM=((92,16.),(96,13.2),(100,11.6),(104,10.7),(108,10.4))
 def roundcone(x,h,z,a,ra,b,rb):
     a,b=np.array(a,float),np.array(b,float); d=b-a; L=np.linalg.norm(d); d/=L; X,H,Z=x-a[0],h-a[1],z-a[2]; y=X*d[0]+H*d[1]+Z*d[2]; r=np.sqrt(np.maximum(X*X+H*H+Z*Z-y*y,0)); s=(ra-rb)/L; c=math.sqrt(1-s*s); k=-r*s+y*c
@@ -27,7 +36,7 @@ ARMP=R3(Rh(AO),sh['c'])      # upright arm -> as printed
 def arm_body(g):
     P=[sum(ARMP[i,j]*a for j,a in enumerate((g.x,g.h,g.z)))+ARMP[i,3] for i in range(3)]; b=body(*P); X,Z=P[0],P[2]; c=sh['c']
     e=el['c']; cone=np.minimum(smin(roundcone(g.x,g.h,g.z,c,sh['R'],(17.5,4.8,114.),5.1),roundcone(g.x,g.h,g.z,(17.5,4.8,114.),5.1,(18.5,4.2,101.),5.1),.5),g.z-e[2])      # the arm is a limb of its own: no web left at the armpit
-    return smax(smax(b,cone,.8),np.minimum(sph(g,c,sh['R']),np.maximum(fold(Z)+SG/2-X,Z-c[2])),.5).astype(np.float32)
+    return smax(rounded(smax(b,cone,.8),g,at_),np.minimum(sph(g,c,sh['R']),np.maximum(fold(Z)+SG/2-X,Z-c[2])),.5).astype(np.float32)
 def head_surface(g):
     c=nk['c']; r=np.hypot(g.x-c[0],g.h-c[1]); r1=nk['rim']; a=c[2]-np.sqrt(nk['R']**2-np.minimum(r,r1)**2)+np.maximum(r-r1,0)*math.tan(math.radians(nk['rise'])); return (a-g.z)*np.sqrt(1-np.where(r<r1,np.minimum(r,r1)/nk['R'],0)**2)
 def torso_low(g): c=wa['c']; return np.where(g.z<c[2],sph(g,c,wa['R']),np.maximum((np.hypot(g.x-c[0],g.h-c[1])-wa['R']-.8*(g.z-c[2]))/1.28,-9))
@@ -46,10 +55,12 @@ def leg(_=0):
     q=tomesh(np.maximum(sp,-necksweep(gs,an,ankle_moves(n=12,rings=(0,.25,.5,.75,1.)))),gs); q=q-hinge_pins(kn,1)+(hinge_grip(kn,1)^tomesh(bs,gs)); q=q-cup(an); o.update(finish('shin',q,1))
     q=tomesh(np.maximum(ft,(SOLE_Z-gf.z+gf.h*math.tan(math.radians(SOLE)))*c_(SOLE)),gf); q=q+ball(an)+stub(an,.9); o.update(finish('foot',q,1)); log('lower leg')
     tt,_=thigh_top(gt,bt); th=np.maximum(smax(tt,hinge_upper(gt,kn),.5),-sideslot(gt,hip,3,-hip['out'][1]-1.5)); th=carve(th,gt,sc,gs,hinge_moves(kn,1),c=kn['c'],reach=22)
-    q=tomesh(np.maximum(th,-hinge_roof(gt,kn)),gt); q=q-cup(hip)-hinge_grip(kn,0)+hinge_pins(kn,0); o.update(finish('thigh',q,1)); return o
+    up,lo=split(np.maximum(th,-hinge_roof(gt,kn)),gt,lt,sc,gs,twists(lt,kn,1,16),kn['c'],30)
+    o.update(finish('thigh',tomesh(up,gt)-cup(hip)-cup(lt),1)); o.update(finish('femur',tomesh(lo,gt)-hinge_grip(kn,0)+hinge_pins(kn,0)+ball(lt)+twist_stub(lt),1)); return o
 def arm(_=0):
     o={}; g=G(7,26,-.45,13,60,136); a=arm_body(g); fa=hinge_child(g,a,el,-1); ua=smax(a,hinge_upper(g,el),.5); ua=smax(ua,-sideslot(g,sh,AO-sh['out'][0]-AO+2,-sh['out'][1]-1.5),.5); ua=carve(ua,g,fa,g,hinge_moves(el,-1),c=el['c'],reach=20)
-    at=ARMP; X=sum(ARMP[0,j]*v for j,v in enumerate((g.x,g.h,g.z)))+ARMP[0,3]; ua=smax(ua,np.minimum(SLEEVE-X,3.4-g.h).astype(np.float32),.3); q=tomesh(np.maximum(ua,-hinge_roof(g,el)),g); q=q-cup(sh)-hinge_grip(el,0)+hinge_pins(el,0); q=q.transform(carried(at)); o.update(finish('upper_arm',q,1))
+    at=ARMP; X=sum(ARMP[0,j]*v for j,v in enumerate((g.x,g.h,g.z)))+ARMP[0,3]; ua=smax(ua,np.minimum(SLEEVE-X,3.4-g.h).astype(np.float32),.3); up,lo=split(np.maximum(ua,-hinge_roof(g,el)),g,at_,fa,g,twists(at_,el,-1,16),el['c'],22)
+    o.update(finish('upper_arm',(tomesh(up,g)-cup(sh)-cup(at_)).transform(carried(at)),1)); o.update(finish('humerus',(tomesh(lo,g)-hinge_grip(el,0)+hinge_pins(el,0)+ball(at_)+twist_stub(at_)).transform(carried(at)),1))
     f=smin(fa,roundcone(g.x,g.h,g.z,wr['c'],wr['R'],(18.4,2.8,91.),2.9),2.); f=smax(np.where(g.z>el['c'][2]-9,fa,f),below(g,wr),.5)      # a cuff that holds the wrist's ball
     gw=G(8,30,-.45,8,56,84); hd=carve(hand_form(gw),gw,f,g,[inv(m) for m in wrist_moves(tuple(range(-180,180,30)),n=6)],c=wr['c'],reach=14)
     q=tomesh(np.maximum(f,-necksweep(g,wr,wrist_moves(n=12,rings=(0,.25,.5,.75,1.)))),g); q=q-hinge_pins(el,1)+(hinge_grip(el,1))-cup(wr); o.update(finish('forearm',q.transform(carried(at)),1))

@@ -7,7 +7,7 @@ from multiprocessing import Pool
 def man(t): return M(m3.Mesh(np.asarray(t.vertices,np.float32),np.asarray(t.faces,np.uint32)))
 Q={}
 def init(f): Q.update({k:man(v) for k,v in load(f).items()})
-PAIRS=[('torso','head'),('torso','upper_arm_r'),('upper_arm_r','forearm_r'),('pelvis','torso'),('pelvis','thigh_r'),('thigh_r','shin_r'),('shin_r','foot_r'),('forearm_r','hand_r')]
+PAIRS=[('torso','head'),('torso','upper_arm_r'),('humerus_r','forearm_r'),('pelvis','torso'),('pelvis','thigh_r'),('femur_r','shin_r'),('shin_r','foot_r'),('forearm_r','hand_r'),('upper_arm_r','humerus_r'),('thigh_r','femur_r')]
 def at(k,T): return Q[k].transform(T[k][:3])
 def one(a):
     n,p,pr=a; T=pose(p); return n,p,pr,(at(pr[0],T)^at(pr[1],T)).volume()
@@ -20,14 +20,18 @@ def jobs():
                 f=math.cos(math.radians(a)); s=math.sin(math.radians(a))*j['side']; f*=j['nod'][1] if f>0 else -j['nod'][0]; k=1-.45*abs(t)/j['turn']; o.append((n,{n:(f*k,s*k,t)},pr))
     for s in A(17,*J['shoulder']['swing']):
         for q in A(8,*J['shoulder']['out']): o.append(('shoulder',{'sh_r':(s,q)},('torso','upper_arm_r')))
-    for e in A(24,-J['elbow']['back'],J['elbow']['bend']): o.append(('elbow',{'el_r':e},('upper_arm_r','forearm_r')))
+    for e in A(24,-J['elbow']['back'],J['elbow']['bend']): o.append(('elbow',{'el_r':e},('humerus_r','forearm_r')))
     for f in A(17,*J['hip']['flex']):
         for q in A(7,0,hip_out_max(f)): o.append(('hip',{'hip_r':(f,q)},('pelvis','thigh_r')))
-    for e in A(24,-J['knee']['back'],J['knee']['bend']): o.append(('knee',{'kn_r':e},('thigh_r','shin_r')))
+    for e in A(24,-J['knee']['back'],J['knee']['bend']): o.append(('knee',{'kn_r':e},('femur_r','shin_r')))
     for n,pr,key,f in(('ankle',('shin_r','foot_r'),'an_r',lambda p,q,t:((J['ankle']['bend'] if p>0 else J['ankle']['back'])*p,(J['ankle']['side'][1] if q>0 else -J['ankle']['side'][0])*q,t*J['ankle']['turn'])),('wrist',('forearm_r','hand_r'),'wr_r',lambda p,q,t:(J['wrist']['flex']*p,J['wrist']['dev']*q,t*J['wrist']['turn']))):
         for t in((-1,-.5,-.25,0,.25,.5,1) if n=='wrist' else (-1,0,1)):
             for r in(.5,1):
                 for a in range(0,360,20): o.append((n,{key:f(r*math.cos(math.radians(a)),r*math.sin(math.radians(a)),t)},pr))
+    for t in A(13,-J['armtwist']['turn'],J['armtwist']['turn']):
+        o.append(('arm twist',{'tw_r':t},('upper_arm_r','humerus_r'))); o+=[('arm twist, elbow bent',{'tw_r':t,'el_r':e},('upper_arm_r','forearm_r')) for e in(60,90,110,125,135)]
+    for t in A(13,-J['legtwist']['turn'],J['legtwist']['turn']):
+        o.append(('thigh twist',{'lt_r':t},('thigh_r','femur_r'))); o+=[('thigh twist, knee bent',{'lt_r':t,'kn_r':e},('thigh_r','shin_r')) for e in(60,90,110,125,135)]
     return o
 def gap(a): return a,Q[a[0]].min_gap(Q[a[1]],3.)
 def capt(a):

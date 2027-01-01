@@ -15,7 +15,7 @@ def state(P,MA,p,loose=True):
     F=np.concatenate(f)[:,:2]; h=ConvexHull(F); d=-(h.equations[:,:2]@C[:2]+h.equations[:,2]); H=F[h.vertices]
     fwd=C[1]-F[:,1].min(); back=F[:,1].max()-C[1]; return dict(com=C.round(2),h=C[2],front=fwd,back=back,side=d.min() if 0 else min(abs(F[:,0]).max()-abs(C[0]),9e9),tip=[round(math.degrees(math.atan2(a,C[2])),1) for a in(fwd,back,abs(F[:,0]).max()-abs(C[0]))],margin=d.min(),R=R,T=T)
 def above(P,MA,st,j):   # weight above a joint: how far ahead of its axis (mm, + = in front)
-    up={'ankle':('shin','thigh','pelvis','torso','head','upper','fore'),'knee':('thigh','pelvis','torso','head','upper','fore'),'hip':('pelvis','torso','head','upper','fore'),'waist':('torso','head','upper','fore')}[j]; own={'ankle':'shin_r','knee':'thigh_r','hip':'pelvis','waist':'pelvis'}[j]
+    up={'ankle':('shin','femur','thigh','pelvis','torso','head','upper','hume','fore','hand'),'knee':('femur','thigh','pelvis','torso','head','upper','hume','fore','hand'),'hip':('pelvis','torso','head','upper','hume','fore','hand'),'waist':('torso','head','upper','hume','fore','hand')}[j]; own={'ankle':'shin_r','knee':'thigh_r','hip':'pelvis','waist':'pelvis'}[j]
     R,T=st['R'],st['T']; m=sum(v[0] for k,v in MA.items() if k.startswith(up)); c=sum(v[0]*(R@(T[k][:3,:3]@v[1]+T[k][:3,3])) for k,v in MA.items() if k.startswith(up))/m; q=np.array(J[j]['c'])*[1,-1,1]; q=R@(T[own][:3,:3]@q+T[own][:3,3]); return q[1]-c[1]
 if __name__=='__main__':
     P=load(sys.argv[1] if len(sys.argv)>1 else FIG); MA=mass(P); arms={'sh_r':(0,8),'sh_l':(0,8)}

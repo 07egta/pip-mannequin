@@ -15,13 +15,13 @@ def pose(p):
     A=m4(R3(Rh(AO),J['shoulder']['c']))
     for sd in 'rl':
         mi=(lambda m:m) if sd=='r' else (lambda m:MIR@m@MIR)
-        sw,ou=p.get('sh_'+sd,(0,AO)); U=m4(R3(Fx(sw)@Rh(ou-AO),J['shoulder']['c'])); E=A@m4(R3(Fx(p.get('el_'+sd,0)),J['elbow']['c']))@np.linalg.inv(A)
-        T['upper_arm_'+sd]=W@mi(U); T['forearm_'+sd]=W@mi(U@E); w=p.get('wr_'+sd,(0,0,0)); T['hand_'+sd]=W@mi(U@E@A@m4(R3(Fx(w[1])@Rh(w[0])@Tz(w[2]),J['wrist']['c']))@np.linalg.inv(A))      # wr: (palm bend, tilt, twist)
-        fl,ou=p.get('hip_'+sd,(0,0)); H=m4(R3(Fx(fl)@Rh(ou),J['hip']['c'])); K=m4(R3(Fx(-p.get('kn_'+sd,0)),J['knee']['c'])); a3=p.get('an_'+sd,0); a3=tuple(a3)+(0,)*(3-len(a3)) if isinstance(a3,(tuple,list)) else (a3,0,0); N=m4(R3(Fx(-a3[0])@Rh(-a3[1])@Tz(a3[2]),J['ankle']['c']))      # an: toes down, or (toes down, sole inward, turn)
-        T['thigh_'+sd]=mi(H); T['shin_'+sd]=mi(H@K); T['foot_'+sd]=mi(H@K@N)
+        sw,ou=p.get('sh_'+sd,(0,AO)); U=m4(R3(Fx(sw)@Rh(ou-AO),J['shoulder']['c'])); TW=A@m4(R3(Tz(p.get('tw_'+sd,0)),J['armtwist']['c']))@np.linalg.inv(A); E=TW@A@m4(R3(Fx(p.get('el_'+sd,0)),J['elbow']['c']))@np.linalg.inv(A)      # tw: the elbow's bend turned, + inwards
+        T['upper_arm_'+sd]=W@mi(U); T['humerus_'+sd]=W@mi(U@TW); T['forearm_'+sd]=W@mi(U@E); w=p.get('wr_'+sd,(0,0,0)); T['hand_'+sd]=W@mi(U@E@A@m4(R3(Fx(w[1])@Rh(w[0])@Tz(w[2]),J['wrist']['c']))@np.linalg.inv(A))      # wr: (palm bend, tilt, twist)
+        fl,ou=p.get('hip_'+sd,(0,0)); H=m4(R3(Fx(fl)@Rh(ou),J['hip']['c'])); LT=m4(R3(Tz(p.get('lt_'+sd,0)),J['legtwist']['c'])); K=LT@m4(R3(Fx(-p.get('kn_'+sd,0)),J['knee']['c'])); a3=p.get('an_'+sd,0); a3=tuple(a3)+(0,)*(3-len(a3)) if isinstance(a3,(tuple,list)) else (a3,0,0); N=m4(R3(Fx(-a3[0])@Rh(-a3[1])@Tz(a3[2]),J['ankle']['c']))      # an: toes down, or (toes down, sole inward, turn)
+        T['thigh_'+sd]=mi(H); T['femur_'+sd]=mi(H@LT); T['shin_'+sd]=mi(H@K); T['foot_'+sd]=mi(H@K@N)
     return T
 COL={'torso':(.93,.89,.83),'pelvis':(.80,.86,.90),'head':(.93,.89,.83)}
-for s in 'rl': COL.update({'upper_arm_'+s:(.86,.90,.84),'forearm_'+s:(.95,.90,.82),'hand_'+s:(.86,.90,.84),'thigh_'+s:(.93,.89,.83),'shin_'+s:(.85,.90,.85),'foot_'+s:(.90,.84,.80)})
+for s in 'rl': COL.update({'upper_arm_'+s:(.86,.90,.84),'humerus_'+s:(.91,.90,.84),'femur_'+s:(.90,.87,.81),'forearm_'+s:(.95,.90,.82),'hand_'+s:(.86,.90,.84),'thigh_'+s:(.93,.89,.83),'shin_'+s:(.85,.90,.85),'foot_'+s:(.90,.84,.80)})
 def show(P,poses,views,out,W=430,H=900,col=True):
     from PIL import Image
     B=B_(P); ims=[]

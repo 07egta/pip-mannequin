@@ -24,5 +24,5 @@ scan('shin_r','z',np.arange(39,46,.3),0)
 keep=((( 0,0,1),c('hip')[2]-5),((0,0,-1),-(c('hip')[2]+5))); scan('pelvis','x',np.arange(2.5,5.5,.3),8.3+40,keep=keep)
 keep=((( 0,0,1),c('shoulder')[2]-4.5),((0,0,-1),-(c('shoulder')[2]+4.5))); scan('torso','x',np.arange(10,13.5,.3),16.2+45,keep=keep)
 scan('forearm_r','z',np.arange(96,102.5,.3),65)
-for j,f in(('ankle',16.),('wrist',17.)):
+for j,f in(('ankle',16.),('wrist',17.),('armtwist',49.),('legtwist',62.)):
     a,b=J[j]['stem'],J[j].get('deep',J[j]['stem']); Z=[math.pi/4*a*b*b,math.pi/4*b*a*a]; print(f'{j} stem {2*a:.1f} x {2*b:.1f}: section moduli {Z[0]:.1f}/{Z[1]:.1f} mm3 -> {SIG*Z[0]/f:.1f} N bending forward at {f:.0f} mm')
