@@ -1,12 +1,12 @@
-from mk import *
+from mk import *; from nurbs import Tube
 import pickle
 hip,kn,an,sh,el,nk,wa,wr,at_,lt=[J[k] for k in('hip','knee','ankle','shoulder','elbow','neck','waist','wrist','armtwist','legtwist')]
 SOLE_Z=.3; SLEEVE=12.2     # the sleeve's bed side ends here, before it gets paper thin
 FOOT=dict(z=8.,long=.6,wide=.10,out=0.)      # toes a little longer and broader; the whole foot is printed toes out
 ARMH=.5      # the arm lies this much higher, so that its back is round too
 def footwarp(x,h,z):      # where a point of the finished foot comes from in the outer form
-    x,h,z=[a.astype(np.float32) for a in np.broadcast_arrays(x,h,z)]; w=np.clip((FOOT['z']-z)/2.5,0,1); q=np.clip((h-6)/10,0,1); q=q*q*(3-2*q); cx=an['c'][0]
-    X=cx+(x-cx-math.tan(math.radians(FOOT['out']))*np.maximum(h-5,0)*w)/(1+FOOT['wide']*q*w); H=h-FOOT['long']*np.clip((h-9)/11,0,1)*w; return X,H,z
+    x,h,z=[a.astype(np.float32) for a in np.broadcast_arrays(x,h,z)]; w=fade((FOOT['z']-z)/3.5); q=fade((h-5)/12); cx=an['c'][0]
+    X=cx+(x-cx-math.tan(math.radians(FOOT['out']))*np.maximum(h-5,0)*w)/(1+FOOT['wide']*q*w); H=h-FOOT['long']*fade((h-7)/15)*w; return X,H,z
 def rounded(f,g,j):      # the limb turns round where it is split across, so that it still matches after a twist
     (ch,R),c=j['round'],j['c']; cyl=np.hypot(g.x-c[0],g.h-ch)-R; cyl=smax(cyl,((.9*(np.abs(g.x-c[0])-.5*R)-g.h)*.72),1.); w=np.exp(-np.maximum(np.abs(g.z-j['split'])-1.2,0)**2/(2*(.5*R)**2)).astype(np.float32); f=f+w*(cyl-f)
     q=j['r']+SG; boss=smax(sph(g,c,q+1.2),((.9*(np.abs(g.x-c[0])-.72*q)-g.h)*.72),.6); return smin(f,boss,1.2)      # enough flesh round the ball, at the back too
@@ -22,7 +22,7 @@ def b_leg(g,foot=False):
     elif g.o[2]<FOOT['z']: k=int((FOOT['z']-g.o[2])/g.S)+1; b[:,:,:k]=body(*footwarp(g.x,g.h,g.z[:,:,:k]))
     # bony landmarks, and room for the hinges: kneecap, ankle bones, greater trochanter
     for (X,H,Z),A,s in(((9.1,4.5,8.5),.9,(9.,8.,4.)),((15.,5.,83.),.4,(6.,7.,8.))): b=b-A*np.exp(-(((g.x-X)/s[0])**2+((g.h-H)/s[1])**2+((g.z-Z)/s[2])**2)/2).astype(np.float32)
-    return rounded(b,g,lt).astype(np.float32)
+    b=rounded(b,g,lt).astype(np.float32); return b if foot else skin(b,g,'leg')
 CHEST=((96,11.),(104,10.8),(108,10.9),(112,12.),(115.5,12.9),(121,13.4)); PANEL=((75,1.5),(79,1.6),(85,1.7),(88,1.9),(90.5,3.6),(92.5,11.),(95,17.)); RIM=((92,16.),(96,14.6),(100,12.8),(104,11.2),(110,11.2))
 def roundcone(x,h,z,a,ra,b,rb):
     a,b=np.array(a,float),np.array(b,float); d=b-a; L=np.linalg.norm(d); d/=L; X,H,Z=x-a[0],h-a[1],z-a[2]; y=X*d[0]+H*d[1]+Z*d[2]; r=np.sqrt(np.maximum(X*X+H*H+Z*Z-y*y,0)); s=(ra-rb)/L; c=math.sqrt(1-s*s); k=-r*s+y*c
@@ -35,18 +35,38 @@ def thigh_top(g,b):
     th=np.degrees(np.arctan2(dz,h-q[1])); th=np.where(th>95,th-360,th); w=np.clip((th+HUB[1])/(HUB[1]-HUB[2]),0,1); w=w*w*(3-2*w); drum=(rho-(HUB[0]+(RP-HUB[0])*w)+.36*v)/(1.06+.25*4*w*(1-w))      # underneath, the thighs close up to the small hub; in front they stay clear of what the pelvis needs when they bend
     sp=sph(g,q,0); inn=np.minimum(SG-drum,q[0]-.6-x)
     top=sph(g,(q[0]+RO,q[1]+1.5,q[2]+.3),RT); low=smax(roundcone(x,h,z,q,hip['R'],hip['cone'][:3],hip['cone'][3]),inn,1.2); low=np.minimum(low,smax(z-70,inn,1.2)); low=smin(low,smax(sph(g,(9.,6.4,78.5),9.4),inn,1.2),2.5)
-    f=smin(smin(sp-hip['R'],top,1.),low,2.); f=calm(smax(b,f,1.),g,1.5,62.5,86,6.,8.); return smax(f,(.2+.5*bed(h)-x).astype(np.float32),.9).astype(np.float32),drum
+    f=smin(smin(sp-hip['R'],top,1.),low,2.); f=skin(calm(smax(b,f,1.),g,1.7,61.5,93,8.,8.),g,'leg'); return smax(f,(.2+.5*bed(h)-x).astype(np.float32),.9).astype(np.float32),drum
+def backed(f,g,c,w,hold=0):      # keeps the underside round: flat only within w of the middle line c, rising on both sides; hold lets go of it
+    q=np.maximum(np.abs(g.x-c)-w,0); return smax(f,((.56*q+.044*np.minimum(q,5.)**2-g.h-.3)*.8-9*hold).astype(np.float32),1.)
 def fold(z): (x0,z0),(x1,z1)=sh['fold']; return x0+(np.clip(z,105,121)-z0)*(x1-x0)/(z1-z0)
+# ---- the outer skin of leg, arm and trunk is one NURBS surface each (nurbs.py), fitted once to the form made here and then used by every part that shows a piece of it
+RAW=False
+def skin(f,g,nm):
+    if RAW: return f
+    t=tube(nm); return t.put(f,g,*t.fades)
+def tube(nm):
+    global RAW
+    p=WORK+'nurbs_'+nm+'.pkl'
+    if nm in TUBES: return TUBES[nm]
+    RAW=True; lo=.3
+    if nm=='leg': g=G(-3,19,-4.5,17,9,95,lo); t=Tube(thigh_top(g,b_leg(g))[0],g,11,93,8.7,6.,nu=28,pitch=4.,lam=2e-4); t.fades=(6.,7.)
+    if nm=='arm': g=G(7,26,-3,13,66,128,lo); t=Tube(arm_all(g),g,82,121,15.5,3.6,nu=28,pitch=4.,lam=2e-4,rmax=9.); t.fades=(6.,7.)
+    if nm=='trunk': g=G(-20,20,-3,20,84,118,lo); t=Tube(smax(body(g.x,g.h,g.z),np.abs(g.x)-curve(g.z,CHEST)-9*fade((105-g.z)/8),1.2),g,86,115,0.,6.5,nu=36,pitch=3.5,lam=2e-5,rmax=19.); t.fades=(5.,6.)
+    RAW=False; TUBES[nm]=t; return t
+TUBES={}
 ARMP=R3(Rh(AO),sh['c'])      # upright arm -> as printed
 def arm_body(g):
-    P=[sum(ARMP[i,j]*a for j,a in enumerate((g.x,g.h,g.z)))+ARMP[i,3] for i in range(3)]; b=body(P[0],P[1]-ARMH*np.clip((124-g.z)/8,0,1),P[2]); X,Z=P[0],P[2]; c=sh['c']; b=smin(b,roundcone(g.x,g.h,g.z,(15.6,3.5,108.),3.9,(15.6,3.4,93.),3.7),1.)      # the piece over the elbow rests on the bed too
+    P=[sum(ARMP[i,j]*a for j,a in enumerate((g.x,g.h,g.z)))+ARMP[i,3] for i in range(3)]; b=body(P[0],P[1]-ARMH*fade((126-g.z)/12),P[2]); X,Z=P[0],P[2]; c=sh['c']; b=smin(b,roundcone(g.x,g.h,g.z,(15.6,3.5,108.),3.9,(15.6,3.4,93.),3.7),1.)      # the piece over the elbow rests on the bed too
     cone=np.where(g.z<117,np.abs(g.x-15.6)-5.3-.25*np.maximum(g.z-108,0),-9).astype(np.float32)
     f=smax(rounded(smax(b,cone,.8),g,at_),np.minimum(sph(g,c,sh['R']),np.maximum(fold(Z)+SG/2-X,Z-c[2])),.5)
-    q=np.maximum(np.hypot(np.maximum(np.abs(g.x-np.interp(g.z,(60,100,116,128),(15.5,15.6,15.1,13.2)))-np.interp(g.z,(60,91,96,107,112,122,136),(1.7,1.9,3.5,3.5,2.4,3.,3.)),0),np.maximum(g.z-131,0)),0); f=smax(f,(.56*q+.044*np.minimum(q,5.)**2-g.h-np.interp(g.z,(92,97,111,113),(0,.5,.5,0)))*.8,1.)      # round at the back
+    q=np.maximum(np.hypot(np.maximum(np.abs(g.x-curve(g.z,((60,15.5),(100,15.6),(116,15.1),(128,13.2)),2.))-curve(g.z,((60,1.7),(91,1.9),(96,3.5),(107,3.5),(112,2.4),(122,3.),(136,3.)),1.5),0),np.maximum(g.z-131,0)),0); f=smax(f,(.56*q+.044*np.minimum(q,5.)**2-g.h-np.interp(g.z,(92,97,111,113),(0,.5,.5,0)))*.8,1.)      # round at the back
     q=roundcone(g.x,g.h,g.z,(c[0]+.5,c[1]+.1,c[2]-.1),6.6,(15.0,4.4,116.),4.6)      # flesh round the ball of the shoulder, running out down the arm
     q=smax(smax(q,sph(g,c,sh['R']-.02)-4*np.maximum(c[2]-2-g.z,0),.5),(.6*np.maximum(np.hypot(g.x-c[0],np.maximum(g.z-c[2],0))-4.,0)-.4-g.h)*.86,.6); f=smin(f,q,1.6)
-    f=calm(f,g,1.3,84,121,5.,5.)
+    f=backed(calm(f,g,1.5,84,127,6.,5.),g,15.5,curve(g.z,((60,1.7),(91,1.9),(96,3.3),(107,3.3),(112,2.3),(122,2.8),(136,2.8)),1.5),fade((g.z-122)/8))
     return smax(f,np.minimum(sph(g,c,sh['R']),np.maximum(fold(Z)+SG/2-X,Z-c[2])),.4).astype(np.float32)
+def arm_all(g):      # upper arm and forearm in one
+    a=arm_body(g); w=fade((el['c'][2]-5.-g.z)/7); af=a+w*(smin(a,roundcone(g.x,g.h,g.z,wr['c'],wr['R'],(15.7,3.4,92.),4.15),2.)-a)
+    af=backed(calm(af,g,1.5,75,104,5.,4.5),g,15.6,curve(g.z,((70,6.),(78,4.),(84,2.7),(90,2.1),(95,2.8),(101,6.)),2.)); return skin(af,g,'arm')
 def arch(g,j,half,top):      # behind a neck the wall would end in a ragged film: open it as one clean arch, a little wider than the stem needs
     c=j['c']; D=c[2]-g.z; a=math.radians(half); f=smax(np.abs(g.x-c[0])*math.cos(a)-D*math.sin(a)-j['stem']-j.get('clear',.38)-.45,.62*j['r']-D,1.6); return smax(f,g.h-top,.6)
 def head_surface(g):
@@ -70,7 +90,7 @@ def leg(_=0):
     up,lo=split(np.maximum(th,-hinge_roof(gt,kn)),gt,lt,sc,gs,twists(lt,kn,1,16),kn['c'],30)
     o.update(finish('thigh',tomesh(up,gt)-cup(hip)-cup(lt),1)); o.update(finish('femur',tomesh(lo,gt)-hinge_grip(kn,0)+hinge_pins(kn,0)+ball(lt)+twist_stub(lt),1)); return o
 def arm(_=0):
-    o={}; g=G(7,26,-.45,13,60,136); a=arm_body(g); w=np.clip((el['c'][2]-5.-g.z)/7,0,1); w=w**3*(10-15*w+6*w*w); af=a+w*(smin(a,roundcone(g.x,g.h,g.z,wr['c'],wr['R'],(15.7,3.4,92.),4.15),2.)-a); af=calm(af,g,1.5,75,104,5.,4.5); fa=hinge_child(g,af,el,-1); ua=smax(a,hinge_upper(g,el),.5); ua=smax(ua,-sideslot(g,sh,AO-sh['out'][0]-AO+2,-sh['out'][1]-1.5),.5); ua=carve(ua,g,fa,g,hinge_moves(el,-1),c=el['c'],reach=20); ua=smax(ua,-np.maximum(np.abs(g.x-el['c'][0])-el['wt']/2-SG,np.maximum(g.h-el['c'][1],g.z-el['c'][2])).astype(np.float32),.3)      # the round of the elbow fills its slot from front to back
+    o={}; g=G(7,26,-.45,13,60,136); a=af=arm_all(g); fa=hinge_child(g,af,el,-1); ua=smax(a,hinge_upper(g,el),.5); ua=smax(ua,-sideslot(g,sh,AO-sh['out'][0]-AO+2,-sh['out'][1]-1.5),.5); ua=carve(ua,g,fa,g,hinge_moves(el,-1),c=el['c'],reach=20); ua=smax(ua,-np.maximum(np.abs(g.x-el['c'][0])-el['wt']/2-SG,np.maximum(g.h-el['c'][1],g.z-el['c'][2])).astype(np.float32),.3)      # the round of the elbow fills its slot from front to back
     at=ARMP; X=sum(ARMP[0,j]*v for j,v in enumerate((g.x,g.h,g.z)))+ARMP[0,3]; ua=smax(ua,np.minimum(np.where(g.z>122,8.6,SLEEVE)-X,3.4-g.h).astype(np.float32),.3); up,lo=split(np.maximum(ua,-hinge_roof(g,el)),g,at_,fa,g,twists(at_,el,-1,16),el['c'],22)
     o.update(finish('upper_arm',(tomesh(up,g)-cup(sh)-cup(at_)).transform(carried(at)),1)); o.update(finish('humerus',(tomesh(lo,g)-hinge_grip(el,0)+hinge_pins(el,0)+ball(at_)+twist_stub(at_)).transform(carried(at)),1))
     f=smax(fa,taper(g,wr),.8)      # a cuff that holds the wrist's ball
@@ -90,8 +110,8 @@ def hand_form(g):
     (x0,z0,r0),(x1,z1,r1),(x2,z2,r2)=THUMB; f=smin(f,roundcone(g.x,g.h,g.z,P(x0,1.6,z0),r0,P(x1,1.3,z1),r1),2.2); f=smin(f,roundcone(g.x,g.h,g.z,P(x1,1.3,z1),r1,P(x2,.9,z2),r2),1.3)
     F=list(FINGERS.values())
     for (dx,z,L,a,r),(dy,y,K,b,q) in zip(F,F[1:]):
-        u=np.clip((z-.6-g.z)/5.,0,1); m=cx+(dx+dy)/2+(math.sin(math.radians(a))+math.sin(math.radians(b)))/2*np.maximum(z-g.z,0); f=smax(f,(.3*np.minimum(3*u,1)-g.h-np.maximum(np.abs(g.x-m)-.05,0)*.9).astype(np.float32)*.8,.15)
-    return f
+        u=np.clip((z-.6-g.z)/5.,0,1); m=cx+(dx+dy)/2+(math.sin(math.radians(a))+math.sin(math.radians(b)))/2*np.maximum(z-g.z,0); f=smax(f,(.48*np.minimum(3*u,1)-g.h-np.maximum(np.abs(g.x-m)-.05,0)*.9).astype(np.float32)*.8,.15)
+    return calm(f,g,.4,40,100,1.,2.)
 def below(g,j): c=j['c']; return np.where(g.z<c[2],sph(g,c,j['R']),np.maximum((np.hypot(g.x-c[0],g.h-c[1])-j['R']-.8*(g.z-c[2]))/1.28,-9)).astype(np.float32)
 def stub(j,d): c=j['c']; z=c[2]-j['R']-d; a,b=j['stem'],j.get('deep',j['stem']); return M.cylinder(c[2]-z,a,a,96).scale((1,b/a,1)).translate((c[0],-c[1],z))
 def carried(A): F=np.diag([1,-1,1.]); return np.c_[F@A[:,:3]@F,F@A[:,3]]      # (x,h,z) placement -> (x,-h,z)
@@ -100,12 +120,14 @@ def mirror_full(f,g): # field given for x>=0 (grid starts just left of 0) -> ful
 def core(_=0):
     o={}; cw,cn=wa['c'],nk['c']
     gh=G(-.75,9,-.45,23,138,161); bh=body(gh.x,gh.h,gh.z); bh=smin(bh,smax(sph(gh,cn,nk['r']+SG+1.45),(.56*np.maximum(np.hypot(gh.x,np.maximum(gh.z-cn[2],0))-3.9,0)-.5-gh.h)*.87,.5),1.5); hd=smax(bh,head_surface(gh),.5)
-    gt=G(-.75,24,-.45,20,94,147); bt=body(gt.x,gt.h,gt.z); c=sh['c']
-    bt=smin(bt,smax(np.maximum(np.hypot(gt.x,gt.h-cn[1])-5.2,136-gt.z),(.6*np.maximum(np.abs(gt.x)-2.6,0)-.3-gt.h)*.86,.8).astype(np.float32),2.)      # the nape rises to the head
+    gt=G(-.75,24,-.45,20,94,147); bt=skin(body(gt.x,gt.h,gt.z),gt,'trunk'); c=sh['c']
+    bt=smin(bt,smax(np.maximum(np.hypot(gt.x,gt.h-cn[1])-5.2,122-gt.z),(.6*np.maximum(np.abs(gt.x)-2.6,0)-.3-gt.h)*.86,.8).astype(np.float32),2.)      # the nape rises to the head
+    bt=smin(bt,roundcone(gt.x,gt.h,gt.z,(0,5.6,147.),4.9,(0,5.4,129.),5.2),3.)      # and the throat runs down to the chest in one line
+    bt=backed(bt,gt,0,curve(gt.z,((110,30.),(120,14.),(126,7.),(132,4.),(138,2.6),(147,2.2)),2.)); bt=calm(bt,gt,1.,120,151,5.,6.)
     arm_=np.minimum(sph(gt,c,sh['R']),np.maximum(fold(gt.z)+SG/2-gt.x,gt.z-c[2])); t=smax(bt,torso_low(gt),.8); shell=t
     t=smax(t,np.where(gt.z<122,gt.x-curve(gt.z,CHEST),-9).astype(np.float32),1.2); t=smax(t,np.where(gt.z<c[2]+20,SG-arm_,-9),.3); t=smax(t,SG+.06-head_surface(gt),.5); t=smax(t,np.where(gt.z>134,np.hypot(gt.x-cn[0],gt.h-cn[1]-.5)-5.3-.14*np.maximum(145-gt.z,0)**1.6,-9).astype(np.float32),.8); log('torso fields')
     # arms: every swing with every spread
-    ga=G(7,26,-.45,13,100,136); aa=arm_body(ga); Ms=[R3(Fx(s)@Rh(p),c) for s in np.arange(sh['swing'][0],sh['swing'][1]+1,6) for p in np.arange(sh['out'][0],sh['out'][1]+1,5)]
+    ga=G(7,26,-.45,13,100,136); aa=arm_all(ga); Ms=[R3(Fx(s)@Rh(p),c) for s in np.arange(sh['swing'][0],sh['swing'][1]+1,6) for p in np.arange(sh['out'][0],sh['out'][1]+1,5)]
     t=carve(t,gt,aa,ga,Ms,Mp=ARMP,c=c,reach=27); log('arms swept',len(Ms))
     HF,gH=mirror_full(hd,gh); t=carve(t,gt,HF,gH,leans(nk,8,range(-80,81,20)),gap=SG+.06,c=cn,reach=24); log('head swept')
     t=smax(t,np.where(gt.z<137,(np.maximum(gt.x-np.interp(gt.z,(122,131),(7.4,8.)),0)*.95-gt.h-.2)*.72,-9).astype(np.float32),.6)     # the shoulder's back edge climbs outwards instead of hanging
@@ -114,7 +136,7 @@ def core(_=0):
     t=ease(np.maximum(t,-necksweep(gt,wa,True)),gt,.45,np.clip((113-gt.z)/2,0,1)*np.clip((gt.h-.2)/.5,0,1)); t=smax(t,-arch(gt,wa,12,4.6),.5)
     q=tomesh(t,gt,both=True); a=sideaxle(sh)+ball(sh); ne=along((0,cn[1],cn[2]-nk['R']-3),(0,cn[1],cn[2]),nk['stem']+.0,nk['stem'])+ball(nk); q=q+a+a.mirror((1,0,0))+ne-cup(wa); o.update(finish('torso',q))      # the waist's cup last: the shoulder axle passes close above it
     # pelvis: everything above the thighs and under the waist seam
-    gp=G(-.75,18.5,-.45,17,74,cw[2]-.5); bp=body(gp.x,gp.h,gp.z); gk=G(-.3,18.5,-.45,17,66,97); bk=b_leg(gk); th,_=thigh_top(gk,bk); _,drum=thigh_top(gp,bp); qh=hip['c']
+    gp=G(-.75,18.5,-.45,17,74,cw[2]-.5); bp=skin(body(gp.x,gp.h,gp.z),gp,'trunk'); gk=G(-.3,18.5,-.45,17,66,97); bk=b_leg(gk); th,_=thigh_top(gk,bk); _,drum=thigh_top(gp,bp); qh=hip['c']
     p=smax(bp,smin(qh[2]-gp.z,drum,.3),.5); Ms=[R3(Fx(f)@Rh(a),qh) for f in np.r_[np.arange(hip['flex'][0],hip['flex'][1],2.5),hip['flex'][1]] for a in np.linspace(0,hip_out_max(f),19)]
     w=np.interp(gp.z,(74,80,84,97),(1.,2.2,1.5,1.5)); p=smin(p,np.maximum(np.maximum(np.abs(gp.x)-w-.35*gp.h,gp.h-4),np.maximum(79.5-.4*gp.h-gp.z,gp.z-94)).astype(np.float32),.6)      # a keel down the midline carries the axle from the bed up (the sacrum's line)
     p=carve(p,gp,th,gk,Ms,c=qh,reach=24); log('hips swept',len(Ms))

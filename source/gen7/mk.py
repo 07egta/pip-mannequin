@@ -7,19 +7,21 @@ M=m3.Manifold; S=float(os.environ.get('ST','.25')); HERE=os.path.dirname(os.path
 from common import clib,FIG,W as WORK
 LIB=clib('sw')
 c_,s_=lambda a:math.cos(math.radians(a)),lambda a:math.sin(math.radians(a))
-def smax(a,b,k): k=1.5*k; h=np.maximum(k-np.abs(a-b),0)/k; return np.maximum(a,b)+h*h*h*k/6      # cubic: the blend meets both shapes with the same curvature (G2), not just the same slope; 1.5 keeps the old depth
+def smax(a,b,k):      # the even polynomial meets |d| up to its 3rd derivative: shapes join with G3 continuity. 1.6 keeps the depth of the older blends
+    k=1.6*k; d=a-b; u=np.clip(d/k,-1,1)**2; return np.where(np.abs(d)<k,.5*(a+b)+k/32*(5+u*(15+u*(u-5))),np.maximum(a,b))
+def fade(t): t=np.clip(t,0,1); return t**4*(35-84*t+70*t*t-20*t**3)      # 0 to 1, flat up to the 3rd derivative at both ends
 def smin(a,b,k): return -smax(-a,-b,k)
 class G:
     def __init__(g,x0,x1,h0,h1,z0,z1,S_=None):
         g.S=S_ or S; g.o=np.array([math.floor(x0/g.S)*g.S,h0,z0],float); g.n=[int(math.ceil((b-a)/g.S))+1 for a,b in((g.o[0],x1),(h0,h1),(z0,z1))]
         g.x,g.h,g.z=np.meshgrid(*[(g.o[i]+g.S*np.arange(g.n[i])).astype(np.float32) for i in range(3)],indexing='ij',sparse=True)
     def pts(g,k): return np.c_[tuple(np.broadcast_to(a,g.n)[k] for a in(g.x,g.h,g.z))]
-D=np.load(WORK+'body.npz'); BO,BH=D['o'],.3; SF=spline_filter(np.clip(D['s'],-9,9).astype(np.float32),order=3,output=np.float32)
+D=np.load(WORK+'body.npz'); BO,BH=D['o'],.3; SF=spline_filter(np.clip(D['s'],-9,9).astype(np.float32),order=5,output=np.float32)
 def body(x,h,z):
     x,h,z=np.broadcast_arrays(np.abs(x),h,z); c=np.stack([(x-BO[0])/BH,(h-BO[1])/BH,(z-BO[2])/BH]).reshape(3,-1).astype(np.float32); o=np.empty(c.shape[1],np.float32)
     from concurrent.futures import ThreadPoolExecutor as T
     N=400000
-    def f(i): o[i:i+N]=map_coordinates(SF,c[:,i:i+N],order=3,prefilter=False,mode='nearest')
+    def f(i): o[i:i+N]=map_coordinates(SF,c[:,i:i+N],order=5,prefilter=False,mode='nearest')
     with T(4) as p: list(p.map(f,range(0,len(o),N)))
     return o.reshape(x.shape)
 # ---- rotations as 3x4 in (x,h,z): fx = about the sideways axis (+: lower end forward), rh = about the bed normal (+: lower end to +x), tz = about the body axis
@@ -127,7 +129,7 @@ def tomesh(f,g,tol=.008,both=False,whole=False):
 def biggest(q): d=q.decompose(); return max(d,key=lambda a:a.volume()) if len(d)>1 else q
 def ease(f,g,sg,w): f=np.broadcast_to(f,g.n).astype(np.float32); return f+w*np.maximum(gaussian_filter(f,sg/g.S,mode='nearest')-f,0)
 def calm(f,g,s,z0,z1,r=5.,R=6.):      # evens out the outer form between two heights: no bands where shapes were added; the small loss on a limb of radius R is given back
-    f=np.broadcast_to(f,g.n).astype(np.float32); a=np.clip((g.z-z0)/r,0,1); b=np.clip((z1-g.z)/r,0,1); w=a**3*(10-15*a+6*a*a)*b**3*(10-15*b+6*b*b)
+    f=np.broadcast_to(f,g.n).astype(np.float32); a=np.clip((g.z-z0)/r,0,1); b=np.clip((z1-g.z)/r,0,1); w=fade(a)*fade(b)
     k=np.flatnonzero((w.ravel()>0)); i,j=max(k[0]-int(3*s/g.S),0),min(k[-1]+1+int(3*s/g.S),g.n[2]); o=f.copy(); q=gaussian_filter(np.clip(f[:,:,i:j],-4,4),s/g.S,mode='nearest',truncate=3.); near=np.abs(f[:,:,i:j])<2.5; d=(q-s*s/(2*R)-f[:,:,i:j])*w[:,:,i:j]; o[:,:,i:j]+=np.where(near,d,0); return o
 def curve(z,P,s=1.2):      # a profile through the given points, without corners
     P=np.array(P,float); t=np.arange(P[0,0]-12,P[-1,0]+12,.1); return np.interp(z,t,gaussian_filter(np.interp(t,P[:,0],P[:,1]),s/.1))
