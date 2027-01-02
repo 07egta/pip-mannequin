@@ -8,7 +8,7 @@ AO=14.        # arms printed this far out
 J=dict(
  hip=dict(grip=(0,48,-48),c=(8.3,4.6,86.5),r=4.6,foot=1.4,R=7.8,cone=(8.7,5.9,64.,9.3),flex=(-20,90),out=(0,45),axle=((0,4.3),(1.8,4.2),(2.7,3.1),(8.3,3.1))),
  knee=dict(c=(8.6,4.3,47.6),R=8.3,eye=4.35,wt=5.2,W=10.8,rc=3.2,hc=1.6,bend=125,back=3,front=52,wf=.43,ring=6.3,side=1,click=15),
- ankle=dict(c=(9.1,3.5,8.4),r=3.6,foot=1.0,stem=1.75,clear=.3,R=5.75,bend=45,back=10,side=(-10,20),turn=6,toeout=12,stud=.6,grip=(25,155,62,118)),      # a ball: toes down/up, sole turned out/in; printed toes out
+ ankle=dict(c=(9.1,3.5,8.4),r=3.6,foot=1.0,stem=1.75,clear=.3,R=5.75,bend=45,back=20,stop=10,hold=.25,side=(-10,20),turn=6,toeout=12,stud=.6,grip=(25,155,62,118)),      # a ball: toes down/up, sole turned out/in; printed toes out. At `stop` degrees toes up a stud (hold: its bite) meets the end of its groove: a push takes it over, on to `back`
  wrist=dict(c=(15.5,2.65,81.5),r=2.75,foot=.7,stem=1.2,clear=.3,R=4.25,flex=35,dev=10,turn=180,stud=.55,grip=(90,38,142)),      # arm frame, like the elbow
  shoulder=dict(printed=AO,grip=(0,50,-50),c=(13.2,4.7,128.4),r=4.6,foot=1.3,R=7.6,swing=(-60,180),out=(5,90),axle=((0,3.7),(4.4,3.6),(6.0,2.5),(13.2,2.5)),fold=((12.9,115.5),(13.8,124.5))),
  armtwist=dict(c=(15.1,3.2,116.5),r=3.1,foot=.9,stem=1.95,clear=.3,split=112.3,round=(4.3,4.6),turn=90,grip=(50,130)),      # the upper arm turns about its own length (arm frame)

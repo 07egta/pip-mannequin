@@ -64,11 +64,19 @@ def bumps(j,hole):
 def ball(j,grip=True):
     c,r,f=j['c'],j['r'],j['foot']; h=c[1]; q=revh([(0,0),(0,f)]+arc(h,r,135,0),c)
     if grip and not NOGRIP: q+=bumps(j,0)
+    if grip and not NOGRIP and 'hold' in j: q+=holdstud(j,0)
     return q
+def holdstud(j,hole):
+    """one stud on the pole of the ball. It runs free in a groove from -4 deg to `stop`; there the groove ends, and only a push lifts the stud over the edge"""
+    c,r,b,e=j['c'],j['r'],.6,SG+j['hold']; q=j['hold']+.03; P=lambda d:(c[0],c[1],c[2]+d); F=np.diag([1,-1,1.])
+    if not hole: return along(P(r-.5),P(r+e-q),b,b,40)+along(P(r+e-q),P(r+e),b,b-q*.6,40)
+    at=lambda t,w:along(P(r-.5),P(r+e+SG),w,w,40).transform((lambda A:np.c_[F@A[:,:3]@F,F@A[:,3]])(R3(Fx(t),c)))
+    return M.batch_hull([at(-4,b+SG),at(0,b+SG),at(j['stop']-1.2,b)])
 NOGRIP=os.environ.get('GRIP')=='0'      # plain joints, to test that nothing else touches
 def cup(j,grip=True):
     c,r,f=j['c'],j['r'],j['foot']; h=c[1]; C=r+SG; t=.4*C; top=h+C*1.41421-t+SGZ-SG; q=revh([(-1,0),(-1,f+.28+SG),(0,f+.28+SG)]+arc(h,C,135,45)+[(top,t),(top,0)],c)
     if grip and not NOGRIP: q+=bumps(j,1)
+    if grip and not NOGRIP and 'hold' in j: q+=holdstud(j,1)
     return q
 def rev_dist(x,r,P):    # distance to a solid turned about an axis; P = (along, radius), runs on at both ends
     P=((-40,P[0][1]),)+tuple(P)+((40,P[-1][1]),); d=None

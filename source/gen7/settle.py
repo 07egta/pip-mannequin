@@ -1,7 +1,7 @@
 """help a pose find its balance: nudge its joints inside their ranges until the feet lie flat and the tip angle is best; and how close the hand comes to places on the body"""
 import sys,time; from survey import *; from spec import J
 from spec import hip_out_max
-LIM=dict(hip=((-20,90),(0,45)),kn=((-3,125),),an=((-10,45),(-10,20)),lt=((-80,80),),waist=((-25,18),(-18,18),(-45,45)),sh=((-60,180),(5,90)),el=((-3,115),))
+LIM=dict(hip=((-20,90),(0,45)),kn=((-3,125),),an=((-J['ankle']['back'],45),(-10,20)),lt=((-80,80),),waist=((-25,18),(-18,18),(-45,45)),sh=((-60,180),(5,90)),el=((-3,115),))
 from scipy.spatial import cKDTree
 import balance as ba
 P=load(); ba.P={k:t for k,t in P.items()}
