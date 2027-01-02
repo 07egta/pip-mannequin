@@ -36,7 +36,7 @@ def revolved(pts,c):      # closed outline (r, z) turned about the vertical line
     return Rev(MF(W.Wire()).Face(),gp_Ax1(gp_Pnt(c[0],-c[1],0),gp_Dir(0,0,1))).Shape()
 def body():
     import parts as P; I=np.c_[np.eye(3),np.zeros(3)]; o={}; L=99
-    s={n:closed(P.tube(n).occ()) for n in('leg','arm','trunk')}; print('tubes %.0fs'%(time.time()-T0),flush=True); s.update({n:closed(P.blob(n).occ()) for n in('head','chest','shoulder','hip','foot','hand')}); print('ends %.0fs'%(time.time()-T0),{k:round(vol(v)) for k,v in s.items()},flush=True)
+    s={n:closed(P.tube(n).occ()) for n in('leg','arm','trunk')}; print('tubes %.0fs'%(time.time()-T0),flush=True); s.update({n:closed(P.blob(n).occ()) for n in('head','chest','shoulder','hip','foot','hand','cuff')}); print('ends %.0fs'%(time.time()-T0),{k:round(vol(v)) for k,v in s.items()},flush=True)
     nk,sh,hip=P.nk,P.sh,P.hip; c=nk['c']; R=nk['R']; m=nk['rim']; a=np.linspace(0,math.asin(m/R),13); g=.36; prof=lambda d:[(0,60.)]+[((R+d)*math.sin(t),c[2]-(R+d)*math.cos(t)) for t in a]+[(20.,c[2]-(R+d)*math.cos(a[-1])-(20-(R+d)*math.sin(a[-1]))*math.tan(math.radians(-nk['rise']))),(20.,60.)]
     o['head']=com(cut(s['head'],revolved(prof(0),c)),box(-L,L,0,L,120,L*2)); k=.3; q=sh['c']
     t=com(com(s['chest'],box(-13.4,13.4,0,L,107,160)),revolved(prof(g),c))
@@ -44,10 +44,12 @@ def body():
     o['chest']=t; w=P.wa; W=ball(w['c'],w['R']); W_=ball(w['c'],w['R']+k); o['belly']=com(com(s['trunk'],box(-13.4,13.4,0,L,89,107)),W); RT,_,RO=P.HIPTOP; u=hip['c']; B=lambda d:ball((u[0]+RO,u[1]+1.5,u[2]+.3),RT+d); lg=com(s['leg'],box(.3,L,0,L,62.6,86))
     hp=com(com(s['hip'],box(.3,L,0,L,86,120)),B(0)); pv=cut(com(s['trunk'],box(-L,L,0,L,86.2,106.7)),W_)
     for m_ in(lambda b:b,mirror): pv=cut(pv,m_(B(k)))
-    o['pelvis']=pv; lim={}
-    lim['hip']=hp; lim['thigh']=lg; lim['knee']=com(s['leg'],box(-L,L,0,L,39.5,62.3)); lim['shin']=com(s['leg'],box(-L,L,0,L,12.4,39.2)); lim['foot']=com(s['foot'],box(-L,L,0,L,.3,12.1))
+    o['pelvis']=pv; lim={}; ac,aR=P.an['c'],P.an['R']
+    def cupr(d): a=np.linspace(-math.pi/2,0,13); return revolved([(0,ac[2]-aR-d)]+[((aR+d)*math.cos(t),ac[2]+(aR+d)*math.sin(t)) for t in a[1:]]+[(aR+d+.8*8,ac[2]+8),(0,ac[2]+8)],ac)      # the lower end of the shin is a ball in the top of the foot
+    lim['hip']=hp; lim['thigh']=lg; lim['knee']=com(s['leg'],box(-L,L,0,L,39.5,62.3)); sk=com(s['leg'],box(-L,L,0,L,8.,39.2)); lim['shin']=Fus(com(sk,box(-L,L,0,L,16.,39.2)),com(com(sk,cupr(0)),box(-L,L,0,L,8.,16.))).Shape()
+    ft=cut(com(s['foot'],box(-L,L,0,L,.3,13.4)),place(cupr(k),P.inv(P.R3(P.Tz(-P.an['toeout']),ac)))); lim['foot']=place(ft,P.R3(P.Tz(-P.an['toeout']),ac))      # the feet point straight ahead, as after printing
     ar=P.ARMP; up=lambda b:place(b,P.inv(ar)); lim['shoulder']=place(com(s['shoulder'],box(-L,L,0,L,112.5,160)),ar); lim['shoulder']=Fus(com(lim['shoulder'],ball(q,sh['R'])),com(lim['shoulder'],box(13.3,L,-9,L,90,q[2]))).Shape()
-    lim['upper_arm']=place(com(s['arm'],box(-L,L,0,L,95.2,112.2)),ar); wc,wR=P.wr['c'],P.wr['R']; lim['forearm']=place(Fus(com(s['arm'],box(-L,L,0,L,82.4,94.9)),com(ball(wc,wR),box(-L,L,0,L,50,82.4))).Shape(),ar); lim['hand']=place(cut(com(s['hand'],box(-L,L,0,L,50,80.5)),ball(wc,wR+k)),ar)
+    lim['upper_arm']=place(com(s['arm'],box(-L,L,0,L,95.2,112.2)),ar); wc,wR=P.wr['c'],P.wr['R']; lim['forearm']=place(com(s['cuff'],box(-L,L,0,L,70,94.9)),ar); lim['hand']=place(cut(com(s['hand'],box(-L,L,0,L,50,80.3)),ball(wc,wR+k)),ar)
     for n,b in lim.items(): o[n+'_r']=b; o[n+'_l']=mirror(b)
     return o
 def write(o,path):

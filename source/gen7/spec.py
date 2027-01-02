@@ -15,7 +15,7 @@ J=dict(
  legtwist=dict(c=(8.5,4.3,68.),r=4.3,foot=1.3,stem=2.8,clear=.3,split=62.4,round=(5.7,6.2),turn=80,grip=(50,130)),      # and so does the thigh
  elbow=dict(c=(15.65,3.9,102.),R=7.0,eye=5.6,wt=3.5,W=8.6,rc=2.1,hc=1.,bend=115,back=3,front=52,wf=.43,ring=4.6,side=-1,click=15),
  neck=dict(grip=(90,40,140),c=(0,4.4,148.4),r=4.3,foot=1.3,stem=2.1,R=6.2,rim=5.7,rise=-24,nod=(-15,16),side=16,turn=80),
- waist=dict(grip=(90,45,135),c=(0,5.7,118.6),r=5.7,foot=1.4,stem=3.0,R=14.8,nod=(-26,18),side=18,turn=45))
+ waist=dict(grip=(90,45,135),c=(0,6.0,118.6),r=6.0,foot=1.4,stem=3.0,R=14.8,nod=(-26,18),side=18,turn=45))
 def hip_out_max(f): return 45-max(0,f-55)*.4        # the more the hip is bent, the less it opens: 45 deg standing, 30 deg at full bend
 # what people have (AAOS / DVA norms, rounded; trunk = the waist's share of the spine)
 HUMAN=dict(hip_flex=(-20,120),hip_out=(0,45),knee=(0,135),ankle=(-20,45),shoulder_swing=(-60,180),shoulder_out=(0,180),elbow=(0,145),neck_nod=(-45,45),neck_side=(-45,45),neck_turn=(-80,80),waist_bend=(-25,60),waist_side=(-25,25),waist_turn=(-45,45))
